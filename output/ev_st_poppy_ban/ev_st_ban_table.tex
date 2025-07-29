@@ -1,0 +1,40 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Effect of the Poppy Ban on NTL},
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]},
+column{2}={}{halign=c,},
+column{1}={}{halign=l,},
+hline{14}={1,2}{solid, black, 0.05em},
+}                     %% tabularray inner close
+\toprule
+& (1) \\ \midrule %% TinyTableHeader
+event\_time = -2 × dummy\_poppy\_2022 & \num{-0.007} \\
+& (\num{0.006}) \\
+& [\num{0.242}] \\
+event\_time = -1 × dummy\_poppy\_2022 & \num{-0.008}+ \\
+& (\num{0.004}) \\
+& [\num{0.075}] \\
+event\_time = 1 × dummy\_poppy\_2022 & \num{-0.007}* \\
+& (\num{0.003}) \\
+& [\num{0.013}] \\
+event\_time = 2 × dummy\_poppy\_2022 & \num{-0.014}*** \\
+& (\num{0.004}) \\
+& [\num{<0.001}] \\
+Num.Obs. & \num{1640} \\
+R2 & \num{0.970} \\
+R2 Adj. & \num{0.963} \\
+R2 Within & \num{0.002} \\
+R2 Within Adj. & \num{-0.001} \\
+AIC & \num{-4866.7} \\
+BIC & \num{-3051.5} \\
+RMSE & \num{0.04} \\
+Std.Errors & by: GID\_2 \\
+FE: GID\_2 & X \\
+FE: year & X \\
+\bottomrule
+\end{talltblr}
+\end{table}

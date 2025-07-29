@@ -1,0 +1,27 @@
+{
+    "id": "F4692F2D",
+    "path": "C:/Users/SimonKnapstein/OneDrive - kraftwerk TUBES GmbH/Geschaeftsfuehrung_General/97_Simon Knapstein/Privat/Masterarbeit/MA_Afghanistan/R/02_wrangle/poppy_ntl_join.R",
+    "project_path": "R/02_wrangle/poppy_ntl_join.R",
+    "type": "r_source",
+    "hash": "3597608173",
+    "contents": "",
+    "dirty": false,
+    "created": 1753370419874.0,
+    "source_on_save": false,
+    "relative_order": 10,
+    "properties": {
+        "tempName": "Untitled1",
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "30,71",
+        "scrollLine": "23"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1753692467,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1753692467736,
+    "read_only": false,
+    "read_only_alternatives": []
+}

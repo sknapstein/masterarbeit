@@ -1,0 +1,17 @@
+{
+    "dialog-state": {
+        "query": "ntl_poppy",
+        "path": "",
+        "regex": false,
+        "caseSensitive": false,
+        "wholeWord": true,
+        "filePatterns": [],
+        "useGitGrep": false,
+        "excludeGitIgnore": true,
+        "excludeFilePatterns": [],
+        "resultsCount": 16,
+        "errorCount": 0,
+        "replaceErrors": "",
+        "projectRelative": true
+    }
+}

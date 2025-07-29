@@ -1,0 +1,414 @@
+"","District","Province","mapped_NAME_2","mapped_NAME_1","coor_match","manu_name_match","no_match","inve_match","perf_match","lv_2_match"
+"1","Arghanj Khwah","Badakhshan","Fayzabad","Badakhshan",0,0,0,1,0,0
+"2","Argo","Badakhshan","Fayzabad","Badakhshan",0,0,0,1,0,0
+"3","Darayim","Badakhshan","Fayzabad","Badakhshan",0,0,0,1,0,0
+"4","Darwaz-i Payin (mamay)","Badakhshan","Darwaz","Badakhshan",0,1,0,0,0,0
+"5","Darwaz-i- Bala (nesay)","Badakhshan","Darwaz","Badakhshan",0,1,0,0,0,0
+"6","Faiz abad (Provincial Center)","Badakhshan","Fayzabad","Badakhshan",0,0,0,1,0,0
+"7","Eshkashim","Badakhshan","Ishkashim","Badakhshan",0,1,0,0,0,0
+"8","Khash","Badakhshan","Jurm","Badakhshan",0,0,0,1,0,0
+"9","Kohistan","Badakhshan","Ragh","Badakhshan",0,0,0,1,0,0
+"10","Kuf Ab","Badakhshan","Khwahan","Badakhshan",0,0,0,1,0,0
+"11","Kiran wa Munjan","Badakhshan","Kuran Wa Munjan","Badakhshan",0,0,0,1,0,0
+"12","Raghistan","Badakhshan","Ragh","Badakhshan",0,1,0,0,0,0
+"13","Shiki","Badakhshan","Darwaz","Badakhshan",0,0,0,1,0,0
+"14","Shuhada","Badakhshan","Baharak","Badakhshan",0,0,0,1,0,0
+"15","Tagab","Badakhshan","Fayzabad","Badakhshan",0,0,0,1,0,0
+"16","Tashkan","Badakhshan","Kishim","Badakhshan",1,0,0,0,0,0
+"17","Wardooj","Badakhshan","Baharak","Badakhshan",1,0,0,0,0,0
+"18","Yaftal-i-Sufla","Badakhshan","Fayzabad","Badakhshan",1,0,0,0,0,0
+"19","Yamgan","Badakhshan","Baharak","Badakhshan",0,0,0,1,0,0
+"20","Yawan","Badakhshan","Ragh","Badakhshan",0,0,0,1,0,0
+"21","Zaybak","Badakhshan","Zebak","Badakhshan",0,1,0,0,0,0
+"22","Bala Murghab","Badghis","Murghab","Badghis",1,0,0,0,0,0
+"23","Qala-i-Now (Provincial Center)","Badghis","Qala-I-Naw","Badghis",1,0,0,0,0,0
+"24","Baghlan *","Baghlan","Baghlan City","Baghlan",1,0,0,0,0,0
+"25","Baghlan-i-Jadeed","Baghlan","Baghlani Jadid","Baghlan",0,1,0,0,0,0
+"26","Deh Salah","Baghlan","Andarab","Baghlan",1,0,0,0,0,0
+"27","Firing Wa Gharu","Baghlan","Khost Wa Firing","Baghlan",1,0,0,0,0,0
+"28","Gozargah-i-Noor","Baghlan","Khost Wa Firing","Baghlan",1,0,0,0,0,0
+"29","Kahmard *","Baghlan","Kahmard","Baghlan",1,0,0,0,0,0
+"30","Khwajah Hijran (Jalgah)","Baghlan","Andarab","Baghlan",0,0,0,1,0,0
+"31","Nahreen","Baghlan","Nahrin","Baghlan",1,0,0,0,0,0
+"32","Pul-i-Hisar","Baghlan","Andarab","Baghlan",1,0,0,0,0,0
+"33","Pul-i-Khumri (Provincial Center)","Baghlan","Puli Khumri","Baghlan",1,0,0,0,0,0
+"34","Chahar Bolak","Balkh","Char Bolak","Balkh",0,0,0,1,0,0
+"35","Chahar Kent","Balkh","Charkint","Balkh",1,0,0,0,0,0
+"36","Dowlat abad","Balkh","Dawlat abad","Balkh",1,0,0,0,0,0
+"37","Kaldar (Shahrak-i-Hairatan)","Balkh","Kaldar","Balkh",0,0,0,1,0,0
+"38","Nahr-i-Shahi","Balkh","Nahri Shahi","Balkh",0,0,0,1,0,0
+"39","Sharak-e-Hayratan","Balkh","Kaldar","Balkh",1,0,0,0,0,0
+"40","Zari","Balkh","Kishindih","Balkh",1,0,0,0,0,0
+"41","Bamyan (Provincial Center)","Bamyan","Bamyan City","Bamyan",1,0,0,0,0,0
+"42","Kahmard","Bamyan","Kahmard","Baghlan",1,0,0,0,0,0
+"43","Saighan","Bamyan","Kahmard","Baghlan",1,0,0,0,0,0
+"44","Ishtarlay","Day Kundi","Day Kundi","Daykundi",1,0,0,0,0,0
+"45","Kajran","Day Kundi","Kijran","Daykundi",1,0,0,0,0,0
+"46","Khedir","Day Kundi","Day Kundi","Daykundi",1,0,0,0,0,0
+"47","Kiti","Day Kundi","Kijran","Daykundi",1,0,0,0,0,0
+"48","Mir Amor","Day Kundi","Shahristan","Daykundi",1,0,0,0,0,0
+"49","Nili (Provincial Center)","Day Kundi","Day Kundi","Daykundi",1,0,0,0,0,0
+"50","Sang-i-Takht","Day Kundi","Day Kundi","Daykundi",1,0,0,0,0,0
+"51","Bakwah","Farah","Bakwa","Farah",1,0,0,0,0,0
+"52","Delaram","Farah","Khash Rod","Nimroz",1,0,0,0,0,0
+"53","Farah (Provincial Center)","Farah","Farah City","Farah",1,0,0,0,0,0
+"54","Lash-i-Juwayn","Farah","Lash Wa Juwayn","Farah",1,0,0,0,0,0
+"55","PushtRod","Farah","Pusht Rod","Farah",1,0,0,0,0,0
+"56","Dowlat abad","Faryab","Dawlat abad","Faryab",1,0,0,0,0,0
+"57","Gurziwan","Faryab","Bilchiragh","Faryab",1,0,0,0,0,0
+"58","Khani ChaharBagh","Faryab","Khan Char Bagh","Faryab",1,0,0,0,0,0
+"59","Khwajah Sabz Poshi Wali","Faryab","Khwaja Sabz Posh","Faryab",0,0,0,1,0,0
+"60","Qaram Qul","Faryab","Qaram Qol","Faryab",1,0,0,0,0,0
+"61","Qurghan","Faryab","Andkhoy","Faryab",1,0,0,0,0,0
+"62","Ghormach","Faryab","Ghormach","Badghis",1,0,0,0,0,0
+"63","Bahram-e Shahid (Jaghatu)","Ghazni","Jaghatu","Ghazni",1,0,0,0,0,0
+"64","Ghazni (Provincial Center)","Ghazni","Ghazni","Ghazni",1,0,0,0,0,0
+"65","Khwajah Omari","Ghazni","Jaghatu","Ghazni",1,0,0,0,0,0
+"66","Rashidan","Ghazni","Jaghatu","Ghazni",1,0,0,0,0,0
+"67","Waghaz","Ghazni","Jaghatu","Ghazni",1,0,0,0,0,0
+"68","Wali Muhammad Shadid Khugyani","Ghazni","Jaghatu","Ghazni",1,0,0,0,0,0
+"69","Chaghcharan (Provincial Center)","Ghor","Chaghcharan","Ghor",1,0,0,0,0,0
+"70","Chahar Sadah","Ghor","Chaghcharan","Ghor",1,0,0,0,0,0
+"71","Dowlatyar","Ghor","Chaghcharan","Ghor",1,0,0,0,0,0
+"72","Do Lainah","Ghor","Day Kundi","Daykundi",1,0,0,0,0,0
+"73","Baghran","Hilmand","Bughran","Hilmand",1,0,0,0,0,0
+"74","Garm Ser","Hilmand","Garmser","Hilmand",1,0,0,0,0,0
+"75","Lashkargah (Provincial Center)","Hilmand","Lashkargah","Hilmand",1,0,0,0,0,0
+"76","Marja","Hilmand","Nad Ali","Hilmand",1,0,0,0,0,0
+"77","Naher-i-Saraj","Hilmand","Nahri Sarraj","Hilmand",1,0,0,0,0,0
+"78","Nowzad","Hilmand","Naw Zad","Hilmand",1,0,0,0,0,0
+"79","Nawa-i-Barukzai","Hilmand","Nawa-i-Barak Zayi","Hilmand",0,0,0,1,0,0
+"80","Reg-i-Khan Nishin","Hilmand","Reg","Hilmand",0,0,0,1,0,0
+"81","Sangin Qala","Hilmand","Sangin","Hilmand",0,0,0,1,0,0
+"82","Chiisht-i-Sharif","Hirat","Chishti Sharif","Hirat",1,0,0,0,0,0
+"83","Hirat","Hirat","Hirat City","Hirat",1,0,0,0,0,0
+"84","Karrukh","Hirat","Karukh","Hirat",1,0,0,0,0,0
+"85","Kushk (Rabat-i-Sangi)","Hirat","Kushk","Hirat",1,0,0,0,0,0
+"86","Kusk-i-Kohnah","Hirat","Kushki Kuhna","Hirat",0,0,0,1,0,0
+"87","Zendah Jan","Hirat","Zinda Jan","Hirat",1,0,0,0,0,0
+"88","Faizabad","Jawzjan","Fayz abad","Jawzjan",1,0,0,0,0,0
+"89","Khanaqa","Jawzjan","Aqcha","Jawzjan",0,0,0,1,0,0
+"90","Khwajah DuKoh","Jawzjan","Khwaja Du Koh","Jawzjan",0,0,0,1,0,0
+"91","Qush Tepah","Jawzjan","Darzab","Jawzjan",1,0,0,0,0,0
+"92","Sheberghan (Provincial Center)","Jawzjan","Shibirghan","Jawzjan",1,0,0,0,0,0
+"93","Farzah","Kabul","Kalakan","Kabul",1,0,0,0,0,0
+"94","Estalef","Kabul","Istalif","Kabul",1,0,0,0,0,0
+"95","Kabul","Kabul","Kabul City","Kabul",1,0,0,0,0,0
+"96","Khak-i-Jabar","Kabul","Khaki Jabar","Kabul",0,0,0,1,0,0
+"97","Musahi","Kabul","Musayi","Kabul",0,0,0,1,0,0
+"98","Kandahar (Provinclal Center)","Kandahar","Kandahar City","Kandahar",1,0,0,0,0,0
+"99","Miya Neshin","Kandahar","Shah Wali Kot","Kandahar",0,0,0,1,0,0
+"100","Nesh","Kandahar","Nesh","Uruzgan",1,0,0,0,0,0
+"101","Panjwayee","Kandahar","Panjwayi","Kandahar",1,0,0,0,0,0
+"102","Zhire","Kandahar","Panjwayi","Kandahar",1,0,0,0,0,0
+"103","AlaSai","Kapisa","Alasay","Kapisa",1,0,0,0,0,0
+"104","Hisah-i-Awal Kohistan","Kapisa","Kohistan","Kapisa",0,1,0,0,0,0
+"105","Hisah-i-Duwumi Kohistan","Kapisa","Kohistan","Kapisa",0,1,0,0,0,0
+"106","Mahmood-i-Raqi (Provincial Center)","Kapisa","Mahmud Raqi","Kapisa",1,0,0,0,0,0
+"107","Khost Matun (Provincial Center)","Khost","Khost (Matun)","Khost",1,0,0,0,0,0
+"108","Manduzay (Ismyel Khel)","Khost","Mando Zayi","Khost",1,0,0,0,0,0
+"109","Musa Khel (Mangal)","Khost","Musa Khel","Khost",1,0,0,0,0,0
+"110","Sabari (Yaqubi)","Khost","Sabari","Khost",1,0,0,0,0,0
+"111","Shamul (Dzadran)","Khost","Shamul","Paktya",1,0,0,0,0,0
+"112","Tanay","Khost","Tani","Khost",0,0,0,1,0,0
+"113","Terayzai (Ali Sher)","Khost","Tere Zayi","Khost",1,0,0,0,0,0
+"114","Asad Abad (Provincial center)","Kunar","Asad abad","Kunar",1,0,0,0,0,0
+"115","Bar Kunar (Asmar)","Kunar","Bar Kunar","Kunar",1,0,0,0,0,0
+"116","Ghazi Abad","Kunar","Nurgal","Kunar",1,0,0,0,0,0
+"117","Mara warah","Kunar","Marwara","Kunar",1,0,0,0,0,0
+"118","Nari","Kunar","Nali","Kunar",1,0,0,0,0,0
+"119","Noor Gal","Kunar","Nurgal","Kunar",1,0,0,0,0,0
+"120","Sar Kani","Kunar","Sirkanay","Kunar",1,0,0,0,0,0
+"121","Shigal wa Sheltan","Kunar","Chapa Dara","Kunar",0,0,0,1,0,0
+"122","Sawkai","Kunar","Chawkay","Kunar",1,0,0,0,0,0
+"123","Watapoor","Kunar","Asad abad","Kunar",1,0,0,0,0,0
+"124","Dashti-i-Archi","Kunduz","Dashti Archi","Kunduz",1,0,0,0,0,0
+"125","Chahar Darah","Kunduz","Char Dara","Kunduz",1,0,0,0,0,0
+"126","Hazrati Imam Sahib","Kunduz","Hazrati Imam","Kunduz",0,0,0,1,0,0
+"127","Kunduz (Provincial Center)","Kunduz","Kunduz","Kunduz",1,0,0,0,0,0
+"128","Dowlat Shah","Laghman","Dawlat Shah","Laghman",1,0,0,0,0,0
+"129","Mehterlam (Provincial Center)","Laghman","Mihtarlam","Laghman",1,0,0,0,0,0
+"130","Qarghayee","Laghman","Qarghayi","Laghman",1,0,0,0,0,0
+"131","Azra","Logar","Azro","Paktya",1,0,0,0,0,0
+"132","Kharwar","Logar","Charkh","Logar",0,0,0,1,0,0
+"133","Muhammad Aghah","Logar","Muhammad Agha","Logar",1,0,0,0,0,0
+"134","Behsud","Nangarhar","Jalal abad","Nangarhar",1,0,0,0,0,0
+"135","Darah-i- Noor","Nangarhar","Dara-I-Nur","Nangarhar",1,0,0,0,0,0
+"136","Deh Bala","Nangarhar","Dih Bala","Nangarhar",0,0,0,1,0,0
+"137","Jalalabad","Nangarhar","Jalal abad","Nangarhar",1,0,0,0,0,0
+"138","Kot","Nangarhar","Bati Kot","Nangarhar",0,0,0,1,0,0
+"139","Lalpoor","Nangarhar","Lal Pur","Nangarhar",0,0,0,1,0,0
+"140","Pachir wagam","Nangarhar","Pachir Wa Agam","Nangarhar",0,0,0,1,0,0
+"141","Asl-i-Chakhansur","Nimroz","Chakhansur","Nimroz",0,0,0,1,0,0
+"142","Zaranj (Provincial Center)","Nimroz","Zaranj","Nimroz",0,0,0,1,0,0
+"143","Du Ab","Nuristan","Mandol","Nuristan",1,0,0,0,0,0
+"144","Noor Gram","Nuristan","Nuristan","Nuristan",1,0,0,0,0,0
+"145","Nuristan Paroon (Provincial Center)","Nuristan","Wama","Nuristan",1,0,0,0,0,0
+"146","Dilah wa Khwoshamand","Paktika","Dila","Paktika",0,0,0,1,0,0
+"147","Jani Khel","Paktika","Zarghun Shahr","Paktika",0,0,0,1,0,0
+"148","Sharan (Provincial Center)","Paktika","Sharan","Paktika",1,0,0,0,0,0
+"149","Turwo","Paktika","Wazakhwa","Paktika",0,0,0,1,0,0
+"150","Wor Mamay","Paktika","Wolmamay","Paktika",0,0,0,1,0,0
+"151","Yahya Khel","Paktika","Zarghun Shahr","Paktika",0,0,0,1,0,0
+"152","Yosuf Khel","Paktika","Zarghun Shahr","Paktika",0,0,0,1,0,0
+"153","Ahmadabad","Paktya","Sayid Karam","Paktya",0,0,0,1,0,0
+"154","Ali Khail","Paktya","Jaji","Paktya",0,0,0,1,0,0
+"155","Samkani","Paktya","Chamkani","Paktya",1,0,0,0,0,0
+"156","Dand Patan","Paktya","Dand Wa Patan","Paktya",1,0,0,0,0,0
+"157","Gardez (Provincial Center)","Paktya","Gardez","Paktya",1,0,0,0,0,0
+"158","Woza Jadran","Paktya","Jadran","Paktya",0,0,0,1,0,0
+"159","Laja Ahmad Khel","Paktya","Lija Mangal","Paktya",1,0,0,0,0,0
+"160","Shamul *","Paktya","Zurmat","Paktya",1,0,0,0,0,0
+"161","Bazarak (Provincial Center)","Panjshir","Panjsher","Panjshir",1,0,0,0,0,0
+"162","Darah","Panjshir","Hisa-I-Duwum Panjsher","Panjshir",1,0,0,0,0,0
+"163","Hissa-i-Awal(Khinj)","Panjshir","Hisa-I-Awali Panjsher","Panjshir",0,0,0,1,0,0
+"164","Hisa-i-Duwumi","Panjshir","Hisa-I-Duwum Panjsher","Panjshir",0,0,0,1,0,0
+"165","Paryan","Panjshir",NA,NA,0,0,1,0,0,0
+"166","Rukhah","Panjshir","Panjsher","Panjshir",1,0,0,0,0,0
+"167","Shutul","Panjshir","Panjsher","Panjshir",1,0,0,0,0,0
+"168","Unaba","Panjshir",NA,NA,0,0,1,0,0,0
+"169","Charikar (Provincial Center)","Parwan","Chaharikar","Parwan",1,0,0,0,0,0
+"170","Syahgird (Ghorband)","Parwan","Ghorband","Parwan",1,0,0,0,0,0
+"171","Koh-i-Safi","Parwan","Kohi Safi","Parwan",1,0,0,0,0,0
+"172","Sayyid Khel","Parwan",NA,NA,0,0,1,0,0,0
+"173","Shaykh Ali","Parwan","Shekh Ali","Parwan",0,0,0,1,0,0
+"174","Aybak (Provincial Center)","Samangan","Aybak","Samangan",1,0,0,0,0,0
+"175","Darah-i-Soof-i-Bala","Samangan","Dara-i-Suf","Samangan",0,0,0,1,0,0
+"176","Darah-i-Suf-i-Payin","Samangan","Dara-i-Suf","Samangan",0,0,0,1,0,0
+"177","Fayroz Nakhcheer","Samangan",NA,NA,0,0,1,0,0,0
+"178","Hazrat-i-Sultan","Samangan","Hazrati Sultan","Samangan",0,0,0,1,0,0
+"179","Roi-Do-Ab","Samangan","Royi Du Ab","Samangan",0,0,0,1,0,0
+"180","Gosfandi","Sari Pul","Sar-i-Pul City","Sari Pul",1,0,0,0,0,0
+"181","Sari Pul (Provincial Center)","Sari Pul","Sar-i-Pul City","Sari Pul",1,0,0,0,0,0
+"182","Baharak","Takhar","Taluqan","Takhar",1,0,0,0,0,0
+"183","Chahab","Takhar","Chah Ab","Takhar",1,0,0,0,0,0
+"184","DashtiQala","Takhar","Yangi Qala","Takhar",1,0,0,0,0,0
+"185","Hazar Sumuch","Takhar","Khwaja Ghar","Takhar",1,0,0,0,0,0
+"186","Khwaja Bahawuddin","Takhar","Yangi Qala","Takhar",1,0,0,0,0,0
+"187","Namak Ab","Takhar","Farkhar","Takhar",1,0,0,0,0,0
+"188","Taloqan (Provincial Center)","Takhar","Taluqan","Takhar",1,0,0,0,0,0
+"189","Nesh *","Uruzgan","Nesh","Uruzgan",0,0,0,1,0,0
+"190","Tirin Kot (Provincial Center)","Uruzgan","Tirin Kot","Uruzgan",0,0,0,1,0,0
+"191","Gizab*","Uruzgan","Gizab","Daykundi",1,0,0,0,0,0
+"192","Chak-i-Wardak","Wardak","Chak","Wardak",1,0,0,0,0,0
+"193","Hisah-i-Awal Behsud","Wardak","Hisa-i-Awali Bihsud","Wardak",0,0,0,1,0,0
+"194","Jaghatu","Wardak","Jaghatu","Ghazni",1,0,0,0,0,0
+"195","Markaz-i- Behsud","Wardak","Markazi Bihsud","Wardak",1,0,0,0,0,0
+"196","Maidan Shahr (Provincial Center)","Wardak","Maydan Shahr","Wardak",1,0,0,0,0,0
+"197","Nerkh","Wardak","Nirkh","Wardak",0,0,0,1,0,0
+"198","Kakar Kak-e Afghan","Zabul","Arghandab","Zabul",0,0,0,1,0,0
+"199","Naw Bahar","Zabul","Shinkay","Zabul",0,0,0,1,0,0
+"200","Qalat (Provincial Center)","Zabul","Qalat","Zabul",0,0,0,1,0,0
+"201","Shemel Zayi","Zabul","Shamul zayi","Zabul",0,0,0,1,0,0
+"202","Baharak","Badakhshan","Baharak","Badakhshan",0,0,0,0,1,0
+"203","Jurm","Badakhshan","Jurm","Badakhshan",0,0,0,0,1,0
+"204","Khwahan","Badakhshan","Khwahan","Badakhshan",0,0,0,0,1,0
+"205","Kishim","Badakhshan","Kishim","Badakhshan",0,0,0,0,1,0
+"206","Shahri Buzurg","Badakhshan","Shahri Buzurg","Badakhshan",0,0,0,0,1,0
+"207","Shighnan","Badakhshan","Shighnan","Badakhshan",0,0,0,0,1,0
+"208","Wakhan","Badakhshan","Wakhan","Badakhshan",0,0,0,0,1,0
+"209","Ab Kamari","Badghis","Ab Kamari","Badghis",0,0,0,0,1,0
+"210","Ghormach","Badghis","Ghormach","Badghis",0,0,0,0,1,0
+"211","Jawand","Badghis","Jawand","Badghis",0,0,0,0,1,0
+"212","Muqur","Badghis","Muqur","Badghis",0,0,0,0,1,0
+"213","Qadis","Badghis","Qadis","Badghis",0,0,0,0,1,0
+"214","Andarab","Baghlan","Andarab","Baghlan",0,0,0,0,1,0
+"215","Burka","Baghlan","Burka","Baghlan",0,0,0,0,1,0
+"216","Khinjan","Baghlan","Khinjan","Baghlan",0,0,0,0,1,0
+"217","Khost Wa Firing","Baghlan","Khost Wa Firing","Baghlan",0,0,0,0,1,0
+"218","Balkh","Balkh","Balkh","Balkh",0,0,0,0,1,0
+"219","Chimtal","Balkh","Chimtal","Balkh",0,0,0,0,1,0
+"220","Khulm","Balkh","Khulm","Balkh",0,0,0,0,1,0
+"221","Marmul","Balkh","Marmul","Balkh",0,0,0,0,1,0
+"222","Mazar-i-Sharif","Balkh","Mazar-i-Sharif","Balkh",0,0,0,0,1,0
+"223","Shortepa","Balkh","Shortepa","Balkh",0,0,0,0,1,0
+"224","Panjab","Bamyan","Panjab","Bamyan",0,0,0,0,1,0
+"225","Waras","Bamyan","Waras","Bamyan",0,0,0,0,1,0
+"226","Yakawlang","Bamyan","Yakawlang","Bamyan",0,0,0,0,1,0
+"227","Bala Buluk","Farah","Bala Buluk","Farah",0,0,0,0,1,0
+"228","Gulistan","Farah","Gulistan","Farah",0,0,0,0,1,0
+"229","Qala-i-Kah","Farah","Qala-I-Kah","Farah",0,0,0,0,1,0
+"230","Shib Koh","Farah","Shib Koh","Farah",0,0,0,0,1,0
+"231","Almar","Faryab","Almar","Faryab",0,0,0,0,1,0
+"232","Andkhoy","Faryab","Andkhoy","Faryab",0,0,0,0,1,0
+"233","Kohistan","Faryab","Kohistan","Faryab",0,0,0,0,1,0
+"234","Pashtun Kot","Faryab","Pashtun Kot","Faryab",0,0,0,0,1,0
+"235","Shirin Tagab","Faryab","Shirin Tagab","Faryab",0,0,0,0,1,0
+"236","Ab Band","Ghazni","Ab Band","Ghazni",0,0,0,0,1,0
+"237","Ajristan","Ghazni","Ajristan","Ghazni",0,0,0,0,1,0
+"238","Andar","Ghazni","Andar","Ghazni",0,0,0,0,1,0
+"239","Gelan","Ghazni","Gelan","Ghazni",0,0,0,0,1,0
+"240","Giro","Ghazni","Giro","Ghazni",0,0,0,0,1,0
+"241","Jaghuri","Ghazni","Jaghuri","Ghazni",0,0,0,0,1,0
+"242","Malistan","Ghazni","Malistan","Ghazni",0,0,0,0,1,0
+"243","Muqur","Ghazni","Muqur","Ghazni",0,0,0,0,1,0
+"244","Nawa","Ghazni","Nawa","Ghazni",0,0,0,0,1,0
+"245","Nawur","Ghazni","Nawur","Ghazni",0,0,0,0,1,0
+"246","Lal Wa Sarjangal","Ghor","Lal Wa Sarjangal","Ghor",0,0,0,0,1,0
+"247","Pasaband","Ghor","Pasaband","Ghor",0,0,0,0,1,0
+"248","Saghar","Ghor","Saghar","Ghor",0,0,0,0,1,0
+"249","Shahrak","Ghor","Shahrak","Ghor",0,0,0,0,1,0
+"250","Taywara","Ghor","Taywara","Ghor",0,0,0,0,1,0
+"251","Tulak","Ghor","Tulak","Ghor",0,0,0,0,1,0
+"252","Kajaki","Hilmand","Kajaki","Hilmand",0,0,0,0,1,0
+"253","Musa Qala","Hilmand","Musa Qala","Hilmand",0,0,0,0,1,0
+"254","Nad Ali","Hilmand","Nad Ali","Hilmand",0,0,0,0,1,0
+"255","Washer","Hilmand","Washer","Hilmand",0,0,0,0,1,0
+"256","Adraskan","Hirat","Adraskan","Hirat",0,0,0,0,1,0
+"257","Ghoryan","Hirat","Ghoryan","Hirat",0,0,0,0,1,0
+"258","Gulran","Hirat","Gulran","Hirat",0,0,0,0,1,0
+"259","Guzara","Hirat","Guzara","Hirat",0,0,0,0,1,0
+"260","Obe","Hirat","Obe","Hirat",0,0,0,0,1,0
+"261","Pashtun Zarghun","Hirat","Pashtun Zarghun","Hirat",0,0,0,0,1,0
+"262","Shindand","Hirat","Shindand","Hirat",0,0,0,0,1,0
+"263","Darzab","Jawzjan","Darzab","Jawzjan",0,0,0,0,1,0
+"264","Khamyab","Jawzjan","Khamyab","Jawzjan",0,0,0,0,1,0
+"265","Mardyan","Jawzjan","Mardyan","Jawzjan",0,0,0,0,1,0
+"266","Mingajik","Jawzjan","Mingajik","Jawzjan",0,0,0,0,1,0
+"267","Qarqin","Jawzjan","Qarqin","Jawzjan",0,0,0,0,1,0
+"268","Bagrami","Kabul","Bagrami","Kabul",0,0,0,0,1,0
+"269","Chahar Asyab","Kabul","Chahar Asyab","Kabul",0,0,0,0,1,0
+"270","Kalakan","Kabul","Kalakan","Kabul",0,0,0,0,1,0
+"271","Paghman","Kabul","Paghman","Kabul",0,0,0,0,1,0
+"272","Shakar Dara","Kabul","Shakar Dara","Kabul",0,0,0,0,1,0
+"273","Arghandab","Kandahar","Arghandab","Kandahar",0,0,0,0,1,0
+"274","Arghistan","Kandahar","Arghistan","Kandahar",0,0,0,0,1,0
+"275","Daman","Kandahar","Daman","Kandahar",0,0,0,0,1,0
+"276","Ghorak","Kandahar","Ghorak","Kandahar",0,0,0,0,1,0
+"277","Khakrez","Kandahar","Khakrez","Kandahar",0,0,0,0,1,0
+"278","Maruf","Kandahar","Maruf","Kandahar",0,0,0,0,1,0
+"279","Reg","Kandahar","Reg","Kandahar",0,0,0,0,1,0
+"280","Shah Wali Kot","Kandahar","Shah Wali Kot","Kandahar",0,0,0,0,1,0
+"281","Shorabak","Kandahar","Shorabak","Kandahar",0,0,0,0,1,0
+"282","Spin Boldak","Kandahar","Spin Boldak","Kandahar",0,0,0,0,1,0
+"283","Kohistan","Kapisa","Kohistan","Kapisa",0,0,0,0,1,0
+"284","Nijrab","Kapisa","Nijrab","Kapisa",0,0,0,0,1,0
+"285","Tagab","Kapisa","Tagab","Kapisa",0,0,0,0,1,0
+"286","Bak","Khost","Bak","Khost",0,0,0,0,1,0
+"287","Gurbuz","Khost","Gurbuz","Khost",0,0,0,0,1,0
+"288","Qalandar","Khost","Qalandar","Khost",0,0,0,0,1,0
+"289","Spera","Khost","Spera","Khost",0,0,0,0,1,0
+"290","Chapa Dara","Kunar","Chapa Dara","Kunar",0,0,0,0,1,0
+"291","Dangam","Kunar","Dangam","Kunar",0,0,0,0,1,0
+"292","Dara-i-Pech","Kunar","Dara-i-Pech","Kunar",0,0,0,0,1,0
+"293","Khas Kunar","Kunar","Khas Kunar","Kunar",0,0,0,0,1,0
+"294","Narang wa Badil","Kunar","Narang Wa Badil","Kunar",0,0,0,0,1,0
+"295","Ali Abad","Kunduz","Ali abad","Kunduz",0,0,0,0,1,0
+"296","Qala-i-Zal","Kunduz","Qala-I-Zal","Kunduz",0,0,0,0,1,0
+"297","Alingar","Laghman","Alingar","Laghman",0,0,0,0,1,0
+"298","Baraki Barak","Logar","Baraki Barak","Logar",0,0,0,0,1,0
+"299","Charkh","Logar","Charkh","Logar",0,0,0,0,1,0
+"300","Achin","Nangarhar","Achin","Nangarhar",0,0,0,0,1,0
+"301","Bati Kot","Nangarhar","Bati Kot","Nangarhar",0,0,0,0,1,0
+"302","Chaparhar","Nangarhar","Chaparhar","Nangarhar",0,0,0,0,1,0
+"303","Dur Baba","Nangarhar","Dur Baba","Nangarhar",0,0,0,0,1,0
+"304","Goshta","Nangarhar","Goshta","Nangarhar",0,0,0,0,1,0
+"305","Kama","Nangarhar","Kama","Nangarhar",0,0,0,0,1,0
+"306","Nazyan","Nangarhar","Nazyan","Nangarhar",0,0,0,0,1,0
+"307","Rodat","Nangarhar","Rodat","Nangarhar",0,0,0,0,1,0
+"308","Sherzad","Nangarhar","Sherzad","Nangarhar",0,0,0,0,1,0
+"309","Shinwar","Nangarhar","Shinwar","Nangarhar",0,0,0,0,1,0
+"310","Kang","Nimroz","Kang","Nimroz",0,0,0,0,1,0
+"311","Khash Rod","Nimroz","Khash Rod","Nimroz",0,0,0,0,1,0
+"312","Kamdesh","Nuristan","Kamdesh","Nuristan",0,0,0,0,1,0
+"313","Mandol","Nuristan","Mandol","Nuristan",0,0,0,0,1,0
+"314","Wama","Nuristan","Wama","Nuristan",0,0,0,0,1,0
+"315","Waygal","Nuristan","Waygal","Nuristan",0,0,0,0,1,0
+"316","Gomal","Paktika","Gomal","Paktika",0,0,0,0,1,0
+"317","Mata Khan","Paktika","Mata Khan","Paktika",0,0,0,0,1,0
+"318","Nika","Paktika","Nika","Paktika",0,0,0,0,1,0
+"319","Omna","Paktika","Omna","Paktika",0,0,0,0,1,0
+"320","Urgun","Paktika","Urgun","Paktika",0,0,0,0,1,0
+"321","Zarghun Shahr","Paktika","Zarghun Shahr","Paktika",0,0,0,0,1,0
+"322","Jaji","Paktya","Jaji","Paktya",0,0,0,0,1,0
+"323","Jani Khel","Paktya","Jani Khel","Paktya",0,0,0,0,1,0
+"324","Lija Mangal","Paktya","Lija Mangal","Paktya",0,0,0,0,1,0
+"325","Shwak","Paktya","Shwak","Paktya",0,0,0,0,1,0
+"326","Zurmat","Paktya","Zurmat","Paktya",0,0,0,0,1,0
+"327","Bagram","Parwan","Bagram","Parwan",0,0,0,0,1,0
+"328","Jabalussaraj","Parwan","Jabalussaraj","Parwan",0,0,0,0,1,0
+"329","Salang","Parwan","Salang","Parwan",0,0,0,0,1,0
+"330","Shinwari","Parwan","Shinwari","Parwan",0,0,0,0,1,0
+"331","Balkhab","Sari Pul","Balkhab","Sari Pul",0,0,0,0,1,0
+"332","Kohistanat","Sari Pul","Kohistanat","Sari Pul",0,0,0,0,1,0
+"333","Sangcharak","Sari Pul","Sangcharak","Sari Pul",0,0,0,0,1,0
+"334","Sayyad","Sari Pul","Sayyad","Sari Pul",0,0,0,0,1,0
+"335","Sozma Qala","Sari Pul","Sozma Qala","Sari Pul",0,0,0,0,1,0
+"336","Bangi","Takhar","Bangi","Takhar",0,0,0,0,1,0
+"337","Chal","Takhar","Chal","Takhar",0,0,0,0,1,0
+"338","Darqad","Takhar","Darqad","Takhar",0,0,0,0,1,0
+"339","Farkhar","Takhar","Farkhar","Takhar",0,0,0,0,1,0
+"340","Kalafgan","Takhar","Kalafgan","Takhar",0,0,0,0,1,0
+"341","Khwaja Ghar","Takhar","Khwaja Ghar","Takhar",0,0,0,0,1,0
+"342","Rustaq","Takhar","Rustaq","Takhar",0,0,0,0,1,0
+"343","Warsaj","Takhar","Warsaj","Takhar",0,0,0,0,1,0
+"344","Yangi Qala","Takhar","Yangi Qala","Takhar",0,0,0,0,1,0
+"345","Dihrawud","Uruzgan","Dihrawud","Uruzgan",0,0,0,0,1,0
+"346","Khas Uruzgan","Uruzgan","Khas Uruzgan","Uruzgan",0,0,0,0,1,0
+"347","Shahidi Hasas","Uruzgan","Shahidi Hasas","Uruzgan",0,0,0,0,1,0
+"348","Jalrez","Wardak","Jalrez","Wardak",0,0,0,0,1,0
+"349","Arghandab","Zabul","Arghandab","Zabul",0,0,0,0,1,0
+"350","Atghar","Zabul","Atghar","Zabul",0,0,0,0,1,0
+"351","Daychopan","Zabul","Daychopan","Zabul",0,0,0,0,1,0
+"352","Mizan","Zabul","Mizan","Zabul",0,0,0,0,1,0
+"353","Tarnak wa Jaldak","Zabul","Tarnak Wa Jaldak","Zabul",0,0,0,0,1,0
+"354","Dahana-i- Ghuri","Baghlan","Dahana-I-Ghori","Baghlan",0,0,0,0,0,1
+"355","Dushi","Baghlan","Doshi","Baghlan",0,0,0,0,0,1
+"356","Talah wa Barfak","Baghlan","Tala Wa Barfak","Baghlan",0,0,0,0,0,1
+"357","Dehdadi","Balkh","Dihdadi","Balkh",0,0,0,0,0,1
+"358","Kishindeh","Balkh","Kishindih","Balkh",0,0,0,0,0,1
+"359","Sholgarah","Balkh","Sholgara","Balkh",0,0,0,0,0,1
+"360","Shebar","Bamyan","Shibar","Bamyan",0,0,0,0,0,1
+"361","Gizab","Day Kundi","Gizab","Daykundi",0,0,0,0,0,1
+"362","Shahristan","Day Kundi","Shahristan","Daykundi",0,0,0,0,0,1
+"363","Anar Darah","Farah","Anar Dara","Farah",0,0,0,0,0,1
+"364","Khaki-Safed","Farah","Khaki Safed","Farah",0,0,0,0,0,1
+"365","Pur Chaman","Farah","Purchaman","Farah",0,0,0,0,0,1
+"366","Bil Chiragh","Faryab","Bilchiragh","Faryab",0,0,0,0,0,1
+"367","Maimanah","Faryab","Maymana","Faryab",0,0,0,0,0,1
+"368","Qaisar","Faryab","Qaysar","Faryab",0,0,0,0,0,1
+"369","Deh Yak","Ghazni","Dihyak","Ghazni",0,0,0,0,0,1
+"370","Jaghatu *","Ghazni","Jaghatu","Ghazni",0,0,0,0,0,1
+"371","Qara Bagh","Ghazni","Qarabagh","Ghazni",0,0,0,0,0,1
+"372","Zanakhan","Ghazni","Zana Khan","Ghazni",0,0,0,0,0,1
+"373","Dishu","Hilmand","Disho","Hilmand",0,0,0,0,0,1
+"374","Fersi","Hirat","Farsi","Hirat",0,0,0,0,0,1
+"375","Enjil","Hirat","Injil","Hirat",0,0,0,0,0,1
+"376","Kohsan","Hirat","Kuhsan","Hirat",0,0,0,0,0,1
+"377","Aqchah","Jawzjan","Aqcha","Jawzjan",0,0,0,0,0,1
+"378","DehSabz","Kabul","Dih Sabz","Kabul",0,0,0,0,0,1
+"379","Gulara","Kabul","Gul dara","Kabul",0,0,0,0,0,1
+"380","Mir Bacha Kot","Kabul","Mirbacha Kot","Kabul",0,0,0,0,0,1
+"381","Qara Bagh","Kabul","Qarabagh","Kabul",0,0,0,0,0,1
+"382","Surubi","Kabul","Surobi","Kabul",0,0,0,0,0,1
+"383","Maiwand","Kandahar","Maywand","Kandahar",0,0,0,0,0,1
+"384","Koh Band","Kapisa","Kohband","Kapisa",0,0,0,0,0,1
+"385","Jaji Maidan","Khost","Jaji Maydan","Khost",0,0,0,0,0,1
+"386","NadirShah Kot","Khost","Nadir Shah Kot","Khost",0,0,0,0,0,1
+"387","Khanabad","Kunduz","Khan Abad","Kunduz",0,0,0,0,0,1
+"388","Alisheng","Laghman","Alishing","Laghman",0,0,0,0,0,1
+"389","Khoshi","Logar","Khushi","Logar",0,0,0,0,0,1
+"390","Pul-i-Alam","Logar","Puli Alam","Logar",0,0,0,0,0,1
+"391","Hesarak","Nangarhar","Hisarak","Nangarhar",0,0,0,0,0,1
+"392","Khugyani","Nangarhar","Khogyani","Nangarhar",0,0,0,0,0,1
+"393","Kuzkunar","Nangarhar","Kuz Kunar","Nangarhar",0,0,0,0,0,1
+"394","Mohmand Dara","Nangarhar","Muhmand Dara","Nangarhar",0,0,0,0,0,1
+"395","Surkh Rud","Nangarhar","Surkh Rod","Nangarhar",0,0,0,0,0,1
+"396","Chahar Burjak","Nimroz","Char Burjak","Nimroz",0,0,0,0,0,1
+"397","Barg-i-Matal","Nuristan","Bargi Matal","Nuristan",0,0,0,0,0,1
+"398","Barmal","Paktika","Burmul","Paktika",0,0,0,0,0,1
+"399","Giyan","Paktika","Gayan","Paktika",0,0,0,0,0,1
+"400","Sar Rowza","Paktika","Sar Hawza","Paktika",0,0,0,0,0,1
+"401","Sarubi","Paktika","Sarobi","Paktika",0,0,0,0,0,1
+"402","Wazahkhwah","Paktika","Wazakhwa","Paktika",0,0,0,0,0,1
+"403","Ziruk","Paktika","Ziluk","Paktika",0,0,0,0,0,1
+"404","Sayyid Karam","Paktya","Sayid Karam","Paktya",0,0,0,0,0,1
+"405","Panjshir","Panjshir","Panjsher","Panjshir",0,0,0,0,0,1
+"406","Surkh-i-Parsa","Parwan","Surkhi Parsa","Parwan",0,0,0,0,0,1
+"407","Khuram wa Sar Bagh","Samangan","Khuram Wa Sarbagh","Samangan",0,0,0,0,0,1
+"408","Eshkamish","Takhar","Ishkamish","Takhar",0,0,0,0,0,1
+"409","Chorah","Uruzgan","Chora","Uruzgan",0,0,0,0,0,1
+"410","Daimirdad","Wardak","Daymirdad","Wardak",0,0,0,0,0,1
+"411","Sayyidabad","Wardak","Sayid Abad","Wardak",0,0,0,0,0,1
+"412","Shah Joi","Zabul","Shahjoy","Zabul",0,0,0,0,0,1
+"413","Shinkai","Zabul","Shinkay","Zabul",0,0,0,0,0,1

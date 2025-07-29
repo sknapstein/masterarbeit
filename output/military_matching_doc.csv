@@ -1,0 +1,53 @@
+"province","district","n_installations","types","forces","GADM_province","GADM_district","perf_match","lv_1_match","lv_2_match","inve_match","no_match"
+"Badghis","Murghab",2,"FOB","ANA, Italian Army  USAF","Badghis","Murghab",1,0,0,0,0
+"Farah","Bala Buluk",1,"FOB","Italian Army","Farah","Bala Buluk",1,0,0,0,0
+"Faryab","Maymana",1,"Camp","Norwegian Army","Faryab","Maymana",1,0,0,0,0
+"Kabul","Surobi",1,"Camp","French Army","Kabul","Surobi",1,0,0,0,0
+"Kandahar","Daman",1,"Camp","Australian Army","Kandahar","Daman",1,0,0,0,0
+"Kandahar","Maywand",2,"FOB, COP","US Army","Kandahar","Maywand",1,0,0,0,0
+"Kandahar","Panjwayi",2,"FOB","US Army
+ USMC
+ Canadian Army
+ Afghan National Army, Canadian Army
+ US Army
+ USMC
+ Afghan National Army","Kandahar","Panjwayi",1,0,0,0,0
+"Kandahar","Shah Wali Kot",1,"FOB","Canadian Army","Kandahar","Shah Wali Kot",1,0,0,0,0
+"Kapisa","Alasay",1,"COP","US Army French Army  Afghan National Army (ANA)","Kapisa","Alasay",1,0,0,0,0
+"Khost","Khost (Matun)",1,"FOB","US Army USSOCOM CIA","Khost","Khost (Matun)",1,0,0,0,0
+"Khost","Sabari",1,"COP","US Army","Khost","Sabari",1,0,0,0,0
+"Kunar","Dara-I-Pech",1,"Fire Base","","Kunar","Dara-i-Pech",1,0,0,0,0
+"Paktika","Dila",1,"FOB","US Army","Paktika","Dila",1,0,0,0,0
+"Parwan","Bagram",4,"Airfield, Camp","US Army USAF Czech Republic Georgian Land Forces ANA Polish Land Forces Ugandan Reed GuardsBosnia and Herzegovina Army ROK Army Mongolian Army, US Army, Royal Marines (RM)","Parwan","Bagram",1,0,0,0,0
+"Wardak","Chak",1,"COP","US Army
+ ANA","Wardak","Chak",1,0,0,0,0
+"Zabul","Mizan",1,"FOB","US Army","Zabul","Mizan",1,0,0,0,0
+"Balkh","Mazar-e-Sharif",2,"Camp","US Army","Balkh","Mazar-i-Sharif",0,1,0,0,0
+"Helmand","Nad Ali",1,"Patrol Base","British Army RM","Hilmand","Nad Ali",0,1,0,0,0
+"Helmand","Nahri Saraj",1,"FOB","British Army RM","Hilmand","Nahri Sarraj",0,1,0,0,0
+"Herat","Shindand",1,"FOB","Italian Army","Hirat","Shindand",0,1,0,0,0
+"Khost","Mandozayi",1,"Camp","US Army","Khost","Mando Zayi",0,1,0,0,0
+"Kunar","Asadabad",1,"Camp","US Army","Kunar","Asad abad",0,1,0,0,0
+"Paktiya","Chamkani",1,"COP","US Army US Special Forces","Paktya","Chamkani",0,1,0,0,0
+"Paktiya","Gardez",1,"FOB","US Army","Paktya","Gardez",0,1,0,0,0
+"Paktiya","Shwak",1,"COP","US Army","Paktya","Shwak",0,1,0,0,0
+"Zabul","Shah Joy",1,"FOB","US Army","Zabul","Shahjoy",0,1,0,0,0
+"Nangarhar","Momand Dara",1,"Fire Base","US Army","Nangarhar","Muhmand Dara",0,0,1,0,0
+"Paktika","Barmal",1,"Fire Base","US Army CIA","Paktika","Burmul",0,0,1,0,0
+"Wardak","Saydabad",1,"COP","US Army","Wardak","Sayid Abad",0,0,1,0,0
+"Balkh","Deh Dadi, Dihdadi",1,"FOB","US Army","Balkh","Dihdadi",0,0,0,1,0
+"Farah","Farah",1,"FOB","Italian Army","Farah","Farah City",0,0,0,1,0
+"Kabul","Kabul",11,"Camp","US Army, US Army Canadian Army, Italian Army","Kabul","Kabul City",0,0,0,1,0
+"Kandahar","Kandahar",2,"Airfield, Camp","Belgian Air Force (BAF)
+ Royal Air Force (RAF)
+ Royal Canadian Air Force (RCAF)
+ Royal Netherlands Air Force (RNLAF)
+ US Army
+ US Air Force, RNLAF
+ US Army
+ US Air Force","Kandahar","Kandahar City",0,0,0,1,0
+"Kandahar","Zhari",2,"FOB","US Army
+ Afghan National Army, US Army","Kandahar","Panjwayi",0,0,0,1,0
+"Khost","Tirazayi",1,"COP","US Army","Khost","Tere Zayi",0,0,0,1,0
+"Nimruz","Delaram",1,"FOB","USMC","Nimroz","Khash Rod",0,0,0,1,0
+"Paktiya","Gerda Serai",1,"Fire Base","US Army ANA","Paktya",NA,0,0,0,0,1
