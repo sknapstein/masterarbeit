@@ -5,6 +5,10 @@ library(purrr)
 library(ggplot2)
 library(broom)
 library(readr)
+library(here)
+
+ntl_poppy <- readRDS(here("output", "cache", "ntl_poppy.rds"))
+
 
 cutoffs <- c(10, 50, 170, 500, 1000)
 
@@ -13,7 +17,7 @@ dir.create(here("output", "did_poppy"), showWarnings = FALSE, recursive = TRUE)
 
 # Ergebnisse für alle Cutoffs sammeln
 ev_st_poppy <- map_df(cutoffs, function(cutoff) {
-  ntl_poppy_ban_data <- ntl_poppy %>%
+  ntl_poppy_data <- ntl_poppy %>%
     mutate(dummy_poppy = ifelse(`2020` > cutoff, 1, 0)) %>%
     select(GID_2, dummy_poppy, starts_with("NTL_")) %>%
     pivot_longer(
@@ -31,7 +35,7 @@ ev_st_poppy <- map_df(cutoffs, function(cutoff) {
   
   model <- feols(
     ln_ntl ~ i(event_time, dummy_poppy, ref = 0) | GID_2 + year,
-    data = ntl_poppy_ban_data,
+    data = ntl_poppy_data,
     cluster = ~GID_2
   )
   
@@ -52,7 +56,7 @@ ev_st_poppy <- map_df(cutoffs, function(cutoff) {
 })
 
 # Tabelle speichern
-write_csv(ev_st_poppy, here("output", "did_poppy", "event_study_all_cutoffs.csv"))
+write_csv(ev_st_poppy, here("output", "did_poppy", "event_study_all_cutoffs_ref2021.csv"))
 
 # Plot erstellen
 plot_all <- ggplot(ev_st_poppy, aes(x = factor(cutoff), y = estimate, fill = factor(event_time))) +
@@ -69,10 +73,10 @@ plot_all <- ggplot(ev_st_poppy, aes(x = factor(cutoff), y = estimate, fill = fac
     size = 5
   ) +
   labs(
-    title = "Effect of 2021 Poppy Ban by Cutoff Threshold",
+    title = "Development of Poppy Districts by different Cutoff values",
     x = "Cutoff Value (number of poppy ha in 2020)",
     y = "Estimated Effect on log(NTL + 1)",
-    fill = "Years after\nban (event time)"
+    fill = "Years after Taliban Takeover 2021"
   ) +
   theme_minimal(base_family = "sans") +
   theme(
@@ -83,7 +87,7 @@ plot_all <- ggplot(ev_st_poppy, aes(x = factor(cutoff), y = estimate, fill = fac
 
 # Plot speichern
 ggsave(
-  filename = "event_study_cutoff_comparison.png",
+  filename = "event_study_cutoff_comparison_ref2021.png",
   plot = plot_all,
   path = here("output", "did_poppy"),
   width = 8,

@@ -47,6 +47,3 @@ did_model <- feols(
 )
 
 summary(did_model, cluster = ~NAME_1)
-
-
-
