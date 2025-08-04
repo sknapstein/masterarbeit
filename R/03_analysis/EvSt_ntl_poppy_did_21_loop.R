@@ -31,10 +31,10 @@ ev_st_poppy <- map_df(cutoffs, function(cutoff) {
       event_time = year - 2021,
       ln_ntl = log(ntl + 1)
     ) %>%
-    filter(year %in% 2019:2023)
+    filter(year %in% 2018:2023)
   
   model <- feols(
-    ln_ntl ~ i(event_time, dummy_poppy, ref = 0) | GID_2 + year,
+    ln_ntl ~ i(event_time, dummy_poppy, ref = -1) | GID_2 + year,
     data = ntl_poppy_data,
     cluster = ~GID_2
   )
@@ -56,7 +56,7 @@ ev_st_poppy <- map_df(cutoffs, function(cutoff) {
 })
 
 # Tabelle speichern
-write_csv(ev_st_poppy, here("output", "did_poppy", "event_study_all_cutoffs_ref2021.csv"))
+write_csv(ev_st_poppy, here("output", "did_poppy", "event_study_all_cutoffs_ref2020.csv"))
 
 # Plot erstellen
 plot_all <- ggplot(ev_st_poppy, aes(x = factor(cutoff), y = estimate, fill = factor(event_time))) +
@@ -87,7 +87,7 @@ plot_all <- ggplot(ev_st_poppy, aes(x = factor(cutoff), y = estimate, fill = fac
 
 # Plot speichern
 ggsave(
-  filename = "event_study_cutoff_comparison_ref2021.png",
+  filename = "event_study_cutoff_comparison_ref2020.png",
   plot = plot_all,
   path = here("output", "did_poppy"),
   width = 8,

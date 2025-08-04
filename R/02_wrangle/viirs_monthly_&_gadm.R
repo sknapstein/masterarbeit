@@ -126,3 +126,88 @@ View(sf_ntl_monthly)
 # Speichern
 saveRDS(sf_ntl_monthly, here("output", "cache", "sf_ntl_monthly_updated.rds"))
 
+
+### ICH HABE VIELE NA UND NAN IN DEM DATENSATZ ENTDECKT
+## DER SACHE MÖCHTE ICH AUF DEN GRUND GEHEN
+
+sf_ntl_monthly_updated <- readRDS(here("output", "cache", "sf_ntl_monthly_updated.rds"))
+
+df_ntl_month <- sf_ntl_monthly_updated %>% 
+  st_drop_geometry() %>%
+  select(starts_with("NTL_"))
+
+# Anzahl NA pro Spalte
+na_counts <- colSums(is.na(df_ntl_month))
+
+# Anzahl NaN pro Spalte
+nan_counts <- colSums(is.nan(as.matrix(df_ntl_month)))
+
+# Ergebnis kombinieren
+NA_summary <- data.frame(
+  Variable = names(df_ntl_month),
+  NA_count = na_counts,
+  NaN_count = nan_counts
+)
+
+NA_summary <- NA_summary %>%
+  filter(NA_count > 1 | NaN_count > 1)
+
+
+# Monat aus Variable extrahieren (z. B. "NTL_202006_sum_masked" → "06")
+NA_summary <- NA_summary %>%
+  mutate(
+    Monat = substr(Variable, 9, 10)  # Zeichen 9–10 = Monat
+  )
+
+library(writexl)
+write_xlsx(NA_summary, here("output", "NTL_NA_summary.xlsx"))
+
+
+# Gruppieren nach Monat, aggregieren der Summen
+NA_summary_monthly <- NA_summary %>%
+  group_by(Monat) %>%
+  summarise(
+    total_NA = sum(NA_count, na.rm = TRUE),
+    total_NaN = sum(NaN_count, na.rm = TRUE)
+  ) %>%
+  arrange(Monat)
+
+
+# Liste problematischer Spalten
+problem_months <- NA_summary$Variable
+
+# Nur die betroffenen Spalten + ID
+ntl_problem_subset <- sf_ntl_monthly_updated %>%
+  st_drop_geometry() %>%
+  select(ID, NAME_1, NAME_2, all_of(problem_months))
+
+ntl_problem_subset <- ntl_problem_subset %>%
+  mutate(
+    NA_count = rowSums(is.na(.)),
+    NaN_count = rowSums(sapply(., function(x) is.nan(as.numeric(x))))
+  ) %>%
+  select(ID, NAME_1, NAME_2, NA_count, NaN_count)
+
+
+# Mergen mit Geometrien
+sf_district_missing <- sf_ntl_monthly_updated %>%
+  select(ID, geometry) %>%
+  left_join(ntl_problem_subset, by = "ID")
+
+library(ggplot2)
+
+ggplot(sf_district_missing) +
+  geom_sf(aes(fill = NA_count)) +
+  scale_fill_viridis_c(option = "inferno", na.value = "lightgrey") +
+  labs(title = "Anzahl NA-Werte pro Distrikt", fill = "NA count") +
+  theme_minimal()
+
+ggsave(
+  filename = here::here("output", "plots", "na_count_districts.png"),
+  width = 8,
+  height = 6,
+  dpi = 300
+)
+
+
+
