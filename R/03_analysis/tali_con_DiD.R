@@ -34,8 +34,9 @@ ntl_tali_1 <- ntl_tali %>%
 
 # 1. Daten vorbereiten im Long Format
 did_data_tali <- ntl_tali_1 %>%
-  select(GID_2, tali_cont_bin,
-         NTL_2020_avg_masked_mean,
+  select(GID_2, GID_1, tali_cont_bin,
+         NTL_2020_avg_masked_mean, 
+         NTL_2021_avg_masked_mean,
          NTL_2022_avg_masked_mean) %>%
   pivot_longer(
     cols = starts_with("NTL_"),
@@ -45,7 +46,7 @@ did_data_tali <- ntl_tali_1 %>%
   ) %>%
   mutate(
     year = as.integer(year),
-    post = ifelse(year > 2021, 1, 0),
+    post = ifelse(year >= 2021, 1, 0),
     ln_ntl = log(ntl + 1)  # log transformation to handle zeros
   )
 
@@ -53,10 +54,13 @@ did_data_tali <- ntl_tali_1 %>%
 did_tali <- feols(
   ln_ntl ~ i(post, tali_cont_bin, ref = 0) | GID_2 + year,
   data = did_data_tali,
-  cluster = ~GID_2
+  cluster = ~GID_1
 )
 
 summary(did_tali)
+
+etable(did_tali, tex = TRUE, file = here("output", "tali", "tali_ntl_year_2021_DiD.tex"))
+
 
 ########
 
@@ -78,9 +82,10 @@ ntl_tali_2 <- ntl_tali %>%
 
 
 # 1. Daten vorbereiten im Long Format
-did_data_tali <- ntl_tali_1 %>%
-  select(GID_2, tali_cont_bin,
-         NTL_2020_avg_masked_mean,
+did_data_tali_2 <- ntl_tali_2 %>%
+  select(GID_2, GID_1, tali_cont_bin,
+         NTL_2020_avg_masked_mean, 
+         NTL_2021_avg_masked_mean,
          NTL_2022_avg_masked_mean) %>%
   pivot_longer(
     cols = starts_with("NTL_"),
@@ -90,15 +95,15 @@ did_data_tali <- ntl_tali_1 %>%
   ) %>%
   mutate(
     year = as.integer(year),
-    post = ifelse(year > 2021, 1, 0),
+    post = ifelse(year >= 2021, 1, 0),
     ln_ntl = log(ntl + 1)  # log transformation to handle zeros
   )
 
 # 2. Difference-in-Differences Modell schätzen
-did_tali <- feols(
+did_tali_2 <- feols(
   ln_ntl ~ i(post, tali_cont_bin, ref = 0) | GID_2 + year,
-  data = did_data_tali,
-  cluster = ~GID_2
+  data = did_data_tali_2,
+  cluster = ~GID_1
 )
 
-summary(did_tali)
+summary(did_tali_2)

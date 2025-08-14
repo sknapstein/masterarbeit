@@ -1,0 +1,34 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]},
+column{2}={}{halign=c,},
+column{1}={}{halign=l,},
+hline{14}={1-2}{solid, black, 0.05em},
+}                     %% tabularray inner close
+\toprule
+& Event Study TALI \\ \midrule %% TinyTableHeader
+year = 2018 × tali\_cont\_bin & \num{0.004}*** \\
+& (\num{0.001}) \\
+year = 2019 × tali\_cont\_bin & \num{0.003}** \\
+& (\num{0.001}) \\
+year = 2021 × tali\_cont\_bin & \num{0.000} \\
+& (\num{0.002}) \\
+year = 2022 × tali\_cont\_bin & \num{0.009} \\
+& (\num{0.006}) \\
+year = 2023 × tali\_cont\_bin & \num{0.002} \\
+& (\num{0.007}) \\
+year = 2024 × tali\_cont\_bin & \num{-0.008} \\
+& (\num{0.007}) \\
+Num.Obs. & \num{2296} \\
+R2 & \num{0.966} \\
+RMSE & \num{0.05} \\
+FE: GID\_2 & X \\
+FE: year & X \\
+\bottomrule
+\end{talltblr}
+\end{table}

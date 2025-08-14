@@ -5,7 +5,7 @@ library(ggpattern)
 
 
 
-gadm_with_military <- readRDS(here::here("output", "gadm_with_military.rds"))
+gadm_with_military <- readRDS(here::here("output","cache", "gadm_with_military.rds"))
 
 # ich will auch alle distrikte klassifizieren, die angrenzen
 
@@ -35,7 +35,7 @@ gadm_with_military$any_military <- pmax(
 
 ### SPEICHERN ###
 
-saveRDS(gadm_with_military, here::here("output", "gadm_with_military.rds"))
+saveRDS(gadm_with_military, here::here("output", "cache", "gadm_with_military.rds"))
 
 
 # Create directory if it doesn't exist
