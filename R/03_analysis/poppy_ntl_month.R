@@ -150,7 +150,7 @@ for (th in thresholds) {
   
   # 5. Plot speichern
   ggsave(
-    here("output", "did_poppy", "monthly", paste0("event_study_threshold_", th, ".png")),
+    here("output", "poppy", "monthly", paste0("event_study_threshold_", th, ".png")),
     plot = p, width = 8, height = 6
   )
 }

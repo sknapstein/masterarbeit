@@ -638,7 +638,7 @@ tali_info <- d_gadm_tali %>%
 ntl_tali <- sf_ntl_annu_final %>%
   left_join(tali_info, by = c("NAME_1", "NAME_2"))
 
-saveRDS(ntl_tali, here("output", "ntl_tali.rds"))
+saveRDS(ntl_tali, here("output", "cache", "ntl_tali.rds"))
 
 
 # TODO : Es scheint so, als hätten alle Distrikte wo mehrere Distrikte gemergt wurden, ein Problem damit tali_valu anzuzugen.

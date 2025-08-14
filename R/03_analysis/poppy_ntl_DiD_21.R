@@ -2,8 +2,14 @@
 
 # ntl_poppy vereint beide datensätze
 
+ntl_poppy <- readRDS(here("output", "cache", "ntl_poppy.rds"))
+
 # eine coding spalte für 2021 poppy anbau
 # dann diff-in-diff analyse machen
+
+
+library(dplyr)
+library(tidyr)
 
 quantile(ntl_poppy$"2020", probs = seq(0, 1, 0.1), na.rm = TRUE)
 #80% quantil beginnt ab 170 --> substanzieller anbau beginnt
@@ -12,14 +18,18 @@ quantile(ntl_poppy$"2020", probs = seq(0, 1, 0.1), na.rm = TRUE)
 
 
 ntl_poppy <- ntl_poppy %>%
-  mutate(dummy_poppy_20 = ifelse(`2020` > 500, 1, 0))
+  mutate(dummy_poppy_20 = ifelse(`2020` > 170, 1, 0))
 
 table(ntl_poppy$dummy_poppy_20, useNA = "ifany")
+#  bei 170 ha cutoff
 # 0   1 
 #261  67 
 
-library(dplyr)
-library(tidyr)
+#bei 0 Grenzwert (wie bei anderem Paper)
+#0   1 
+#190 138 
+
+
 
 did_data_poppy <- ntl_poppy %>%
   select(GID_2, dummy_poppy_20,
@@ -62,7 +72,7 @@ did_tidy <- tidy(did_poppy_21) %>%
   )
 
 # Tabelle speichern
-write_csv(did_tidy, here("output", "did_poppy", "did_poppy_21.csv"))
+write_csv(did_tidy, here("output", "poppy", "did_poppy_21.csv"))
 
 # Plot erstellen
 plot_did <- ggplot(did_tidy, aes(x = term, y = estimate)) +
@@ -85,7 +95,7 @@ plot_did <- ggplot(did_tidy, aes(x = term, y = estimate)) +
 ggsave(
   filename = "did_poppy_21_plot.png",
   plot = plot_did,
-  path = here("output", "did_poppy"),
+  path = here("output", "poppy"),
   width = 8,
   height = 5,
   dpi = 300

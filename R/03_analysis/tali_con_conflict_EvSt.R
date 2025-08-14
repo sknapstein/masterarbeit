@@ -79,7 +79,7 @@ eventstudy_tali <- feols(
 # Time effects are captured via i(rel_year), so year fixed effects are not added separately.
 
 # Speicherort festlegen
-png(filename = here("output", "did_tali", "eventstudy_contested_plot.png"),
+png(filename = here("output", "tali", "eventstudy_contested_plot.png"),
     width = 800, height = 600, res = 150)
 
 iplot(eventstudy_tali,
@@ -110,7 +110,7 @@ eventstudy_table <- tidy(eventstudy_tali, conf.int = TRUE) %>%
 print(eventstudy_table)
 
 # Als CSV speichern
-write_csv(eventstudy_table, here("output", "did_tali", "eventstudy_contested_results.csv"))
+write_csv(eventstudy_table, here("output", "tali", "eventstudy_contested_results.csv"))
 
 
 # ergbnisse eher schlecht

@@ -3,16 +3,21 @@ library(dplyr)
 library(tidyr)
 library(purrr)
 library(ggplot2)
+library(here)
+
+ntl_poppy <- readRDS(here("output", "cache", "ntl_poppy.rds"))
+
 
 # Schwellenwerte für das Dummy-Kriterium
-cutoffs <- c(10, 50, 170, 500, 1000)
+cutoffs <- c(0, 50, 170, 500, 1000)
 
 library(broom)
 
 run_event_model <- function(cutoff) {
   ntl_poppy_ban_data <- ntl_poppy %>%
-    mutate(dummy_poppy = ifelse(`2022` > cutoff, 1, 0)) %>%
-    select(GID_2, dummy_poppy, starts_with("NTL_")) %>%
+    mutate(dummy_poppy = ifelse(`2021` > cutoff, 1, 0)) %>%
+    # 
+    select(GID_1, GID_2, dummy_poppy, starts_with("NTL_"))%>%
     pivot_longer(
       cols = starts_with("NTL_"),
       names_to = "year",
@@ -21,25 +26,24 @@ run_event_model <- function(cutoff) {
     ) %>%
     mutate(
       year = as.integer(year),
-      event_time = year - 2022,
+      event_time = year - 2022, #treatment year ist 2022
       ln_ntl = log(ntl + 1)
     ) %>%
-    filter(year %in% 2020:2024)
+    filter(year %in% 2019:2024)
   
   model <- feols(
-    ln_ntl ~ i(event_time, dummy_poppy, ref = 0) | GID_2 + year,
+    ln_ntl ~ i(event_time, dummy_poppy, ref = -1) | GID_2 + year, #referenzjahr ist 2021 
     data = ntl_poppy_ban_data,
-    cluster = ~GID_2
+    cluster = ~GID_1
   )
   
   tidy_model <- tidy(model)
   
-  # Filter auf die zwei gewünschten Event-Zeiten
-  tidy_model %>%
-    filter(term %in% c("event_time::1:dummy_poppy", "event_time::2:dummy_poppy")) %>%
+  tidy(model) %>%
+    filter(grepl("^event_time::", term)) %>%  # nur Event-Times
     mutate(
-      cutoff = cutoff,
-      event_time = ifelse(term == "event_time::1:dummy_poppy", 1, 2)
+      cutoff     = cutoff,
+      event_time = as.integer(sub("event_time::(-?\\d+):dummy_poppy", "\\1", term))
     ) %>%
     select(cutoff, event_time, estimate, std.error, p.value)
 }
@@ -74,9 +78,9 @@ plot_cutoff <- ggplot(table_cutoff, aes(x = cutoff, y = estimate, fill = event_t
   ) +
   labs(
     title = "Effect of Poppy Ban by Cutoff Threshold",
-    x = "Cutoff Value (number of poppy ha in 2022)",
+    x = "Cutoff Value (number of poppy ha in 2021)",
     y = "Estimated Effect on log(NTL + 1)",
-    fill = "Years after\nban (event time)"
+    fill = "Years after\nban (event time = April 2022)"
   ) +
   theme_minimal(base_family = "sans") +
   theme(
@@ -90,9 +94,9 @@ plot_cutoff <- ggplot(table_cutoff, aes(x = cutoff, y = estimate, fill = event_t
 
 # Plot speichern für PowerPoint
 ggsave(
-  filename = "event_study_cutoff_comparison.png",
+  filename = "poppy_ban_2022_cutoff_comparison.png",
   plot = plot_cutoff,
-  path = here("output", "ev_st_poppy_ban"),
+  path = here("output", "poppy_ban"),
   width = 8,
   height = 5,
   dpi = 300

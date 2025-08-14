@@ -4,6 +4,8 @@ library(dplyr)
 library(purrr)
 library(stringr)
 library(here)
+library(tidyr)
+
 
 # Pfad zur monatlichen Datenbasis
 viirs_monthly_dir <- "Z:/VIIRS_monthly_nightlights/monthly/75N060E"
@@ -209,5 +211,42 @@ ggsave(
   dpi = 300
 )
 
+
+##### OKAY, neuer Plan: Die Monate in Quartale einteilen
+
+# Datensatz kopieren
+sf_ntl_quarterly <- sf_ntl_monthly_updated %>%
+  # ins lange Format: jede Zeile = ein Distrikt-Monat
+  pivot_longer(
+    cols = starts_with("NTL_"),
+    names_to = "date_var",
+    values_to = "ntl_value"
+  ) %>%
+  # Jahr und Monat extrahieren
+  mutate(
+    year = str_sub(date_var, 5, 8),
+    month = str_sub(date_var, 9, 10),
+    year = as.integer(year),
+    month = as.integer(month),
+    quarter = case_when(
+      month %in% 1:3 ~ 1,
+      month %in% 4:6 ~ 2,
+      month %in% 7:9 ~ 3,
+      month %in% 10:12 ~ 4
+    ),
+    quarter_label = paste0(year, "Q", quarter)
+  ) %>%
+  # Quartalsdurchschnitt berechnen (NAs werden automatisch ignoriert mit na.rm = TRUE)
+  group_by(across(c(GID_0:geometry)), quarter_label) %>%
+  summarise(ntl_value = mean(ntl_value, na.rm = TRUE), .groups = "drop") %>%
+  # ins breite Format zurück
+  pivot_wider(
+    names_from = quarter_label,
+    values_from = ntl_value,
+    names_prefix = "NTL_",
+    names_sep = "_"
+  )
+
+saveRDS(sf_ntl_quarterly, here("output", "cache", "sf_ntl_quarterly.rds"))
 
 

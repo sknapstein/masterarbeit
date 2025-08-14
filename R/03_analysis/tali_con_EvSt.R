@@ -41,7 +41,7 @@ eventstudy_tali <- feols(
 
 
 # Speicherort festlegen
-png(filename = here("output", "did_tali", "eventstudy_tali_plot.png"),
+png(filename = here("output", "tali", "eventstudy_tali_plot.png"),
     width = 800, height = 600, res = 150)
 
 iplot(eventstudy_tali,
@@ -72,6 +72,6 @@ eventstudy_table <- tidy(eventstudy_tali, conf.int = TRUE) %>%
 
 print(eventstudy_table)
 
-write_csv(eventstudy_table, here("output", "did_tali", "eventstudy_tali_manual.csv"))
+write_csv(eventstudy_table, here("output", "tali", "eventstudy_tali_manual.csv"))
 
 
