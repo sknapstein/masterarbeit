@@ -35,11 +35,11 @@ saveRDS(ntl_quart_poppy, file = here("output", "cache", "ntl_quart_poppy.rds"))
 #### JETZT KÖNNEN WIR UNS AN DIE ANALYSE MACHEN
 
 ntl_quart_poppy <- ntl_quart_poppy %>%
-  mutate(dummy_poppy_20 = ifelse(`2020` > 170, 1, 0))
+  mutate(dummy_poppy_20_0 = ifelse(`2020` > 0, 1, 0))
 
 
 ntl_quart_poppy_long <- ntl_quart_poppy %>%
-  select(ID, dummy_poppy_20, NAME_1, NAME_2, starts_with("NTL_")) %>%
+  select(ID, dummy_poppy_20_0, NAME_1, NAME_2, starts_with("NTL_")) %>%
   pivot_longer(
     cols = starts_with("NTL_"),
     names_to = c("year", "quarter"),
@@ -52,7 +52,7 @@ ntl_quart_poppy_long <- ntl_quart_poppy %>%
     quarter = as.integer(quarter),
     ln_ntl = log(ntl + 1),
     post = ifelse(year > 2021 | (year == 2021 & quarter >= 3), 1, 0),  # ab Q3 2021 = Post
-    treated = dummy_poppy_20,
+    treated = dummy_poppy_20_0,
     time_fe = factor(paste(year, quarter, sep = "Q")),
     district_fe = factor(ID),
     event_time = (year - 2021) * 4 + (quarter - 3)  # 0 = Q3 2021 (Treatmentstart)
@@ -68,6 +68,24 @@ es_quart_poppy <- feols(
 
 summary(es_quart_poppy)
 
+# Zusammenfassung erzeugen
+summ_text <- capture.output(summary(es_quart_poppy))
+
+# Als .txt sichern
+writeLines(summ_text, here::here("output", "poppy", "poppy_ntl_quart_2021_EvSt_summary.txt"))
+
+
+etable(
+  es_quart_poppy,
+  title   = "Event Study (quarterly; ref: t-1)",
+  notes   = "Robust SE clustered at NAME_2. FE: district_fe & time_fe.",
+  fitstat = ~ r2 + n,
+  se      = "cluster",
+  cluster = ~ NAME_2,
+  file    = here("output", "poppy", "poppy_ntl_quart_2021_EvSt_etable.html"),
+  replace = TRUE
+)
+
 # Event study plot mit Quartalfarben
 
 # Koef-Tabelle extrahieren
@@ -82,6 +100,7 @@ event_df <- broom::tidy(es_quart_poppy) %>%
   )
 
 
+
 ggplot(event_df, aes(x = event_time, y = estimate, color = quarter)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_point(size = 2) +
@@ -89,14 +108,14 @@ ggplot(event_df, aes(x = event_time, y = estimate, color = quarter)) +
   scale_color_brewer(palette = "Set1", name = "Quarter") +
   labs(
     title = "Event Study: Quarterly Effects of Taliban Takeover",
-    subtitle = "Poppy Cultivating Districts (Ref: Q2 2021)",
-    x = "Event Time (quarters, relative to Q3 2021)",
-    y = "Estimate with 95% CI"
+    subtitle = "Poppy Cultivating Districts (> 0 ha)",
+    x = "Quarters relative to Q3 2021 = 0",
+    y = "Estimated Effect on log(NTL + 1)"
   ) +
   theme_minimal()
 
 ggsave(
-  filename = here::here("output", "poppy", "quarterly", "event_study_quarters_colored_th170.png"),
+  filename = here::here("output", "poppy", "quarterly", "event_study_quarters_colored_th0.png"),
   width = 8, height = 6
 )
 

@@ -1,0 +1,187 @@
+---
+title: "Zwischenergebnisse"
+author:
+  - Simon Knapstein
+date: 9/26/2025
+format: 
+  html:
+    toc: true
+    self-contained: true
+editor:
+  markdown: 
+    wrap: sentence
+---
+
+```{r, setup, include=FALSE}
+# Pakete laden
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(purrr)
+  library(ggplot2)
+  library(fixest)
+  library(broom)
+  library(here)
+  library(knitr)
+  library(ggplot2)
+})
+
+# Globale Chunk-Optionen
+knitr::opts_chunk$set(
+  echo    = FALSE,   # Code nicht anzeigen
+  message = FALSE,   # keine Startup-Messages
+  warning = TRUE    # Warnungen AN
+)
+```
+
+```{r, echo=FALSE, message=FALSE}
+# strg+alt+i = code-chunk
+
+#library(here)
+#table <- here(PFAD) %>%
+  #readRDS()
+#knitr::kable(table, caption="Text")
+
+```
+
+#Opium
+<!-- Opium wird nicht als Überschrift dargestellt -->
+
+I expected a positive difference-in-difference effect for districts with pre-takeover opium poppy cultivation.
+
+The results regarding my first hypothesis follow.
+
+::: panel-tabset
+### Yearly DiD
+
+```{r, echo=FALSE, message=FALSE}
+
+summary <- here::here("output", "tali", "tali_ntl_year_2021_DiD.html")
+cat(paste(readLines(summary), collapse = "\n"))
+```
+
+The variables 'treated' and 'post' have been removed because of collinearity.
+<!-- Hier könnte man noch mehr zu sagen, warum das egal ist -->
+
+### Yearly EvSt
+
+If poppy districts are defined as every district \> 0 ha poppy cultivation.
+
+```{r, echo = FALSE}
+
+ev_st_one <- read.csv(here("output", "poppy", "event_study_cutoff_0_ref2020.csv"))
+ 
+cutoff <- 0
+
+ggplot(ev_st_one, aes(x = event_time, y = estimate)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  geom_point(size = 2.5) +
+  geom_errorbar(aes(ymin = estimate - 1.96 * std.error,
+                    ymax = estimate + 1.96 * std.error),
+                width = 0.1) +
+  geom_text(aes(label = signif), vjust = -0.8, size = 4) +
+  scale_x_continuous(breaks = sort(unique(ev_st_one$event_time))) +
+  labs(
+    title = paste0("Event Study (Treatment > ", cutoff, " ha)"),
+    x = "t-2021",
+    y = "Estimated Effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans") +
+  theme(
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.position = "none"
+  )
+```
+
+I tried different relative cutoffs.
+For relative cutoffs ein divided the absolut poppy cultivation area per district by the area of irrigated land.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "poppy", "event_study_rel_cutoff_comparison_ref2020.png"))
+```
+
+
+Across all relative cutoffs there is no significant effect after Taliban takeover.
+For some cutoffs, significant coefficients appear in 2018 and 2019.
+This could point to different pre trends for districts with higher share of poppy cultivation.
+
+### Quarterly EvSt
+
+![](`r here::here("output", "poppy", "quarterly", "event_study_quarters_colored_th0.png")`)
+
+
+
+```{r, echo=FALSE}
+cat(paste(readLines(here::here("output","poppy","poppy_ntl_quart_2021_EvSt_etable.html")), collapse = "\n"))
+```
+<!-- Ich habe hier eine neue e-table eingefügt, einmal im Ergebnis überprüfen ob man dadurch die werte gut in spalten nebeneinander lesen kann -->
+
+:::
+
+#Poppy Ban
+
+Later, in March 2022 <!-- überprüfen --> the de-facto government announced a ban on Opium poppy cultivation. <!-- noch mehr einfügen ab wann der galt und ab wann effekte sichtbar sein könnten. Saisonalität und sooo -->
+
+I expect a negative difference-in-diffrence effect on districts which cultivated opium poppy before the ban (shows its effect). 
+
+
+::: panel-tabset
+
+###Yearly DiD
+
+
+```{r, echo=FALSE, message=FALSE}
+
+summary_2 <- here::here("output",  "poppy_ban", "poppy_ban_ntl_year_2021_DiD.html")
+
+cat(paste(readLines(summary_2), collapse = "\n"))
+```
+
+
+###Yearly EvSt
+
+
+###Quarterly EvSt
+
+
+:::
+
+There can be substantial doubt, the poppy ban showed effect already after its announcement in March 2022.
+Hence, I conduct the analysis as well for with march 2023 being the treatment event time <!-- nennt man das so?-->
+
+::: panel-tabset
+
+###Yearly EvSt
+
+
+###Quarterly EvSt
+
+:::
+
+
+#Taliban Control
+
+::: panel-tabset
+
+
+###Yearly DiD
+
+###Yearly EvSt
+
+###Quarterly EvSt
+
+:::
+
+#NATO Installations
+
+::: panel-tabset
+
+
+###Yearly DiD
+
+###Yearly EvSt
+
+###Quarterly EvSt
+:::

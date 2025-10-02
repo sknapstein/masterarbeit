@@ -63,14 +63,35 @@ summary(did_model, cluster = ~NAME_1)
 # Ergebnisse in Data Frame umwandeln
 did_results <- tidy(did_model, cluster = "NAME_1")
 
-# Ordner sicherstellen
+# Speichern
 dir.create(here("output", "poppy"), showWarnings = FALSE, recursive = TRUE)
+saveRDS(did_model, here("output", "Cache", "tali_ntl_year_2021_DiD_model.rds"))
 
-# CSV abspeichern
-write_csv(did_results, here("output", "poppy", "poppy_ntl_yearly_did_results_cutoff170.csv"))
+# 1) HTML table for Quarto (HTML)
+etable(
+  did_model,
+  title   = "DiD estimation",
+  notes   = "Robust SE clustered at NAME_1. FE: district_fe & time_fe.",
+  fitstat = ~ r2 + n,
+  se      = "cluster",
+  cluster = ~ NAME_1,
+  tex     = FALSE,
+  file    = here("output", "tali", "tali_ntl_year_2021_DiD.html"),
+  replace = TRUE
+)
 
-#zwei punkt grafik erstellen
-
+# 2) LaTeX table for later use in your LaTeX thesis
+etable(
+  did_model,
+  title   = "DiD estimation",
+  notes   = "Robust SE clustered at NAME_1. FE: district_fe & time_fe.",
+  fitstat = ~ r2 + n,
+  se      = "cluster",
+  cluster = ~ NAME_1,
+  tex     = TRUE,
+  file    = here("output", "tali", "tali_ntl_year_2021_DiD.tex"),
+  replace = TRUE
+)
 
 # Mittelwerte vor und nach dem Treatment (hier: ab 2021 = post)
 plot_df <- ntl_long %>%

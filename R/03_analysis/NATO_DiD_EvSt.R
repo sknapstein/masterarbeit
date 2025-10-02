@@ -89,8 +89,8 @@ png(
 iplot(
   event_model_nato,
   ref.line = 0,
-  xlab = "Years relative to 2021",
-  main = "Event Study: Effect of Military Presence on NTL"
+  xlab = "Treatment in 2021 (year 0)",
+  main = "Event Study: Effect of NATO Presence on NTL"
 )
 
 dev.off()
@@ -147,8 +147,8 @@ png(
 iplot(
   event_model_quart_nato,
   ref.line = 0,
-  xlab = "Quarters relative to Treatment in Q3 2021 (ref = 2021 Q2)",
-  main = "Event Study: NATO Presence and NTL (Quarterly)"
+  xlab = "Quarters relative to Treatment in Q3 2021 (ref = Q2 2021)",
+  main = "Event Study: Effects of prior NATO Presence on NTL (Quarterly)"
 )
 
 dev.off()

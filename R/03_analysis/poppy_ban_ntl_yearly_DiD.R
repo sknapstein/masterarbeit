@@ -81,38 +81,20 @@ modelsummary(
   title     = "Difference-in-Differences: Effect of the 2022 Opium Ban on log(NTL + 1)"
 )
 
+# 1) HTML table for Quarto (HTML) ANPASSEN
+etable(
+  did_model,
+  title   = "DiD estimation",
+  notes   = "Robust SE clustered at NAME_1. FE: district_fe & time_fe.",
+  fitstat = ~ r2 + n,
+  se      = "cluster",
+  cluster = ~ NAME_1,
+  tex     = FALSE,
+  file    = here("output",  "poppy_ban", "poppy_ban_ntl_year_2021_DiD.html"),
+  replace = TRUE
 
 
-#Zweipunkt-Plot (Pre vs Post) nach Gruppe
-plot_df <- did_data_ban %>%
-  mutate(period = ifelse(year < 2022, "Pre (≤ 2021)", "Post (≥ 2022)")) %>%
-  group_by(period, treated) %>%
-  summarize(mean_ln_ntl = mean(ln_ntl, na.rm = TRUE), .groups = "drop") %>%
-  mutate(
-    group  = ifelse(treated == 1, "Treatment", "Control"),
-    period = factor(period, levels = c("Pre (≤ 2021)", "Post (≥ 2022)"))
-  )
-
-p_two_points <- ggplot(plot_df, aes(x = period, y = mean_ln_ntl, group = group, color = group)) +
-  geom_point(size = 3) +
-  geom_line(size = 1) +
-  labs(
-    title = "Mean log(NTL + 1) by group (Pre vs Post)",
-    subtitle = "Treatment: any poppy cultivation in 2021 > 0; Reference year: 2021",
-    x = "",
-    y = "Mean log(NTL + 1)",
-    color = ""
-  ) +
-  theme_minimal(base_family = "sans")
-
-ggsave(
-  filename = "did_twopoints_yearly.png",
-  plot = p_two_points,
-  path  = here("output", "poppy_ban"),
-  width = 6, height = 4, dpi = 300
-)
-
-
+#zwei punkte plot entfernt hier (brauch ich nicht oder?)
 
 
 ####### Event Study hier unten
@@ -146,7 +128,7 @@ summary(event_model_ban)
 iplot(
   event_model_ban,
   ref.line = 0,
-  xlab = "Years relative to 2022",
+  xlab = "Years relative to 2022, cutoff > 0 ha",
   main = "Event Study: Effect of the Poppy Ban on NTL"
 )
 

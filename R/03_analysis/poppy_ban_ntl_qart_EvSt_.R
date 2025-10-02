@@ -163,6 +163,85 @@ ggsave(
 
 #achtung, hier gibt es nur 6 perioden nach treatment, weil ich nur die quartale bis 2024Q4 eingespeist hab
 
+# nochmal mit 170 cutoff zum vergleich
+
+# Cutoff festlegen
+cutoff_val <- 170
+
+# Daten vorbereiten
+ntl_quart_event_2023 <- ntl_quart_poppy %>%
+  mutate(dummy_poppy = ifelse(`2022` > cutoff_val, 1, 0)) %>%
+  select(GID_1, GID_2, dummy_poppy, starts_with("NTL_")) %>%
+  pivot_longer(
+    cols         = starts_with("NTL_"),
+    names_to     = c("year", "quarter"),
+    names_pattern = "^NTL_(\\d{4})Q(\\d)$",
+    values_to    = "ntl"
+  ) %>%
+  mutate(
+    year       = as.integer(year),
+    quarter    = as.integer(quarter),
+    time_id    = paste0(year, "Q", quarter),                      # Zeit-FE
+    event_time = (year - 2023) * 4 + (quarter - 2),               # Quartale relativ zu 2022Q2
+    ln_ntl     = log(ntl + 1)
+  ) %>%
+  filter(event_time >= -8, event_time <= 8)
+
+# Modell schätzen
+model_event <- feols(
+  ln_ntl ~ i(event_time, dummy_poppy, ref = -1) | GID_2 + time_id,
+  data    = ntl_quart_event_2023,
+  cluster = ~GID_1
+)
+
+# Ergebnisse aufbereiten
+event_table_2023 <- tidy(model_event) %>%
+  filter(grepl("^event_time::", term)) %>%
+  mutate(
+    event_time = as.integer(sub("event_time::(-?\\d+):dummy_poppy", "\\1", term)),
+    signif = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      p.value < 0.1   ~ ".",
+      TRUE ~ ""
+    )
+  )
+
+print(event_table_2023)
+
+# Plot erstellen
+plot_event <- ggplot(event_table_2023, aes(x = event_time, y = estimate)) +
+  geom_col(fill = "steelblue") +
+  geom_errorbar(
+    aes(ymin = estimate - 1.96 * std.error, ymax = estimate + 1.96 * std.error),
+    width = 0.2
+  ) +
+  geom_text(aes(label = signif), vjust = -0.5, size = 5) +
+  geom_vline(xintercept = -0.5, linetype = "dashed", color = "red") +
+  labs(
+    title = "Event Study: Poppy Ban (Cutoff = 170 ha in 2022)",
+    x = "Event Time (quarters, ref = 2023 Q1)",
+    y = "Estimated effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans") +
+  theme(
+    panel.background  = element_rect(fill = "white", colour = NA),
+    plot.background   = element_rect(fill = "white", colour = NA),
+    legend.background = element_rect(fill = "white", colour = NA)
+  )
+
+# Plot speichern
+ggsave(
+  filename = "poppy_ban_ntl_quart_EvSt_2023Q2_co170.png",
+  plot     = plot_event,
+  path     = here("output", "poppy_ban"),
+  width    = 8,
+  height   = 5,
+  dpi      = 300
+)
+
+
 ###VIELLEICHT MAL VERSCHIEDENE ZEITPUNKTE AUSPROBIERN (PLACEBO TESTS) UM ZU GUCKEN WANN EIN EFFEKT AUFTRITT
 
 
@@ -180,7 +259,7 @@ cutoffs <- c(0, 50, 170, 500, 1000)
 # Event-Time in QUARTALEN relativ zu 2022 Q2:
 # event_time = (year - 2022)*4 + (quarter - 2)
 event_time_from_yq <- function(year, quarter) {
-  (year - 2022) * 4 + (quarter - 2)
+  (year - 2023) * 4 + (quarter - 2)
 }
 
 run_event_model_quarter <- function(cutoff) {
@@ -255,7 +334,7 @@ plot_cutoff_q <- ggplot(table_cutoff_q, aes(x = cutoff, y = estimate, fill = eve
     title = "Effect of Poppy Ban by Cutoff Threshold (Quarterly)",
     x = "Cutoff (poppy ha in 2021)",
     y = "Estimated effect on log(NTL + 1)",
-    fill = "Event time (quarters)\nref = 2022 Q1"
+    fill = "Event time (quarters)\nref = 2023 Q1"
   ) +
   theme_minimal(base_family = "sans") +
   theme(
@@ -266,7 +345,7 @@ plot_cutoff_q <- ggplot(table_cutoff_q, aes(x = cutoff, y = estimate, fill = eve
 
 # Speichern
 ggsave(
-  filename = "poppy_ban_ntl_quart_cutoff_comparison.png",
+  filename = "poppy_ban_ntl_quart_cutoff_compa_2023Q1.png",
   plot     = plot_cutoff_q,
   path     = here("output", "poppy_ban"),
   width    = 8,
