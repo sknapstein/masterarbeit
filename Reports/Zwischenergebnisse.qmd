@@ -44,7 +44,7 @@ knitr::opts_chunk$set(
 
 ```
 
-#Opium
+# Opium 
 <!-- Opium wird nicht als Überschrift dargestellt -->
 
 I expected a positive difference-in-difference effect for districts with pre-takeover opium poppy cultivation.
@@ -102,86 +102,87 @@ For relative cutoffs ein divided the absolut poppy cultivation area per district
 knitr::include_graphics(here::here("output", "poppy", "event_study_rel_cutoff_comparison_ref2020.png"))
 ```
 
-
 Across all relative cutoffs there is no significant effect after Taliban takeover.
 For some cutoffs, significant coefficients appear in 2018 and 2019.
 This could point to different pre trends for districts with higher share of poppy cultivation.
 
 ### Quarterly EvSt
 
-![](`r here::here("output", "poppy", "quarterly", "event_study_quarters_colored_th0.png")`)
-
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","poppy","quarterly","event_study_quarters_colored_th0.png")
+)
+```
 
 
 ```{r, echo=FALSE}
 cat(paste(readLines(here::here("output","poppy","poppy_ntl_quart_2021_EvSt_etable.html")), collapse = "\n"))
 ```
+
 <!-- Ich habe hier eine neue e-table eingefügt, einmal im Ergebnis überprüfen ob man dadurch die werte gut in spalten nebeneinander lesen kann -->
 
 :::
 
-#Poppy Ban
+# Poppy Ban
 
-Later, in March 2022 <!-- überprüfen --> the de-facto government announced a ban on Opium poppy cultivation. <!-- noch mehr einfügen ab wann der galt und ab wann effekte sichtbar sein könnten. Saisonalität und sooo -->
+On April 3 2022 the de-facto government announced a ban on Opium poppy cultivation with a two-month grace period covering the ongoing harvest.
+<!-- noch mehr einfügen ab wann der galt und ab wann effekte sichtbar sein könnten. Saisonalität und sooo --> Because of the grace period, it can be argued that the 2022 harvest was largely unaffected even though the ban was already announced.
+Farmers shifted towards wheat cultivation from the beginning of the sowing season around October and November 2022 <!-- hierfür gibt es eine Quelle -->.
+Because 80% of the opium harvest is sold by farmers within the same year it is likely that economic effects are seen in the next harvest season of 2023 <!-- hierfür gibt es eine Quelle -->.
 
-I expect a negative difference-in-diffrence effect on districts which cultivated opium poppy before the ban (shows its effect). 
+Hence, I test two alternative event times of the ban: 2022 and in 2023.
 
+I expect a negative difference-in-diffrence effect on districts which cultivated opium poppy before the ban (became effective).
 
 ::: panel-tabset
-
-###Yearly DiD
-
+### Yearly DiD
 
 ```{r, echo=FALSE, message=FALSE}
 
 summary_2 <- here::here("output",  "poppy_ban", "poppy_ban_ntl_year_2021_DiD.html")
 
+#was ist das für eine statistik, woher kommt sie? ist sie für die event time 2022 oder 2023 ( eigentlich sollten beide hier sein)
+
 cat(paste(readLines(summary_2), collapse = "\n"))
 ```
 
-
-###Yearly EvSt
-
-
-###Quarterly EvSt
+### Yearly EvSt
 
 
-:::
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "poppy_ban", "poppy_ban_2022_rel_cutoff_comparison.png"))
+```
 
-There can be substantial doubt, the poppy ban showed effect already after its announcement in March 2022.
-Hence, I conduct the analysis as well for with march 2023 being the treatment event time <!-- nennt man das so?-->
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "poppy_ban", "poppy_ban_2023_rel_cutoff_comparison.png"))
+```
 
-::: panel-tabset
-
-###Yearly EvSt
-
-
-###Quarterly EvSt
+### Quarterly EvSt
 
 :::
 
-
-#Taliban Control
-
 ::: panel-tabset
+### Yearly EvSt
 
-
-###Yearly DiD
-
-###Yearly EvSt
-
-###Quarterly EvSt
-
+### Quarterly EvSt
 :::
 
-#NATO Installations
+# Taliban Control
 
 ::: panel-tabset
+### Yearly DiD
 
+### Yearly EvSt
 
-###Yearly DiD
+### Quarterly EvSt
+:::
 
-###Yearly EvSt
+# NATO Installations
 
-###Quarterly EvSt
+::: panel-tabset
+### Yearly DiD
+
+### Yearly EvSt
+
+### Quarterly EvSt
 :::

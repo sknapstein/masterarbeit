@@ -91,7 +91,7 @@ etable(
   cluster = ~ NAME_1,
   tex     = FALSE,
   file    = here("output",  "poppy_ban", "poppy_ban_ntl_year_2021_DiD.html"),
-  replace = TRUE
+  replace = TRUE)
 
 
 #zwei punkte plot entfernt hier (brauch ich nicht oder?)
