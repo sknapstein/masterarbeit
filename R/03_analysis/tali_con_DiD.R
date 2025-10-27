@@ -53,13 +53,24 @@ did_data_tali <- ntl_tali_1 %>%
 # 2. Difference-in-Differences Modell schätzen
 did_tali <- feols(
   ln_ntl ~ i(post, tali_cont_bin, ref = 0) | GID_2 + year,
+  # hab ref = -1 gestellt und auf einmal geht der code nicht mehr
+  
   data = did_data_tali,
-  cluster = ~GID_1
+  cluster = ~GID_2
 )
 
 summary(did_tali)
 
 etable(did_tali, tex = TRUE, file = here("output", "tali", "tali_ntl_year_2021_DiD.tex"))
+
+#html
+etable(
+  did_tali,
+  tex = FALSE,               # → HTML statt LaTeX
+  digits = 3,
+  notes = "SE clustered at GID_1.",
+  file = here::here("output", "tali", "tali_ntl_year_2021_DiD.html")
+)
 
 
 ########

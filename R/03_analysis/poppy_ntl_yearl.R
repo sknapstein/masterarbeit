@@ -164,6 +164,7 @@ plot_all <- ggplot(ev_st_poppy, aes(x = factor(rel_cutoffs), y = estimate, color
     aes(ymin = estimate - 1.96 * std.error, ymax = estimate + 1.96 * std.error),
     position = pd, width = 0.2, show.legend = FALSE
   ) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
   geom_text(
     aes(label = signif),
     position = pd,

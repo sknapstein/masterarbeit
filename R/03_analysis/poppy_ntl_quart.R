@@ -96,7 +96,14 @@ event_df <- broom::tidy(es_quart_poppy) %>%
     estimate = estimate,
     conf.low = estimate - 1.96 * std.error,
     conf.high = estimate + 1.96 * std.error,
-    quarter = factor((event_time + 1) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4"))
+    signif = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      p.value < 0.1   ~ ".",
+      TRUE ~ ""
+    ),
+    quarter = factor((event_time + 2) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4"))
   )
 
 
@@ -106,10 +113,16 @@ ggplot(event_df, aes(x = event_time, y = estimate, color = quarter)) +
   geom_point(size = 2) +
   geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
   scale_color_brewer(palette = "Set1", name = "Quarter") +
+  geom_text(
+    aes(label = signif),
+    vjust = -2,          # Sternchen oberhalb der Punkte
+    size = 4,
+    show.legend = FALSE
+  ) +
   labs(
     title = "Event Study: Quarterly Effects of Taliban Takeover",
     subtitle = "Poppy Cultivating Districts (> 0 ha)",
-    x = "Quarters relative to Q3 2021 = 0",
+    x = "Quarters relative to Q3 2021",
     y = "Estimated Effect on log(NTL + 1)"
   ) +
   theme_minimal()

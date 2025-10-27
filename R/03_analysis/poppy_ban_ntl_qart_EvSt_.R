@@ -11,7 +11,7 @@ library(here)
 ntl_quart_poppy <- readRDS(here("output", "cache", "ntl_quart_poppy.rds"))
 
 # Cutoff festlegen
-cutoff_val <- 170
+cutoff_val <- 0
 
 # Daten vorbereiten
 ntl_quart_event <- ntl_quart_poppy %>%
@@ -50,30 +50,45 @@ event_table <- tidy(model_event) %>%
       p.value < 0.05  ~ "*",
       p.value < 0.1   ~ ".",
       TRUE ~ ""
-    )
+    ),
+    quarter = factor((event_time + 1) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4"))
   )
 
 print(event_table)
 
 # Plot erstellen
-plot_event <- ggplot(event_table, aes(x = event_time, y = estimate)) +
-  geom_col(fill = "steelblue") +
+pd <- position_dodge(width = 0.6)
+
+plot_event <- ggplot(
+  event_table, 
+  aes(x = event_time, y = estimate, color = quarter)
+  )+
+  geom_point(position = pd, size = 3) +
   geom_errorbar(
     aes(ymin = estimate - 1.96 * std.error, ymax = estimate + 1.96 * std.error),
-    width = 0.2
+    position = pd,
+    width = 0.2,
+    show.legend = FALSE
   ) +
-  geom_text(aes(label = signif), vjust = -0.5, size = 5) +
-  geom_vline(xintercept = -0.5, linetype = "dashed", color = "red") +
-  labs(
-    title = "Event Study: Poppy Ban (Cutoff = 170 ha in 2021)",
-    x = "Event Time (quarters, ref = 2022 Q1)",
+  geom_text(aes(label = signif), 
+            vjust = -2, 
+            size = 4,
+            show.legend = FALSE
+            ) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
+  scale_color_brewer(palette = "Set1", name = "Quarter") + 
+   labs(
+    title = "Event Study: Poppy Ban ( >0 ha in 2021)",
+    x = "Quarters relative to Q2 2022",
     y = "Estimated effect on log(NTL + 1)"
   ) +
   theme_minimal(base_family = "sans")
 
+plot_event
+
 # Plot speichern
 ggsave(
-  filename = "poppy_ban_ntl_quart_EvSt_2022Q2_co170.png",
+  filename = "poppy_ban_ntl_quart_EvSt_2022Q2_co0.png",
   plot     = plot_event,
   path     = here("output", "poppy_ban"),
   width    = 8,

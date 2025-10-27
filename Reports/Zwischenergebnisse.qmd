@@ -45,7 +45,6 @@ knitr::opts_chunk$set(
 ```
 
 # Opium 
-<!-- Opium wird nicht als Überschrift dargestellt -->
 
 I expected a positive difference-in-difference effect for districts with pre-takeover opium poppy cultivation.
 
@@ -58,6 +57,10 @@ The results regarding my first hypothesis follow.
 
 summary <- here::here("output", "tali", "tali_ntl_year_2021_DiD.html")
 cat(paste(readLines(summary), collapse = "\n"))
+
+
+#achtung ist das hier der richtige output!??
+# es scheint der für tali zu sein wir sind aber doch bei opium!?!
 ```
 
 The variables 'treated' and 'post' have been removed because of collinearity.
@@ -139,11 +142,11 @@ I expect a negative difference-in-diffrence effect on districts which cultivated
 
 ```{r, echo=FALSE, message=FALSE}
 
-summary_2 <- here::here("output",  "poppy_ban", "poppy_ban_ntl_year_2021_DiD.html")
+did_poppy <- here::here("output",  "poppy_ban", "poppy_ban_ntl_year_2021_DiD.html")
 
 #was ist das für eine statistik, woher kommt sie? ist sie für die event time 2022 oder 2023 ( eigentlich sollten beide hier sein)
 
-cat(paste(readLines(summary_2), collapse = "\n"))
+cat(paste(readLines(did_poppy), collapse = "\n"))
 ```
 
 ### Yearly EvSt
@@ -158,31 +161,69 @@ knitr::include_graphics(here::here("output", "poppy_ban", "poppy_ban_2023_rel_cu
 ```
 
 ### Quarterly EvSt
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "poppy_ban", "poppy_ban_ntl_quart_EvSt_2022Q2_co0.png"))
+```
 
-:::
 
-::: panel-tabset
-### Yearly EvSt
-
-### Quarterly EvSt
 :::
 
 # Taliban Control
 
+During the NATO mission, Afghanistan was never fully under the control of the Afghan government and its allies.
+I expect a positive difference-in-differences effect for districts that were already under Taliban control as of April 8, 2021 as I assumed these districts would experience less (economic) disruption.
+
+<!-- Hier könnte man auch noch das datum des 8. April erklären 
+The dataset distinguishes between districts under Taliban control since May 1 and since April 8, 2021. I use the earlier date (April 8) as the treatment cutoff, since districts under Taliban control for a longer period before the regime change are expected to have experienced stronger adaptation or habituation effects. The nationwide takeover occurred on August 15, 2021.
+-->
+
 ::: panel-tabset
 ### Yearly DiD
 
+```{r, echo=FALSE, message=FALSE}
+did_tali <- here::here("output", "tali", "tali_ntl_year_2021_DiD.html")
+cat(paste(readLines(did_tali), collapse = "\n"))
+```
+
 ### Yearly EvSt
 
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "tali", "event_study_tali_2021.png"))
+```
+
+
 ### Quarterly EvSt
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "tali", "tali_ntl_quart_EvSt_2021Q3.png"))
+```
+
 :::
 
 # NATO Installations
 
+The NATO mission had installations in various districts across Afghanistan. I expect a negative difference-in-differences effect for districts with prior NATO installations, as these areas are likely to experience a greater change in the local economy due to the withdrawal of foreign forces and aid.
+
+<!-- Hier noch einmal definieren, ob nur die Distrikte mit NATO Installation oder auch die angrenzenden? Es sollte am besten einmal beides überprüft werden -->
+
 ::: panel-tabset
 ### Yearly DiD
 
+```{r, echo=FALSE, message=FALSE}
+did_tali <- here::here("output", "NATO", "nato_ntl_year_2021_DiD.html")
+cat(paste(readLines(did_tali), collapse = "\n"))
+```
+
 ### Yearly EvSt
 
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "NATO", "event_study_NATO_2021.png"))
+```
+
 ### Quarterly EvSt
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "tali", " XYAS"))
+```
+
 :::

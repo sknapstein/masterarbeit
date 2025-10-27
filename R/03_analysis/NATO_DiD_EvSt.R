@@ -46,11 +46,21 @@ did_data_nato <- ntl_year_NATO %>%
 did_nato <- feols(
   ln_ntl ~ treat_post | GID_2 + time_id,
   data    = did_data_nato,
-  cluster = ~GID_1
+  cluster = ~GID_2
 )
 
 # 3. Ergebnis anzeigen
 summary(did_nato)
+
+
+#html
+etable(
+  did_nato,
+  tex = FALSE,               # → HTML statt LaTeX
+  digits = 3,
+  notes = "SE clustered at GID_1.",
+  file = here::here("output", "NATO", "nato_ntl_year_2021_DiD.html")
+)
 
 #Speichern?
 library(modelsummary)
@@ -62,9 +72,14 @@ modelsummary(
   gof_omit = "IC|Log|Adj|Within|Pseudo|Std.Errors"
 )
 
+
+
 #-----------
 #Event Study Year
 #-----------
+
+
+
 
 did_data_nato_event <- did_data_nato %>%
   filter(year %in% 2018:2024)
@@ -74,27 +89,61 @@ did_data_nato_event <- did_data_nato %>%
 event_model_nato <- feols(
   ln_ntl ~ i(event_time, any_military, ref = -1) | GID_2 + year,
   data    = did_data_nato_event,
-  cluster = ~GID_1
+  cluster = ~GID_2
 )
 
 summary(event_model_nato)
 
 # Darstellungen
 
-png(
-  filename = here("output", "nato", "nato_ntl_year_EvSt_2021.png"),
-  width = 8, height = 5, units = "in", res = 300
+ev_st_nato_y <- tidy(model) %>%
+  filter(grepl("event_time::", term)) %>%
+  mutate(
+    event_time = as.integer(gsub("event_time::(\\-?\\d+):dummy_poppy", "\\1", term)),
+    signif = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      p.value < 0.1   ~ ".",
+      TRUE            ~ ""
+    )
+  ) %>%
+  select(event_time, estimate, std.error, p.value, signif)
+
+
+# Plot
+plot_tali_evst <- ggplot(ev_st_nato_y, aes(x = event_time, y = estimate)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  geom_point(size = 2.5) +
+  geom_errorbar(aes(ymin = estimate - 1.96 * std.error,
+                    ymax = estimate + 1.96 * std.error),
+                width = 0.1) +
+  geom_text(aes(label = signif), vjust = -0.8, size = 4) +
+  scale_x_continuous(breaks = sort(unique(ev_st_one$event_time))) +
+  labs(
+    title = "The effect of prior NATO installtions",
+    x = "t-2021",
+    y = "Estimated Effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans") +
+  theme(
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.position = "none"
+  )
+
+plot_tali_evst
+
+# Plot speichern
+ggsave(
+  filename = "event_study_NATO_2021.png",
+  plot = plot_tali_evst,
+  path = here("output", "NATO"),
+  width = 7,
+  height = 4.5,
+  dpi = 300
 )
-
-iplot(
-  event_model_nato,
-  ref.line = 0,
-  xlab = "Treatment in 2021 (year 0)",
-  main = "Event Study: Effect of NATO Presence on NTL"
-)
-
-dev.off()
-
 
 
 #-----------
