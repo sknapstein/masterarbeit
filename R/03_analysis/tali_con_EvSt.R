@@ -69,7 +69,7 @@ plot_tali_evst <- ggplot(ev_st_tali_y, aes(x = event_time, y = estimate)) +
   geom_text(aes(label = signif), vjust = -0.8, size = 4) +
   scale_x_continuous(breaks = sort(unique(ev_st_one$event_time))) +
   labs(
-    title = "The effect of prior Taliban control (April 2021)",
+    title = "Effect of prior Taliban control (April 2021)",
     x = "t-2021",
     y = "Estimated Effect on log(NTL + 1)"
   ) +
@@ -182,8 +182,8 @@ plot_event_tali <- ggplot(
     show.legend = FALSE
   ) +
   labs(
-    title = "Event Study: Effect of prior Taliban control (April 2021)",
-    x = "Quarters relative to Q3 2021)",
+    title = "Effect of prior Taliban control (April 2021)",
+    x = "Quarters relative to Q3 2021",
     y = "Estimated effect on log(NTL + 1)"
   ) +
   theme_minimal(base_family = "sans")

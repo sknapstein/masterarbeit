@@ -78,7 +78,7 @@ plot_event <- ggplot(
   geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
   scale_color_brewer(palette = "Set1", name = "Quarter") + 
    labs(
-    title = "Event Study: Poppy Ban ( >0 ha in 2021)",
+    title = "Effect of Poppy Ban on Poppy cultivating districts ( >0 ha in 2021)",
     x = "Quarters relative to Q2 2022",
     y = "Estimated effect on log(NTL + 1)"
   ) +
@@ -117,7 +117,7 @@ ntl_quart_event_2023 <- ntl_quart_poppy %>%
     year       = as.integer(year),
     quarter    = as.integer(quarter),
     time_id    = paste0(year, "Q", quarter),                      # Zeit-FE
-    event_time = (year - 2023) * 4 + (quarter - 2),               # Quartale relativ zu 2022Q2
+    event_time = (year - 2023) * 4 + (quarter - 2),               # Quartale relativ zu 2023Q2
     ln_ntl     = log(ntl + 1)
   ) %>%
   filter(event_time >= -8, event_time <= 8)
@@ -130,7 +130,7 @@ model_event <- feols(
 )
 
 # Ergebnisse aufbereiten
-event_table_2023 <- tidy(model_event) %>%
+event_table_23 <- tidy(model_event) %>%
   filter(grepl("^event_time::", term)) %>%
   mutate(
     event_time = as.integer(sub("event_time::(-?\\d+):dummy_poppy", "\\1", term)),
@@ -140,36 +140,46 @@ event_table_2023 <- tidy(model_event) %>%
       p.value < 0.05  ~ "*",
       p.value < 0.1   ~ ".",
       TRUE ~ ""
-    )
+    ),
+    quarter = factor((event_time + 1) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4"))
   )
 
-print(event_table_2023)
+print(event_table_23)
 
 # Plot erstellen
-plot_event <- ggplot(event_table_2023, aes(x = event_time, y = estimate)) +
-  geom_col(fill = "steelblue") +
+pd <- position_dodge(width = 0.6)
+
+plot_event_23 <- ggplot(
+  event_table_23, 
+  aes(x = event_time, y = estimate, color = quarter)
+)+
+  geom_point(position = pd, size = 3) +
   geom_errorbar(
     aes(ymin = estimate - 1.96 * std.error, ymax = estimate + 1.96 * std.error),
-    width = 0.2
+    position = pd,
+    width = 0.2,
+    show.legend = FALSE
   ) +
-  geom_text(aes(label = signif), vjust = -0.5, size = 5) +
-  geom_vline(xintercept = -0.5, linetype = "dashed", color = "red") +
+  geom_text(aes(label = signif), 
+            vjust = -2, 
+            size = 4,
+            show.legend = FALSE
+  ) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
+  scale_color_brewer(palette = "Set1", name = "Quarter") + 
   labs(
-    title = "Event Study: Poppy Ban (Cutoff = 0 ha in 2022)",
-    x = "Event Time (quarters, ref = 2023 Q1)",
+    title = "Effect of Poppy Ban on Poppy cultivating districts ( >0 ha in 2022)",
+    x = "Quarters relative to Q2 2023",
     y = "Estimated effect on log(NTL + 1)"
   ) +
-  theme_minimal(base_family = "sans") +
-  theme(
-    panel.background  = element_rect(fill = "white", colour = NA),
-    plot.background   = element_rect(fill = "white", colour = NA),
-    legend.background = element_rect(fill = "white", colour = NA)
-  )
+  theme_minimal(base_family = "sans")
+
+plot_event_23
 
 # Plot speichern
 ggsave(
   filename = "poppy_ban_ntl_quart_EvSt_2023Q2_co0.png",
-  plot     = plot_event,
+  plot     = plot_event_23,
   path     = here("output", "poppy_ban"),
   width    = 8,
   height   = 5,
@@ -177,6 +187,8 @@ ggsave(
 )
 
 #achtung, hier gibt es nur 6 perioden nach treatment, weil ich nur die quartale bis 2024Q4 eingespeist hab
+
+
 
 # nochmal mit 170 cutoff zum vergleich
 

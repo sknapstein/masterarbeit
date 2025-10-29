@@ -1,63 +1,35 @@
 OLS estimation, Dep. Var.: ln_ntl
 Observations: 9,184
 Fixed-effects: district_fe: 328,  time_fe: 28
-Standard-errors: Clustered (NAME_2) 
-                         Estimate Std. Error   t value   Pr(>|t|)
-event_time::-14:treated -0.047185   0.014799 -3.188379 1.5717e-03
-event_time::-13:treated -0.024772   0.015685 -1.579382 1.1523e-01
-event_time::-12:treated  0.015482   0.013291  1.164860 2.4494e-01
-event_time::-11:treated -0.035015   0.015036 -2.328751 2.0493e-02
-event_time::-10:treated -0.113692   0.019274 -5.898846 9.2847e-09
-event_time::-9:treated  -0.010805   0.012896 -0.837861 4.0273e-01
-event_time::-8:treated  -0.006963   0.013052 -0.533481 5.9407e-01
-event_time::-7:treated  -0.027359   0.015849 -1.726203 8.5273e-02
-event_time::-6:treated  -0.074786   0.017851 -4.189413 3.6185e-05
-event_time::-5:treated   0.017706   0.016647  1.063578 2.8832e-01
-event_time::-4:treated   0.009120   0.010205  0.893620 3.7219e-01
-event_time::-3:treated   0.001041   0.015162  0.068637 9.4532e-01
-event_time::-2:treated  -0.035824   0.013771 -2.601336 9.7162e-03
-event_time::0:treated    0.037031   0.017826  2.077382 3.8561e-02
-event_time::1:treated    0.007454   0.014778  0.504375 6.1434e-01
-event_time::2:treated    0.010898   0.016061  0.678563 4.9790e-01
-event_time::3:treated    0.026257   0.017885  1.468087 1.4306e-01
-event_time::4:treated   -0.029767   0.018856 -1.578663 1.1540e-01
-event_time::5:treated    0.010005   0.019712  0.507583 6.1209e-01
-event_time::6:treated   -0.017361   0.023189 -0.748673 4.5460e-01
-event_time::7:treated    0.044077   0.020158  2.186534 2.9498e-02
-event_time::8:treated    0.046965   0.018181  2.583123 1.0233e-02
-event_time::9:treated    0.033558   0.018437  1.820139 6.9669e-02
-event_time::10:treated  -0.025893   0.020664 -1.253052 2.1110e-01
-event_time::11:treated  -0.004858   0.018192 -0.267034 7.8961e-01
-event_time::12:treated   0.018941   0.016239  1.166399 2.4432e-01
-event_time::13:treated   0.000460   0.017144  0.026840 9.7860e-01
-                           
-event_time::-14:treated ** 
-event_time::-13:treated    
-event_time::-12:treated    
-event_time::-11:treated *  
-event_time::-10:treated ***
-event_time::-9:treated     
-event_time::-8:treated     
-event_time::-7:treated  .  
-event_time::-6:treated  ***
-event_time::-5:treated     
-event_time::-4:treated     
-event_time::-3:treated     
-event_time::-2:treated  ** 
-event_time::0:treated   *  
-event_time::1:treated      
-event_time::2:treated      
-event_time::3:treated      
-event_time::4:treated      
-event_time::5:treated      
-event_time::6:treated      
-event_time::7:treated   *  
-event_time::8:treated   *  
-event_time::9:treated   .  
-event_time::10:treated     
-event_time::11:treated     
-event_time::12:treated     
-event_time::13:treated     
+Standard-errors: Clustered (NAME_1) 
+                         Estimate Std. Error   t value  Pr(>|t|)    
+event_time::-14:treated -0.047185   0.026356 -1.790311 0.0825829 .  
+event_time::-13:treated -0.024772   0.029873 -0.829264 0.4129137    
+event_time::-12:treated  0.015482   0.020502  0.755120 0.4555329    
+event_time::-11:treated -0.035015   0.028580 -1.225151 0.2291914    
+event_time::-10:treated -0.113692   0.037451 -3.035767 0.0046575 ** 
+event_time::-9:treated  -0.010805   0.030716 -0.351771 0.7272464    
+event_time::-8:treated  -0.006963   0.024335 -0.286133 0.7765648    
+event_time::-7:treated  -0.027359   0.033459 -0.817690 0.4193989    
+event_time::-6:treated  -0.074786   0.038947 -1.920207 0.0635095 .  
+event_time::-5:treated   0.017706   0.029548  0.599210 0.5531249    
+event_time::-4:treated   0.009120   0.017697  0.515314 0.6097687    
+event_time::-3:treated   0.001041   0.029630  0.035123 0.9721935    
+event_time::-2:treated  -0.035824   0.024209 -1.479777 0.1484170    
+event_time::0:treated    0.037031   0.024632  1.503374 0.1422535    
+event_time::1:treated    0.007454   0.024405  0.305413 0.7619695    
+event_time::2:treated    0.010898   0.025209  0.432323 0.6683185    
+event_time::3:treated    0.026257   0.025181  1.042723 0.3046555    
+event_time::4:treated   -0.029767   0.028540 -1.042987 0.3045353    
+event_time::5:treated    0.010005   0.032843  0.304640 0.7625534    
+event_time::6:treated   -0.017361   0.044507 -0.390077 0.6989859    
+event_time::7:treated    0.044077   0.034374  1.282292 0.2086753    
+event_time::8:treated    0.046965   0.028887  1.625793 0.1135072    
+event_time::9:treated    0.033558   0.030841  1.088094 0.2844369    
+event_time::10:treated  -0.025893   0.034649 -0.747294 0.4601779    
+event_time::11:treated  -0.004858   0.024350 -0.199501 0.8430949    
+event_time::12:treated   0.018941   0.021717  0.872185 0.3894091    
+event_time::13:treated   0.000460   0.026528  0.017346 0.9862653    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 RMSE: 0.115075     Adj. R2: 0.987251

@@ -46,17 +46,16 @@ did_data_tali <- ntl_tali_1 %>%
   ) %>%
   mutate(
     year = as.integer(year),
+    event_time = year - 2021,
     post = ifelse(year >= 2021, 1, 0),
     ln_ntl = log(ntl + 1)  # log transformation to handle zeros
   )
 
 # 2. Difference-in-Differences Modell schätzen
 did_tali <- feols(
-  ln_ntl ~ i(post, tali_cont_bin, ref = 0) | GID_2 + year,
-  # hab ref = -1 gestellt und auf einmal geht der code nicht mehr
-  
+  ln_ntl ~ tali_cont_bin * post | GID_2 + year,
   data = did_data_tali,
-  cluster = ~GID_2
+  cluster = ~GID_1
 )
 
 summary(did_tali)
@@ -68,7 +67,6 @@ etable(
   did_tali,
   tex = FALSE,               # → HTML statt LaTeX
   digits = 3,
-  notes = "SE clustered at GID_1.",
   file = here::here("output", "tali", "tali_ntl_year_2021_DiD.html")
 )
 

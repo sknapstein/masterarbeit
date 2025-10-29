@@ -85,10 +85,10 @@ modelsummary(
 etable(
   did_model,
   title   = "DiD estimation",
-  notes   = "Robust SE clustered at NAME_1. FE: district_fe & time_fe.",
+  notes   = "Robust SE clustered at province level (GID_1). FE: district_fe & time_fe.",
   fitstat = ~ r2 + n,
   se      = "cluster",
-  cluster = ~ NAME_1,
+  cluster = ~ GID_1,
   tex     = FALSE,
   file    = here("output",  "poppy_ban", "poppy_ban_ntl_year_2021_DiD.html"),
   replace = TRUE)

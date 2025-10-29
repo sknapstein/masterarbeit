@@ -32,7 +32,7 @@ table(ntl_poppy$dummy_poppy_20, useNA = "ifany")
 
 
 did_data_poppy <- ntl_poppy %>%
-  select(GID_2, dummy_poppy_20,
+  select(GID_2, GID_1, dummy_poppy_20,
          NTL_2020_avg_masked_mean, 
          NTL_2022_avg_masked_mean) %>%
   pivot_longer(
@@ -52,11 +52,22 @@ library(fixest)
 did_poppy_21 <- feols(
   ln_ntl ~ i(post, dummy_poppy_20, ref = 0) | GID_2 + year,
   data = did_data_poppy,
-  cluster = ~GID_2
+  cluster = ~GID_1
 )
 
 
 summary(did_poppy_21)
+
+
+#html
+etable(
+  did_poppy_21,
+  tex = FALSE,               # → HTML statt LaTeX
+  digits = 3,
+  notes = "SE clustered at GID_1.",
+  file = here::here("output", "poppy", "poppy_ntl_year_2021_DiD.html")
+)
+
 
 # Ergebnisse aufbereiten
 did_tidy <- tidy(did_poppy_21) %>%

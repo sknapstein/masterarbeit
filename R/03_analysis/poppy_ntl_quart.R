@@ -63,7 +63,7 @@ ntl_quart_poppy_long <- ntl_quart_poppy %>%
 es_quart_poppy <- feols(
   ln_ntl ~ i(event_time, treated, ref = -1) | district_fe + time_fe,
   data = ntl_quart_poppy_long,
-  cluster = ~NAME_2
+  cluster = ~NAME_1
 )
 
 summary(es_quart_poppy)
@@ -81,7 +81,7 @@ etable(
   notes   = "Robust SE clustered at NAME_2. FE: district_fe & time_fe.",
   fitstat = ~ r2 + n,
   se      = "cluster",
-  cluster = ~ NAME_2,
+  cluster = ~ NAME_1,
   file    = here("output", "poppy", "poppy_ntl_quart_2021_EvSt_etable.html"),
   replace = TRUE
 )
@@ -120,8 +120,7 @@ ggplot(event_df, aes(x = event_time, y = estimate, color = quarter)) +
     show.legend = FALSE
   ) +
   labs(
-    title = "Event Study: Quarterly Effects of Taliban Takeover",
-    subtitle = "Poppy Cultivating Districts (> 0 ha)",
+    title = "Quarterly Effects of Poppy Cultivating Districts (> 0 ha)",
     x = "Quarters relative to Q3 2021",
     y = "Estimated Effect on log(NTL + 1)"
   ) +
