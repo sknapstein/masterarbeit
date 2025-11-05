@@ -10,6 +10,8 @@ ntl_poppy <- readRDS(here("output", "cache", "ntl_poppy.rds"))
 
 library(dplyr)
 library(tidyr)
+library(fixest)
+
 
 quantile(ntl_poppy$"2020", probs = seq(0, 1, 0.1), na.rm = TRUE)
 #80% quantil beginnt ab 170 --> substanzieller anbau beginnt
@@ -47,7 +49,6 @@ did_data_poppy <- ntl_poppy %>%
     ln_ntl = log(ntl + 1)  # log(0) vermeiden
   )
 
-library(fixest)
 
 did_poppy_21 <- feols(
   ln_ntl ~ i(post, dummy_poppy_20, ref = 0) | GID_2 + year,
@@ -64,8 +65,15 @@ etable(
   did_poppy_21,
   tex = FALSE,               # → HTML statt LaTeX
   digits = 3,
-  notes = "SE clustered at GID_1.",
   file = here::here("output", "poppy", "poppy_ntl_year_2021_DiD.html")
+)
+
+#html
+etable(
+  did_poppy_21,
+  tex = TRUE,             
+  digits = 3,
+  file = here::here("output", "poppy", "poppy_ntl_year_2021_DiD.tex")
 )
 
 
@@ -81,9 +89,6 @@ did_tidy <- tidy(did_poppy_21) %>%
       TRUE ~ ""
     )
   )
-
-# Tabelle speichern
-write_csv(did_tidy, here("output", "poppy", "did_poppy_21.csv"))
 
 # Plot erstellen
 plot_did <- ggplot(did_tidy, aes(x = term, y = estimate)) +
@@ -111,3 +116,12 @@ ggsave(
   height = 5,
   dpi = 300
 )
+
+
+
+#### überpfüfung
+
+did_data_poppy %>%
+  select(-geometry) %>%
+  group_by(year) %>%
+  summarise(Anzahl = n())

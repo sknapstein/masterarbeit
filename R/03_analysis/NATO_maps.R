@@ -2,6 +2,8 @@ library(ggplot2)
 library(here)
 library(dplyr)
 library(ggpattern)
+library(sf)
+
 
 
 
@@ -118,7 +120,7 @@ ggsave(
 
 # so jetzt würde ich mir gerne die überlappungen mit tali districts angucken
 
-ntl_tali <- readRDS(here("output", "ntl_tali.rds"))
+ntl_tali <- readRDS(here("output", "cache", "ntl_tali.rds"))
 
 ntl_tali_subset <- ntl_tali %>%
   st_drop_geometry() %>%
@@ -139,6 +141,7 @@ gadm_mili_tali <- gadm_mili_tali %>%
   )
 
 
+library(ggpattern)
 
 
 tali_mili_map <- ggplot() +
@@ -181,14 +184,177 @@ tali_mili_map <- ggplot() +
   theme(legend.position = "none") +
   labs(
     title = "Taliban-Kontrolle und NATO-Militärpräsenz im April 2021",
-    subtitle = "Kombinierte Darstellung nach Distrikt",
-    caption = "Daten: Eigene Auswertung"
+    subtitle = "Kombinierte Darstellung nach Distrikt"
   )
 
 # Karte speichern
 ggsave(
   filename = here("output", "desc_maps", "taliban_military_fullmap_april.png"),
   plot = tali_mili_map,
+  width = 10,
+  height = 8,
+  dpi = 300
+)
+
+
+# neue karte mit schaffrierungen 
+library(ggpattern)
+
+tali_mili_map <- ggplot() +
+  # 1️⃣ Hintergrund
+  geom_sf(data = gadm_mili_tali, fill = "gray90", color = NA) +
+  
+  # 2️⃣ Taliban only (rot, keine Schraffur)
+  geom_sf(
+    data = gadm_mili_tali %>%
+      filter(tali_value == 1 & full_overlap != 1 & border_overlap != 1),
+    fill = "red",
+    color = NA
+  ) +
+  
+  # 3️⃣ Taliban + full_overlap → rot gefüllt, blaue gestrichelte Schraffur
+  geom_sf_pattern(
+    data = gadm_mili_tali %>% filter(tali_value == 1 & full_overlap == 1),
+    aes(pattern = "stripe"),
+    fill = "red",
+    color = "grey",                    # Randfarbe der Distrikte
+    pattern_color = "blue",            # Farbe der Schraffur
+    pattern_fill = "red",              # Hintergrundfarbe
+    pattern_density = 0.5,
+    pattern_spacing = 0.03,
+    pattern_angle = 45,                # Diagonal
+    pattern_linetype = "longdash",
+    size = 0.3
+  ) +
+  
+  # 4️⃣ Taliban + border_overlap → rot gefüllt, lila Schraffur
+  geom_sf_pattern(
+    data = gadm_mili_tali %>% filter(tali_value == 1 & border_overlap == 1 & full_overlap != 1),
+    aes(pattern = "circle"),
+    fill = "red",
+    color = "grey",
+    pattern_color = "purple",
+    pattern_fill = "red",
+    pattern_density = 0.5,
+    pattern_spacing = 0.03,
+    pattern_angle = -45,               # andere Richtung
+    pattern_linetype = "dotted",
+    size = 0.3
+  ) +
+  
+  # 5️⃣ Nur military (ohne Taliban) → blau gefüllt
+  geom_sf(
+    data = gadm_mili_tali %>% filter(tali_value != 1 & military_present == 1),
+    fill = "blue",
+    color = "grey"
+  ) +
+  
+  geom_sf(
+    data = gadm_mili_tali %>% filter(tali_value != 1 & border_military == 1),
+    fill = "purple",
+    color = "grey"
+  ) +
+  
+  # Formatierung
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    panel.background = element_rect(fill = "black", color = NA),
+    plot.background = element_rect(fill = "black", color = NA)
+  ) +
+  labs(
+    title = "Taliban Control and NATO Military Presence (April 2021)",
+    subtitle = "Combined district-level depiction with overlap patterns"
+  )
+
+tali_mili_map
+
+ggsave(
+  filename = here("output", "desc_maps", "tali_nato_cont_map_april.png"),
+  plot = tali_mili_map,
+  width = 10,
+  height = 8,
+  dpi = 300
+)
+
+library(ggplot2)
+library(ggpattern)
+library(dplyr)
+
+# Dummy-Datensatz für Legende (enthält nur die Füllfarben und Labels)
+legend_data <- data.frame(
+  category = factor(
+    c("Taliban controlled (April 2021)", "NATO installation (or bordering)"),
+    levels = c("Taliban controlled (April 2021)", "NATO installation (or bordering)")
+  ),
+  x = c(0, 1),
+  y = c(0, 1)
+)
+
+tali_mili_bin_map <- ggplot() +
+  # 1️⃣ Hintergrund
+  geom_sf(data = gadm_mili_tali, fill = "gray90", color = NA) +
+  
+  # 2️⃣ Taliban only (rot, keine Schraffur)
+  geom_sf(
+    data = gadm_mili_tali %>%
+      filter(tali_value == 1 & full_overlap != 1 & border_overlap != 1),
+    aes(fill = "Taliban controlled (April 2021)"),
+    color = NA
+  ) +
+  
+  # 3️⃣ Taliban + Overlaps → rot gefüllt, blau schraffiert
+  geom_sf_pattern(
+    data = gadm_mili_tali %>%
+      filter(tali_value == 1 & (full_overlap == 1 | border_overlap == 1)),
+    pattern = "stripe",
+    fill = "red",
+    color = "grey",
+    pattern_color = "blue",
+    pattern_fill = "red",
+    pattern_density = 0.5,
+    pattern_spacing = 0.03,
+    pattern_angle = 45,
+    pattern_linetype = "longdash",
+    size = 0.3
+  ) +
+  
+  # 4️⃣ Nur military (ohne Taliban) → blau gefüllt
+  geom_sf(
+    data = gadm_mili_tali %>% filter(tali_value != 1 & any_military == 1),
+    aes(fill = "NATO installation (or bordering)"),
+    color = "grey"
+  ) +
+  
+  # 5️⃣ Farblegende
+  scale_fill_manual(
+    name = NULL,
+    values = c(
+      "Taliban controlled (April 2021)" = "red",
+      "NATO installation (or bordering)" = "blue"
+    )
+  ) +
+  
+  # Formatierung
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    panel.background = element_blank(),
+    plot.background  = element_blank(),
+    legend.background = element_blank(),
+    legend.text = element_text(color = "black")) +
+  labs(
+    title = "Taliban Control (April 2021) and NATO Military Presence (incl. bordering districts)",
+    subtitle = "Combined district-level depiction with overlap patterns"
+  )
+
+tali_mili_bin_map
+
+
+
+ggsave(
+  filename = here("output", "desc_maps", "tali_nato_bin_map_april.png"),
+  plot = tali_mili_bin_map,
   width = 10,
   height = 8,
   dpi = 300

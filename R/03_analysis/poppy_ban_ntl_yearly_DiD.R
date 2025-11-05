@@ -10,7 +10,7 @@ library(broom)
 library(ggplot2)
 library(readr)
 library(modelsummary)
-
+library(fixest)
 
 ntl_poppy <- readRDS(here("output", "cache", "ntl_poppy.rds"))
 
@@ -30,7 +30,7 @@ table(ntl_poppy$dummy_poppy_2021, useNA = "ifany")
 
 
 # Long-Format
-did_data_ban <- ntl_poppy %>%
+did_data_ban_22 <- ntl_poppy %>%
   # GID_1 für Clustering mitnehmen, falls vorhanden
   select(GID_1, GID_2, dummy_poppy_2021, starts_with("NTL_")) %>%
   pivot_longer(
@@ -47,7 +47,7 @@ did_data_ban <- ntl_poppy %>%
     time_fe    = factor(year),
     district_fe = factor(GID_2)
   ) %>%
-  filter(year %in% 2020:2024)  # Pre (2020, 2021), Post (2022-2024)
+  filter(year %in% c(2021, 2023))  # Pre (2020, 2021), Post (2022-2024)
 
 # -------------------------------------------------------------------
 # 2) DiD-Schätzung (TWFE)
@@ -55,52 +55,35 @@ did_data_ban <- ntl_poppy %>%
 #    Der identifizierte Effekt ist treated:post.
 # -------------------------------------------------------------------
 
-did_model <- feols(
-  ln_ntl ~ treated * post | district_fe + time_fe,
-  data    = did_data_ban,
+did_ban_22 <- feols(
+  ln_ntl ~ i(post, treated, ref = 0)| district_fe + time_fe,
+  data    = did_data_ban_22,
   cluster = ~ GID_1   # Provinzebene
 )
 
 # Konsolenübersicht
-summary(did_model)
+summary(did_ban_22)
 
-# -------------------------------------------------------------------
-# 3) Ergebnisse speichern: tidy-CSV + LaTeX-Tabelle
-# -------------------------------------------------------------------
-dir.create(here("output", "poppy_ban"), showWarnings = FALSE, recursive = TRUE)
 
-did_results <- tidy(did_model)  # SE/VCOV bereits nach cluster im summary; tidy nutzt Modells VCOV
-write_csv(did_results, here("output", "poppy_ban", "did_poppy_ban_yearly_2022.csv"))
-
-# LaTeX-Tabelle (mit Sternchen, SE & p-Werten)
-modelsummary(
-  did_model,
-  output    = here("output", "poppy_ban", "did_poppy_ban_yearly_table.tex"),
-  statistic = c("({std.error})", "[{p.value}]"),
-  stars     = TRUE,
-  title     = "Difference-in-Differences: Effect of the 2022 Opium Ban on log(NTL + 1)"
-)
-
-# 1) HTML table for Quarto (HTML) ANPASSEN
+#TEX
 etable(
-  did_model,
-  title   = "DiD estimation",
-  notes   = "Robust SE clustered at province level (GID_1). FE: district_fe & time_fe.",
-  fitstat = ~ r2 + n,
-  se      = "cluster",
-  cluster = ~ GID_1,
-  tex     = FALSE,
-  file    = here("output",  "poppy_ban", "poppy_ban_ntl_year_2021_DiD.html"),
-  replace = TRUE)
+  did_ban_22,
+  digits = 3,
+  tex     = TRUE,
+  file    = here("output",  "poppy_ban", "poppy_ban_ntl_year_2022_DiD.tex"))
 
 
-#zwei punkte plot entfernt hier (brauch ich nicht oder?)
+####
+# Das gleiche nochmal für 2023 als Treatmen!
+####
 
+ntl_poppy <- ntl_poppy %>%
+mutate(dummy_poppy_2022 = ifelse(`2022` > 0, 1, 0))
 
-####### Event Study hier unten
-
-did_data_ban <- ntl_poppy %>%
-  select(GID_2, dummy_poppy_2021, starts_with("NTL_")) %>%
+# Long-Format
+did_data_ban_23 <- ntl_poppy %>%
+  # GID_1 für Clustering mitnehmen, falls vorhanden
+  select(GID_1, GID_2, dummy_poppy_2022, starts_with("NTL_")) %>%
   pivot_longer(
     cols = starts_with("NTL_"),
     names_to = "year",
@@ -108,54 +91,42 @@ did_data_ban <- ntl_poppy %>%
     values_to = "ntl"
   ) %>%
   mutate(
-    year = as.integer(year),
-    event_time = year - 2022,  # 2022 = Als die Maßnahmen veröffentlicht wurden
-    ln_ntl = log(ntl + 1)
+    year   = as.integer(year),
+    ln_ntl = log(ntl + 1),
+    treated = dummy_poppy_2022,
+    post    = ifelse(year >= 2023, 1, 0),  # Ban April 2022 -> ab 2022 "post"
+    time_fe    = factor(year),
+    district_fe = factor(GID_2)
   ) %>%
-  filter(year %in% 2020:2024)  # Fokus auf relevante Jahre
+  filter(year %in% c(2022, 2024)) 
 
+# DiD Schätzung
 
-library(fixest)
-
-event_model_ban <- feols(
-  ln_ntl ~ i(event_time, dummy_poppy_2021, ref = -1) | GID_2 + year, #2021 ist Referenzjahr, da gab es offiziell noch keine Einschränkungen
-  data = did_data_ban,
-  cluster = ~GID_2
+did_ban_23 <- feols(
+  ln_ntl ~ i(post, treated, ref = 0)| district_fe + time_fe,
+  data    = did_data_ban_23,
+  cluster = ~ GID_1   # Provinzebene
 )
 
-summary(event_model_ban)
+# Konsolenübersicht
+summary(did_ban_23)
 
-iplot(
-  event_model_ban,
-  ref.line = 0,
-  xlab = "Years relative to 2022, cutoff > 0 ha",
-  main = "Event Study: Effect of the Poppy Ban on NTL"
-)
-
-# Speichern als PNG
-png(
-  filename = here("output", "poppy_ban", "DiD_poppy_ban_2022.png"),
-  width = 8, height = 5, units = "in", res = 300
-)
-
-iplot(
-  event_model_ban,
-  ref.line = 0,
-  xlab = "Years relative to 2022",
-  main = "Event Study: Effect of the Poppy Ban on NTL"
-)
-
-dev.off()
+#TEX
+etable(
+  did_ban_23,
+  digits = 3,
+  tex     = TRUE,
+  file    = here("output",  "poppy_ban", "poppy_ban_ntl_year_2023_DiD.tex"))
 
 
-# speichern der tabelle
-install.packages("modelsummary")
-library(modelsummary)
 
-modelsummary(
-  event_model_ban,
-  output = here("output", "poppy_ban", "ev_st_ban_table.tex"),
-  statistic = c("({std.error})", "[{p.value}]"),
-  stars = TRUE,
-  title = "Effect of the Poppy Ban on NTL"
-)
+
+####### Event Study in einem anderen Dokument
+# --> poppy_ban_ntl_loop_treat_22
+
+#### überpfüfung
+
+did_data_ban %>%
+  select(-geometry) %>%
+  group_by(year) %>%
+  summarise(Anzahl = n())

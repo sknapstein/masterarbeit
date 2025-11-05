@@ -40,7 +40,7 @@ did_data_tali <- ntl_tali %>%
 eventstudy_tali <- feols(
   ln_ntl ~ i(year, tali_cont_bin_1, ref = 2020) | GID_2 + year,
   data = did_data_tali,
-  cluster = ~GID_2
+  cluster = ~GID_1
 )
 
 ev_st_tali_y <- tidy(model) %>%
@@ -109,13 +109,13 @@ ntl_quart_tali <- sf_ntl_quarterly %>%
   left_join(
     ntl_tali %>%
       st_drop_geometry() %>%                 # Geometrie aus ntl_tali raus
-      select(ID, tali_value, tali_cont_bin_1), # nur die beiden Variablen
+      select(ID,tali_value, tali_cont_bin_1), # nur die beiden Variablen
     by = "ID"
   )
 
 #wegen fehlermeldung folgender behilfscode
 ntl_quart_tali <- left_join(
-  as.data.frame(sf_ntl_quarterly)[, c("ID", "NAME_2", grep("^NTL_", names(sf_ntl_quarterly), value = TRUE))],
+  as.data.frame(sf_ntl_quarterly)[, c("ID", "NAME_1","NAME_2", grep("^NTL_", names(sf_ntl_quarterly), value = TRUE))],
   as.data.frame(ntl_tali)[, c("ID", "tali_value", "tali_cont_bin_1")],
   by = "ID"
 )
@@ -144,7 +144,7 @@ ntl_quart_event_tali <- ntl_quart_tali %>%
 model_event_tali <- feols(
   ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | district_fe + time_id,
   data    = ntl_quart_event_tali,
-  cluster = ~NAME_2
+  cluster = ~NAME_1
 )
 
 #Ergebniss in Tabelle
@@ -172,6 +172,7 @@ print(event_table_tali)
 plot_event_tali <- ggplot(
   event_table_tali, aes(x = event_time, y = estimate, color = quarter)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
   geom_point(size = 2) +
   geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
   scale_color_brewer(palette = "Set1", name = "Quarter") +

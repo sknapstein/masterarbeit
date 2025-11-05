@@ -75,7 +75,9 @@ plot_event <- ggplot(
             size = 4,
             show.legend = FALSE
             ) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  
   scale_color_brewer(palette = "Set1", name = "Quarter") + 
    labs(
     title = "Effect of Poppy Ban on Poppy cultivating districts ( >0 ha in 2021)",
@@ -165,7 +167,8 @@ plot_event_23 <- ggplot(
             size = 4,
             show.legend = FALSE
   ) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
   scale_color_brewer(palette = "Set1", name = "Quarter") + 
   labs(
     title = "Effect of Poppy Ban on Poppy cultivating districts ( >0 ha in 2022)",

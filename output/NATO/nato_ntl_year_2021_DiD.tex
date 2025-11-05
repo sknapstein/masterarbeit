@@ -1,24 +1,27 @@
-\begin{table}
+
+\begingroup
 \centering
-\begin{talltblr}[         %% tabularray outer open
-entry=none,label=none,
-note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
-]                     %% tabularray outer close
-{                     %% tabularray inner open
-colspec={Q[]Q[]},
-column{2}={}{halign=c,},
-column{1}={}{halign=l,},
-hline{4}={1-2}{solid, black, 0.05em},
-}                     %% tabularray inner close
-\toprule
-& (1) \\ \midrule %% TinyTableHeader
-treat\_post & \num{-0.014} \\
-& (\num{0.010}) \\
-Num.Obs. & \num{2296} \\
-R2 & \num{0.967} \\
-RMSE & \num{0.05} \\
-FE: GID\_2 & X \\
-FE: time\_id & X \\
-\bottomrule
-\end{talltblr}
-\end{table}
+\begin{tabular}{lc}
+   \tabularnewline \midrule \midrule
+   Dependent Variable:                        & ln\_ntl\\   
+   Model:                                     & (1)\\  
+   \midrule
+   \emph{Variables}\\
+   any\_military $\times$ post\_2021 $=$ 1    & -0.020$^{*}$\\   
+                                              & (0.012)\\   
+   \midrule
+   \emph{Fixed-effects}\\
+   GID\_2                                     & Yes\\  
+   year                                       & Yes\\  
+   \midrule
+   \emph{Fit statistics}\\
+   Observations                               & 656\\  
+   R$^2$                                      & 0.97079\\  
+   Within R$^2$                               & 0.01380\\  
+   \midrule \midrule
+   \multicolumn{2}{l}{\emph{Clustered (GID\_1) standard-errors in parentheses}}\\
+   \multicolumn{2}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+\end{tabular}
+\par\endgroup
+
+

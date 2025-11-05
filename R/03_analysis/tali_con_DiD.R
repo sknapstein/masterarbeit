@@ -36,8 +36,7 @@ ntl_tali_1 <- ntl_tali %>%
 did_data_tali <- ntl_tali_1 %>%
   select(GID_2, GID_1, tali_cont_bin,
          NTL_2020_avg_masked_mean, 
-         NTL_2021_avg_masked_mean,
-         NTL_2022_avg_masked_mean) %>%
+          NTL_2022_avg_masked_mean) %>%
   pivot_longer(
     cols = starts_with("NTL_"),
     names_to = "year",
@@ -53,14 +52,17 @@ did_data_tali <- ntl_tali_1 %>%
 
 # 2. Difference-in-Differences Modell schätzen
 did_tali <- feols(
-  ln_ntl ~ tali_cont_bin * post | GID_2 + year,
+  ln_ntl ~ i(post, tali_cont_bin, ref = 0) | GID_2 + year,
   data = did_data_tali,
   cluster = ~GID_1
 )
 
 summary(did_tali)
 
-etable(did_tali, tex = TRUE, file = here("output", "tali", "tali_ntl_year_2021_DiD.tex"))
+etable(did_tali, 
+       tex = TRUE, 
+       digits = 3,
+       file = here("output", "tali", "tali_ntl_year_2021_DiD.tex"))
 
 #html
 etable(

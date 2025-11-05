@@ -39,7 +39,7 @@ ev_st_poppy <- map_df(cutoffs, function(cutoff) {
   model <- feols(
     ln_ntl ~ i(event_time, dummy_poppy, ref = -1) | GID_2 + year, #Referenzjahr muss 2020 (-1) sein, weil 2021 beeinflusst durchs treatment ist
     data = ntl_poppy_data,
-    cluster = ~GID_2
+    cluster = ~GID_1
   )
   
   tidy(model) %>%
@@ -115,7 +115,7 @@ dir.create(here("output", "poppy"), showWarnings = FALSE, recursive = TRUE)
 ev_st_poppy <- map_df(rel_cutoffs, function(rcut) { #hier muss es function(rcut) heißen 
   ntl_poppy_arable_data <- ntl_poppy_arable %>%
     mutate(dummy_poppy = ifelse(`2020_per_arable_ha` > rcut, 1, 0)) %>%
-    select(GID_2, dummy_poppy, starts_with("NTL_")) %>%
+    select(GID_2, GID_1, dummy_poppy, starts_with("NTL_")) %>%
     pivot_longer(
       cols = starts_with("NTL_"),
       names_to = "year",
@@ -132,7 +132,7 @@ ev_st_poppy <- map_df(rel_cutoffs, function(rcut) { #hier muss es function(rcut)
   model_poppy_arable <- feols(
     ln_ntl ~ i(event_time, dummy_poppy, ref = -1) | GID_2 + year, #Referenzjahr muss 2020 (-1) sein, weil 2021 beeinflusst durchs treatment ist
     data = ntl_poppy_arable_data,
-    cluster = ~GID_2
+    cluster = ~GID_1
   )
   
   tidy(model_poppy_arable) %>%
@@ -210,7 +210,7 @@ dir.create(here("output", "poppy"), showWarnings = FALSE, recursive = TRUE)
 # Daten aufbereiten
 ntl_poppy_data <- ntl_poppy %>%
   mutate(dummy_poppy = ifelse(`2020` > cutoff, 1, 0)) %>%
-  select(GID_2, dummy_poppy, starts_with("NTL_")) %>%
+  select(GID_2, GID_1, dummy_poppy, starts_with("NTL_")) %>%
   pivot_longer(
     cols = starts_with("NTL_"),
     names_to = "year",
@@ -228,7 +228,7 @@ ntl_poppy_data <- ntl_poppy %>%
 model <- feols(
   ln_ntl ~ i(event_time, dummy_poppy, ref = -1) | GID_2 + year,
   data = ntl_poppy_data,
-  cluster = ~ GID_2
+  cluster = ~ GID_1
 )
 
 ev_st_one <- tidy(model) %>%
@@ -262,7 +262,7 @@ plot_one <- ggplot(ev_st_one, aes(x = event_time, y = estimate)) +
   geom_text(aes(label = signif), vjust = -0.8, size = 4) +
   scale_x_continuous(breaks = sort(unique(ev_st_one$event_time))) +
   labs(
-    title = paste0("Event Study (Treatment > ", cutoff, " ha)"),
+    title = paste0("Effect of Poppy Cultivation (>0 ha)", cutoff, " ha)"),
     x = "t-2021",
     y = "Estimated Effect on log(NTL + 1)"
   ) +

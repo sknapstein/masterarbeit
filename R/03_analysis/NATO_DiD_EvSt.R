@@ -34,17 +34,17 @@ did_data_nato <- ntl_year_NATO %>%
   ) %>%
   mutate(
     year       = as.integer(year),
-    time_id    = as.character(year),      # Jahresfixeffekte
     ln_ntl     = log(ntl + 1),
     post_2021  = if_else(year >= 2021, 1, 0),
-    treat_post = any_military * post_2021,
     event_time = year - 2021
-  )
+  ) 
+  
+did_data_nato_21 <- did_data_nato %>% filter(year %in% c(2020,2022))
 
 # 2. DiD-Modell (klassisch, ein Treatment-Effekt)
 did_nato <- feols(
-  ln_ntl ~ treat_post | GID_2 + time_id,
-  data    = did_data_nato,
+  ln_ntl ~ i(post_2021, any_military, ref = 0) | GID_2 + year,
+  data    = did_data_nato_21,
   cluster = ~GID_1
 )
 
@@ -57,27 +57,23 @@ etable(
   did_nato,
   tex = FALSE,               # → HTML statt LaTeX
   digits = 3,
-  notes = "SE clustered at GID_1.",
   file = here::here("output", "NATO", "nato_ntl_year_2021_DiD.html")
 )
 
-#Speichern?
-library(modelsummary)
-
-modelsummary(
+#TEX
+etable(
   did_nato,
-  output = here("output", "nato", "nato_ntl_year_2021_DiD.tex"),
-  stars = TRUE,
-  gof_omit = "IC|Log|Adj|Within|Pseudo|Std.Errors"
+  tex = TRUE,               # → HTML statt LaTeX
+  digits = 3,
+  file = here::here("output", "NATO", "nato_ntl_year_2021_DiD.tex")
 )
+
 
 
 
 #-----------
 #Event Study Year
 #-----------
-
-
 
 
 did_data_nato_event <- did_data_nato %>%
@@ -244,6 +240,7 @@ print(event_table_nato)
 plot_event_nato <- ggplot(
   event_table_nato, aes(x = event_time, y = estimate, color = quarter)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed")+
   geom_point(size = 2) +
   geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
   scale_color_brewer(palette = "Set1", name = "Quarter") +

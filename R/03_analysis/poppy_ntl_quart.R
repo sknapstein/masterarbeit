@@ -110,6 +110,7 @@ event_df <- broom::tidy(es_quart_poppy) %>%
 
 ggplot(event_df, aes(x = event_time, y = estimate, color = quarter)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
   geom_point(size = 2) +
   geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
   scale_color_brewer(palette = "Set1", name = "Quarter") +

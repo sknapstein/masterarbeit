@@ -72,8 +72,24 @@ table_cutoff <- map_df(rel_cutoffs, rel_cut_model_23) %>%
     cutoff = as.factor(cutoff),         # Für ordentliche Achsenbeschriftung
     event_time = as.factor(event_time)  # Für Gruppierung in geom_col
   )
+
 print(table_cutoff)
 
+#genau das in tex format (unten)
+
+library(knitr)
+library(kableExtra)
+
+# Beispiel: table_cutoff existiert bereits
+# Schreibe als .tex-Datei mit schönem Styling
+table_cutoff %>%
+  kable(format = "latex", booktabs = TRUE, digits = 3,
+        caption = "Event study estimates by cutoff threshold (2023)",
+        label = "tab:cutoff_2023") %>%
+  kable_styling(latex_options = c("hold_position", "striped")) %>%
+  save_kable(
+    here("output", "poppy_ban", "poppy_ban_2023_rel_cutoff_comparison.tex")
+  )
 
 plot_r_cutoff_23 <- ggplot(table_cutoff, aes(x = factor(cutoff), y = estimate, colour = factor(event_time))) +
   geom_point(position = pd, size = 3) +
@@ -106,6 +122,7 @@ plot_r_cutoff_23 <- ggplot(table_cutoff, aes(x = factor(cutoff), y = estimate, c
 
 plot_r_cutoff_23
 
+
 # Plot speichern für PowerPoint
 ggsave(
   filename = "poppy_ban_2023_rel_cutoff_comparison.png",
@@ -115,6 +132,8 @@ ggsave(
   height = 5,
   dpi = 300
 )
+
+
 
 
 

@@ -201,7 +201,7 @@ library(ggplot2)
 ggplot(sf_district_missing) +
   geom_sf(aes(fill = NA_count)) +
   scale_fill_viridis_c(option = "inferno", na.value = "lightgrey") +
-  labs(title = "Anzahl NA-Werte pro Distrikt", fill = "NA count") +
+  labs(title = "Number NAs per district", fill = "NA count") +
   theme_minimal()
 
 ggsave(
