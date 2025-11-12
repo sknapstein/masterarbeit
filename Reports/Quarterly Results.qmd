@@ -1,0 +1,229 @@
+---
+project:
+  output-dir: docs
+title: "Quarterly Results of my Master's Thesis"
+author:
+  - Simon Knapstein
+date: 10/29/2025
+format: 
+  html:
+    toc: true
+    self-contained: true
+editor:
+  markdown: 
+    wrap: sentence
+---
+
+```{r, setup, include=FALSE}
+# Pakete laden
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(purrr)
+  library(ggplot2)
+  library(fixest)
+  library(broom)
+  library(here)
+  library(knitr)
+  library(ggplot2)
+  library(htmltools)
+})
+
+# Globale Chunk-Optionen
+knitr::opts_chunk$set(
+  echo    = FALSE,   # Code nicht anzeigen
+  message = FALSE,   # keine Startup-Messages
+  warning = TRUE    # Warnungen AN
+)
+```
+
+This document presents the results of the quarterly event studies conducted for my Master’s Thesis using different specifications of fixed effects (FE).
+
+During my final presentation, we discussed whether I had employed yearly instead of quarterly fixed effects in order to better isolate the effects of my hypotheses from potential seasonal variations.
+
+Upon reviewing my code, I found that I had used time-unit fixed effects, meaning that each quarter was treated as a separate time period rather than as the same quarter across years. 
+Therefore, I additionally experimented with specifications including (i) quarter fixed effects independent of the year and (ii) both quarter and year fixed effects simultaneously.
+
+# Event Studies
+
+::: panel-tabset
+
+### H1 Poppy cultiavtion
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","poppy","quarterly","event_study_quarters_colored_th0.png")
+)
+```
+
+### H1a Poppy Ban
+
+For 2022 ban:
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "poppy_ban", "poppy_ban_ntl_quart_EvSt_2022Q2_co0.png"))
+```
+
+For 2023 "effective" ban
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "poppy_ban", "poppy_ban_ntl_quart_EvSt_2023Q2_co0.png"))
+```
+
+Quarters 1 and 2 after the Taliban takeover show a positive effect, weakly significant (10%) effect.
+
+
+### H2 Taliban Control
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","Tali","tali_ntl_quart_EvSt_2021Q3.png")
+)
+```
+```r
+model_event_tali <- feols(
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | 
+    district_fe + 
+    time_id,
+  data    = ntl_quart_event_tali,
+  cluster = ~NAME_1
+  
+# NAME_1 is province.
+```
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","Tali","tali_ntl_quart_EvSt_2021Q3_FE_QuarterAndYear.png")
+)
+```
+```r
+model_event_tali <- feols(
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | 
+    factor(quarter) + 
+    year + 
+    district_fe,
+  data    = ntl_quart_event_tali,
+  cluster = ~NAME_1
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","Tali","tali_ntl_quart_EvSt_2021Q3_FE_Quarter.png")
+)
+```
+```r
+model_event_tali <- feols(
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | 
+    factor(quarter) + 
+    district_fe,
+  data    = ntl_quart_event_tali,
+  cluster = ~NAME_1
+)
+```
+
+
+
+### H3 NATO installations
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_EvSt_2021Q3.png")
+)
+```
+```r
+event_model_quart_nato <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) | 
+    GID_2 + 
+    time_id,
+  data    = did_data_quart_nato,
+  cluster = ~GID_1
+)
+# GID_2 is District code and GID_1 is province code
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_EvSt_2021Q3_quarterANDyearFE.png")
+)
+```
+```r
+event_model_year_and_quarter <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) | 
+    GID_2 + 
+    year + 
+    factor(quarter),
+  data    = did_data_quart_nato,
+  cluster = ~ GID_1
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_EvSt_2021Q3_quarterFE.png")
+)
+```
+
+```r
+event_model_quarterFE <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) | 
+    GID_2 + 
+    factor(quarter),
+  data    = did_data_quart_nato,
+  cluster = ~ GID_1
+)
+```
+
+
+:::
+
+
+# Descriptive Plots
+
+## Average Plots over Time
+
+::: panel-tabset
+
+### H3 NATO installations
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quarterly_trend.png")
+)
+```
+
+To compare, here the yearly graph:
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_yearly_trend.png")
+)
+```
+
+
+:::
+
+## Histogram
+
+::: panel-tabset
+
+### H3 NATO installations
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quarterly_histogram.png")
+)
+```
+To compare, here the yearly graph:
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_yearly_histogram.png")
+)
+```
+
+
+:::
+

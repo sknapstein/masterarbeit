@@ -5,6 +5,8 @@ library(tidyr)
 library(fixest)
 library(ggplot2)
 library(stringr)
+library(modelsummary)
+
 
 
 sf_ntl_annu_final <- readRDS(here("output", "cache", "sf_ntl_annu_final.rds"))
@@ -21,6 +23,8 @@ ntl_year_NATO <- left_join(
     select(GID_2, starts_with("NTL_")),
   by = "GID_2"
 )
+
+saveRDS(ntl_year_NATO, here("output", "cache", "ntl_year_NATO.rds"))
 
 
 # 1. Daten umformen
@@ -91,6 +95,16 @@ event_model_nato <- feols(
 
 
 summary(event_model_nato)
+
+
+modelsummary(
+  event_model_nato,
+  stars = TRUE,
+  gof_omit = "Adj|Pseudo|Log|F|Within",
+  fmt = 3,
+  table_format = "latex_tabular",
+  output = here("output", "nato", "nato_ntl_year_EventStudy.tex")
+)
 
 
 # Darstellungen
@@ -186,6 +200,9 @@ ntl_quart_NATO <- left_join(
   by = "GID_2"
 )
 
+saveRDS(ntl_quart_NATO, here("output", "cache", "ntl_quart_NATO.rds"))
+
+
 # 1. Daten vorbereiten
 did_data_quart_nato <- ntl_quart_NATO %>%
   pivot_longer(
@@ -216,29 +233,31 @@ summary(event_model_quart_nato)
 
 #Ergebniss in Tabelle
 
-event_table_nato <- tidy(event_model_quart_nato) %>%
+
+ct <- coeftable(event_model_quart_nato)
+
+event_data <- as.data.frame(ct) %>%
+  tibble::rownames_to_column("term") %>%
   filter(grepl("^event_time::", term)) %>%
   mutate(
-    #das darunter muss ich noch ändern
     event_time = as.integer(sub("event_time::(-?\\d+):any_military", "\\1", term)),
-    estimate = estimate,
-    conf.low = estimate - 1.96 * std.error,
-    conf.high = estimate + 1.96 * std.error,
+    quarter = factor((event_time + 2) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4")),
+    conf.low   = Estimate - 1.96 * `Std. Error`,
+    conf.high  = Estimate + 1.96 * `Std. Error`,
     signif = case_when(
-      p.value < 0.001 ~ "***",
-      p.value < 0.01  ~ "**",
-      p.value < 0.05  ~ "*",
-      p.value < 0.1   ~ ".",
+      `Pr(>|t|)` < 0.001 ~ "***",
+      `Pr(>|t|)` < 0.01  ~ "**",
+      `Pr(>|t|)` < 0.05  ~ "*",
+      `Pr(>|t|)` < 0.1   ~ ".",
       TRUE ~ ""
-    ),
-    quarter = factor((event_time + 2) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4"))
+    )
   )
 
-print(event_table_nato)
+print(event_data)
 
 
 plot_event_nato <- ggplot(
-  event_table_nato, aes(x = event_time, y = estimate, color = quarter)) +
+  event_data, aes(x = event_time, y = Estimate, color = quarter)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_vline(xintercept = 0, linetype = "dashed")+
   geom_point(size = 2) +
@@ -252,6 +271,7 @@ plot_event_nato <- ggplot(
   ) +
   labs(
     title = "Effect of NATO installations",
+    subtitle = "FE: District, Quarter (time unit); Clustered SE at Province level",
     x = "Quarters relative to Q3 2021",
     y = "Estimated effect on log(NTL + 1)"
   ) +
@@ -268,3 +288,128 @@ ggsave(
   dpi      = 300
 )
 
+
+### Mit anderen FE ausprobieren
+
+
+event_model_quarterFE <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) | GID_2 + factor(quarter),
+  data    = did_data_quart_nato,
+  cluster = ~ GID_1
+)
+
+summary(event_model_quarterFE)
+
+ct <- coeftable(event_model_quarterFE)
+
+event_data <- as.data.frame(ct) %>%
+  tibble::rownames_to_column("term") %>%
+  filter(grepl("^event_time::", term)) %>%
+  mutate(
+    event_time = as.integer(sub("event_time::(-?\\d+):any_military", "\\1", term)),
+    quarter = factor((event_time + 2) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4")),
+    conf.low   = Estimate - 1.96 * `Std. Error`,
+    conf.high  = Estimate + 1.96 * `Std. Error`,
+    signif = case_when(
+      `Pr(>|t|)` < 0.001 ~ "***",
+      `Pr(>|t|)` < 0.01  ~ "**",
+      `Pr(>|t|)` < 0.05  ~ "*",
+      `Pr(>|t|)` < 0.1   ~ ".",
+      TRUE ~ ""
+    )
+  )
+
+
+plot_event_nato <- ggplot(
+  event_data, aes(x = event_time, y = Estimate, color = quarter)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed")+
+  geom_point(size = 2) +
+  geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
+  scale_color_brewer(palette = "Set1", name = "Quarter") +
+  geom_text(
+    aes(label = signif),
+    vjust = -2,          # Sternchen oberhalb der Punkte
+    size = 4,
+    show.legend = FALSE
+  ) +
+  labs(
+    title = "Effect of NATO installations",
+    subtitle = "FE: District, Quarter; Clustered SE at Province level",
+    x = "Quarters relative to Q3 2021",
+    y = "Estimated effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans")
+
+plot_event_nato
+
+ggsave(
+  filename = "nato_ntl_quart_EvSt_2021Q3_quarterFE.png",
+  plot     = plot_event_nato,
+  path     = here("output", "nato"),
+  width    = 8,
+  height   = 5,
+  dpi      = 300
+)
+
+
+### anderes modell
+
+event_model_year_and_quarter <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) | GID_2 + year + factor(quarter),
+  data    = did_data_quart_nato,
+  cluster = ~ GID_1
+)
+
+
+ct <- coeftable(event_model_year_and_quarter)
+
+event_data <- as.data.frame(ct) %>%
+  tibble::rownames_to_column("term") %>%
+  filter(grepl("^event_time::", term)) %>%
+  mutate(
+    event_time = as.integer(sub("event_time::(-?\\d+):any_military", "\\1", term)),
+    quarter = factor((event_time + 2) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4")),
+    conf.low   = Estimate - 1.96 * `Std. Error`,
+    conf.high  = Estimate + 1.96 * `Std. Error`,
+    signif = case_when(
+      `Pr(>|t|)` < 0.001 ~ "***",
+      `Pr(>|t|)` < 0.01  ~ "**",
+      `Pr(>|t|)` < 0.05  ~ "*",
+      `Pr(>|t|)` < 0.1   ~ ".",
+      TRUE ~ ""
+    )
+  )
+
+
+plot_event_nato <- ggplot(
+  event_data, aes(x = event_time, y = Estimate, color = quarter)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed")+
+  geom_point(size = 2) +
+  geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
+  scale_color_brewer(palette = "Set1", name = "Quarter") +
+  geom_text(
+    aes(label = signif),
+    vjust = -2,          # Sternchen oberhalb der Punkte
+    size = 4,
+    show.legend = FALSE
+  ) +
+  labs(
+    title = "Effect of NATO installations",
+    subtitle = "FE: District, Quarter, Year; Clustered SE at Province level",
+    x = "Quarters relative to Q3 2021",
+    y = "Estimated effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans")
+
+plot_event_nato
+
+ggsave(
+  filename = "nato_ntl_quart_EvSt_2021Q3_quarterANDyearFE.png",
+  plot     = plot_event_nato,
+  path     = here("output", "nato"),
+  width    = 8,
+  height   = 5,
+  dpi      = 300
+)

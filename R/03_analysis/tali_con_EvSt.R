@@ -184,6 +184,7 @@ plot_event_tali <- ggplot(
   ) +
   labs(
     title = "Effect of prior Taliban control (April 2021)",
+    subtitle = "FE: District, Quarter (time unit); Clustered SE at Province level",
     x = "Quarters relative to Q3 2021",
     y = "Estimated effect on log(NTL + 1)"
   ) +
@@ -197,4 +198,126 @@ ggsave(
   height   = 5,
   dpi      = 300
 )
+
+### mit andern FE abspeichern
+
+
+model_event_tali <- feols(
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | factor(quarter) + year + district_fe,
+  data    = ntl_quart_event_tali,
+  cluster = ~NAME_1
+)
+
+
+event_table_tali <- tidy(model_event_tali) %>%
+  filter(grepl("^event_time::", term)) %>%
+  mutate(
+    event_time = as.integer(sub("event_time::(-?\\d+):tali_cont_bin_1", "\\1", term)),
+    estimate = estimate,
+    conf.low = estimate - 1.96 * std.error,
+    conf.high = estimate + 1.96 * std.error,
+    signif = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      p.value < 0.1   ~ ".",
+      TRUE ~ ""
+    ),
+    quarter = factor((event_time + 2) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4"))
+  )
+
+print(event_table_tali)
+
+
+plot_event_tali <- ggplot(
+  event_table_tali, aes(x = event_time, y = estimate, color = quarter)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_point(size = 2) +
+  geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
+  scale_color_brewer(palette = "Set1", name = "Quarter") +
+  geom_text(
+    aes(label = signif),
+    vjust = -2,          # Sternchen oberhalb der Punkte
+    size = 4,
+    show.legend = FALSE
+  ) +
+  labs(
+    title = "Effect of prior Taliban control (April 2021)",
+    subtitle = "FE: District, Quarter, Year; Clustered SE at Province level",
+    x = "Quarters relative to Q3 2021",
+    y = "Estimated effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans")
+
+ggsave(
+  filename = "tali_ntl_quart_EvSt_2021Q3_FE_QuarterAndYear.png",
+  plot     = plot_event_tali,
+  path     = here("output", "tali"),
+  width    = 8,
+  height   = 5,
+  dpi      = 300
+)
+
+
+### nochmal nur Quarter und District
+
+
+model_event_tali <- feols(
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | factor(quarter) + district_fe,
+  data    = ntl_quart_event_tali,
+  cluster = ~NAME_1
+)
+
+
+event_table_tali <- tidy(model_event_tali) %>%
+  filter(grepl("^event_time::", term)) %>%
+  mutate(
+    event_time = as.integer(sub("event_time::(-?\\d+):tali_cont_bin_1", "\\1", term)),
+    estimate = estimate,
+    conf.low = estimate - 1.96 * std.error,
+    conf.high = estimate + 1.96 * std.error,
+    signif = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      p.value < 0.1   ~ ".",
+      TRUE ~ ""
+    ),
+    quarter = factor((event_time + 2) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4"))
+  )
+
+print(event_table_tali)
+
+
+plot_event_tali <- ggplot(
+  event_table_tali, aes(x = event_time, y = estimate, color = quarter)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_point(size = 2) +
+  geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
+  scale_color_brewer(palette = "Set1", name = "Quarter") +
+  geom_text(
+    aes(label = signif),
+    vjust = -2,          # Sternchen oberhalb der Punkte
+    size = 4,
+    show.legend = FALSE
+  ) +
+  labs(
+    title = "Effect of prior Taliban control (April 2021)",
+    subtitle = "FE: District, Quarter; Clustered SE at Province level",
+    x = "Quarters relative to Q3 2021",
+    y = "Estimated effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans")
+
+ggsave(
+  filename = "tali_ntl_quart_EvSt_2021Q3_FE_Quarter.png",
+  plot     = plot_event_tali,
+  path     = here("output", "tali"),
+  width    = 8,
+  height   = 5,
+  dpi      = 300
+)
+
 

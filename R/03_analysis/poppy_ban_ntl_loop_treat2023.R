@@ -109,7 +109,7 @@ plot_r_cutoff_23 <- ggplot(table_cutoff, aes(x = factor(cutoff), y = estimate, c
   geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
   labs(
     title = "Effect of effective Poppy Ban by cutoff threshold of relative cultivation",
-    x = "Cutoff Value (Share of irrigated land under poppy cultivation, 2022)",
+    x = "Cutoff Value for relative poppy cultivation area, 2022)",
     y = "Estimated Effect on log(NTL + 1)"
   ) +
   scale_color_discrete(name = "t-2023") +

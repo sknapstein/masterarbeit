@@ -212,3 +212,37 @@ saveRDS(ntl_poppy, file = here::here("output", "cache", "ntl_poppy.rds"))
 ntl_poppy <- ntl_poppy %>%
   mutate(geometry = d_gadm_joined_final$geometry)
 
+
+###### Damit cutoffs testen
+
+library(dplyr)
+library(ggplot2)
+
+# 1️⃣ Überblick über die Verteilung von 2020_per_arable_ha
+summary(ntl_poppy_arable$`2020_per_arable_ha`)
+
+# Histogramm zur Orientierung
+ggplot(ntl_poppy_arable, aes(x = `2020_per_arable_ha`)) +
+  geom_histogram(bins = 30, fill = "skyblue", color = "white") +
+  labs(
+    title = "Distribution of poppy cultivation per arable ha (2020)",
+    x = "Poppy per arable ha (2020)",
+    y = "Number of districts"
+  ) +
+  theme_minimal()
+
+# 2️⃣ Quartile (für potenzielle Cutoffs)
+quantile(ntl_poppy_arable$`2020_per_arable_ha`, probs = c(0, 0.25, 0.5, 0.75, 1), na.rm = TRUE)
+
+# 3️⃣ Testweise verschiedene Cutoffs definieren
+cutoffs <- c(0, 0.05, 0.1, 0.13, 0.16, 0.2)
+
+# Für jeden Cutoff berechnen, wie viele Distrikte "treated" wären
+cutoff_stats <- tibble(cutoff = cutoffs) %>%
+  rowwise() %>%
+  mutate(
+    treated_n = sum(ntl_poppy_arable$`2020_per_arable_ha` > cutoff, na.rm = TRUE),
+    treated_share = mean(ntl_poppy_arable$`2020_per_arable_ha` > cutoff, na.rm = TRUE)
+  )
+
+print(cutoff_stats)

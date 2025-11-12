@@ -81,6 +81,7 @@ plot_event <- ggplot(
   scale_color_brewer(palette = "Set1", name = "Quarter") + 
    labs(
     title = "Effect of Poppy Ban on Poppy cultivating districts ( >0 ha in 2021)",
+    subtitle = "FE: District, Quarter (time unit); Clustered SE at Province level",
     x = "Quarters relative to Q2 2022",
     y = "Estimated effect on log(NTL + 1)"
   ) +
@@ -98,9 +99,207 @@ ggsave(
   dpi      = 300
 )
 
+# jetzt noch für RELATIVE AREA
+
+
+# Cutoff festlegen
+rel_cutoff_val <- 0.16
+
+ntl_quart_poppy <- ntl_quart_poppy %>%
+  left_join(
+    ntl_poppy_arable %>%
+      select(GID_2, 
+             `2020_per_arable_ha`, 
+             `2021_per_arable_ha`, 
+             `2022_per_arable_ha`),
+    by = "GID_2"
+  )
+
+ntl_quart_event_relative <- ntl_quart_poppy %>%
+  mutate(dummy_rel_poppy = ifelse(`2021_per_arable_ha` > rel_cutoff_val, 1, 0)) %>%
+  select(GID_1, GID_2, dummy_rel_poppy, starts_with("NTL_")) %>%
+  pivot_longer(
+    cols         = starts_with("NTL_"),
+    names_to     = c("year", "quarter"),
+    names_pattern = "^NTL_(\\d{4})Q(\\d)$",
+    values_to    = "ntl"
+  ) %>%
+  mutate(
+    year       = as.integer(year),
+    quarter    = as.integer(quarter),
+    time_id    = paste0(year, "Q", quarter),                      # Zeit-FE
+    event_time = (year - 2022) * 4 + (quarter - 2),               # Quartale relativ zu 2022Q2
+    ln_ntl     = log(ntl + 1)
+  ) %>%
+  filter(event_time >= -8, event_time <= 8)
+
+
+
+# Modell schätzen
+model_relative <- feols(
+  ln_ntl ~ i(event_time, dummy_rel_poppy, ref = -1) | GID_2 + time_id,
+  data    = ntl_quart_event_relative,
+  cluster = ~GID_1
+)
+
+
+# Ergebnisse aufbereiten
+event_relative <- tidy(model_relative) %>%
+  filter(grepl("^event_time::", term)) %>%
+  mutate(
+    event_time = as.integer(sub("event_time::(-?\\d+):dummy_rel_poppy", "\\1", term)),
+    signif = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      p.value < 0.1   ~ ".",
+      TRUE ~ ""
+    ),
+    quarter = factor((event_time + 1) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4"))
+  )
+
+print(event_relative)
+
+
+# Plot erstellen
+pd <- position_dodge(width = 0.6)
+
+plot_event <- ggplot(
+  event_relative, 
+  aes(x = event_time, y = estimate, color = quarter)
+)+
+  geom_point(position = pd, size = 3) +
+  geom_errorbar(
+    aes(ymin = estimate - 1.96 * std.error, ymax = estimate + 1.96 * std.error),
+    position = pd,
+    width = 0.2,
+    show.legend = FALSE
+  ) +
+  geom_text(aes(label = signif), 
+            vjust = -2, 
+            size = 4,
+            show.legend = FALSE
+  ) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  
+  scale_color_brewer(palette = "Set1", name = "Quarter") + 
+  labs(
+    title = "Effect of Poppy Ban on Poppy cultivating districts ( >16% relative cultivation area, 2021)",
+    x = "Quarters relative to Q2 2022",
+    y = "Estimated effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans")
+
+plot_event
+
+# Plot speichern
+ggsave(
+  filename = "poppy_ban_ntl_quart_EvSt_2022Q2_rel_co16.png",
+  plot     = plot_event,
+  path     = here("output", "poppy_ban"),
+  width    = 8,
+  height   = 5,
+  dpi      = 300
+)
+
+
+
 
 ##### jetzt für alternatives treatment timing 2023
 
+#zuerst relative diesmal
+
+
+ntl_quart_event_relative <- ntl_quart_poppy %>%
+  mutate(dummy_rel_poppy = ifelse(`2022_per_arable_ha` > rel_cutoff_val, 1, 0)) %>%
+  select(GID_1, GID_2, dummy_rel_poppy, starts_with("NTL_")) %>%
+  pivot_longer(
+    cols         = starts_with("NTL_"),
+    names_to     = c("year", "quarter"),
+    names_pattern = "^NTL_(\\d{4})Q(\\d)$",
+    values_to    = "ntl"
+  ) %>%
+  mutate(
+    year       = as.integer(year),
+    quarter    = as.integer(quarter),
+    time_id    = paste0(year, "Q", quarter),                      # Zeit-FE
+    event_time = (year - 2023) * 4 + (quarter - 2),               # Quartale relativ zu 2022Q2
+    ln_ntl     = log(ntl + 1)
+  ) %>%
+  filter(event_time >= -8, event_time <= 8)
+
+
+
+# Modell schätzen
+model_relative <- feols(
+  ln_ntl ~ i(event_time, dummy_rel_poppy, ref = -1) | GID_2 + time_id,
+  data    = ntl_quart_event_relative,
+  cluster = ~GID_1
+)
+
+
+# Ergebnisse aufbereiten
+event_relative <- tidy(model_relative) %>%
+  filter(grepl("^event_time::", term)) %>%
+  mutate(
+    event_time = as.integer(sub("event_time::(-?\\d+):dummy_rel_poppy", "\\1", term)),
+    signif = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      p.value < 0.1   ~ ".",
+      TRUE ~ ""
+    ),
+    quarter = factor((event_time + 1) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4"))
+  )
+
+print(event_relative)
+
+
+# Plot erstellen
+pd <- position_dodge(width = 0.6)
+
+plot_event <- ggplot(
+  event_relative, 
+  aes(x = event_time, y = estimate, color = quarter)
+)+
+  geom_point(position = pd, size = 3) +
+  geom_errorbar(
+    aes(ymin = estimate - 1.96 * std.error, ymax = estimate + 1.96 * std.error),
+    position = pd,
+    width = 0.2,
+    show.legend = FALSE
+  ) +
+  geom_text(aes(label = signif), 
+            vjust = -2, 
+            size = 4,
+            show.legend = FALSE
+  ) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  
+  scale_color_brewer(palette = "Set1", name = "Quarter") + 
+  labs(
+    title = "Effect of Poppy Ban on Poppy cultivating districts ( >16% relative cultivation area, 2022)",
+    x = "Quarters relative to Q2 2023",
+    y = "Estimated effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans")
+
+plot_event
+
+# Plot speichern
+ggsave(
+  filename = "poppy_ban_ntl_quart_EvSt_2023Q2_rel_co16.png",
+  plot     = plot_event,
+  path     = here("output", "poppy_ban"),
+  width    = 8,
+  height   = 5,
+  dpi      = 300
+)
+
+#jetzt ABSOLUT
 
 # Cutoff festlegen
 cutoff_val <- 0
@@ -172,6 +371,7 @@ plot_event_23 <- ggplot(
   scale_color_brewer(palette = "Set1", name = "Quarter") + 
   labs(
     title = "Effect of Poppy Ban on Poppy cultivating districts ( >0 ha in 2022)",
+    subtitle = "FE: District, Quarter (time unit); Clustered SE at Province level",
     x = "Quarters relative to Q2 2023",
     y = "Estimated effect on log(NTL + 1)"
   ) +

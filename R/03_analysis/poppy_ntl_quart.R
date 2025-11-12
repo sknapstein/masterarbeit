@@ -122,6 +122,7 @@ ggplot(event_df, aes(x = event_time, y = estimate, color = quarter)) +
   ) +
   labs(
     title = "Quarterly Effects of Poppy Cultivating Districts (> 0 ha)",
+    subtitle = "FE: District, Quarter (time unit); Clustered SE at Province level",
     x = "Quarters relative to Q3 2021",
     y = "Estimated Effect on log(NTL + 1)"
   ) +

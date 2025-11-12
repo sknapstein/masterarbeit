@@ -22,7 +22,7 @@ dir.create(here("output", "poppy"), showWarnings = FALSE, recursive = TRUE)
 ev_st_poppy <- map_df(cutoffs, function(cutoff) {
   ntl_poppy_data <- ntl_poppy %>%
     mutate(dummy_poppy = ifelse(`2020` > cutoff, 1, 0)) %>%
-    select(GID_2, dummy_poppy, starts_with("NTL_")) %>%
+    select(GID_2, GID_1, dummy_poppy, starts_with("NTL_")) %>%
     pivot_longer(
       cols = starts_with("NTL_"),
       names_to = "year",
@@ -106,7 +106,7 @@ ggsave(
 
 ntl_poppy_arable <- readRDS(here("output", "cache", "ntl_poppy_arable.rds"))
 
-rel_cutoffs <- c(0, 0.01, 0.1, 0.16)
+rel_cutoffs <- c(0, 0.1, 0.16)
 
 # Zielordner sicherstellen
 dir.create(here("output", "poppy"), showWarnings = FALSE, recursive = TRUE)
@@ -174,7 +174,7 @@ plot_all <- ggplot(ev_st_poppy, aes(x = factor(rel_cutoffs), y = estimate, color
   ) +
   labs(
     title = "Effect of poppy cultivation by different cutoff thresholds of relative cultivation",
-    x = "Cutoff Value (ha of poppy cultivation divided by ha of irrigated land)",
+    x = "Cutoff Value for relative poppy cultivation area, 2020",
     y = "Estimated Effect on log(NTL + 1)",
     color = "t-2021"
   ) +

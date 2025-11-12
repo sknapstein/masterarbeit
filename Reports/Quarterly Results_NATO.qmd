@@ -1,0 +1,61 @@
+---
+project:
+  output-dir: docs
+title: "Quarterly Results of my Master's Thesis"
+author:
+  - Simon Knapstein
+date: 10/29/2025
+format: 
+  html:
+    toc: true
+    self-contained: true
+editor:
+  markdown: 
+    wrap: sentence
+---
+
+```{r, setup, include=FALSE}
+# Pakete laden
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(purrr)
+  library(ggplot2)
+  library(fixest)
+  library(broom)
+  library(here)
+  library(knitr)
+  library(ggplot2)
+  library(htmltools)
+})
+
+# Globale Chunk-Optionen
+knitr::opts_chunk$set(
+  echo    = FALSE,   # Code nicht anzeigen
+  message = FALSE,   # keine Startup-Messages
+  warning = TRUE    # Warnungen AN
+)
+```
+
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_EvSt_2021Q3.png")
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_EvSt_2021Q3_quarterANDyearFE.png")
+)
+```
+
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_EvSt_2021Q3_quarterFE.png")
+)
+```
+
