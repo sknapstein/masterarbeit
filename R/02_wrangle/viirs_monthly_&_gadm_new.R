@@ -57,12 +57,11 @@ sf_ntl_monthly_final <- sf_gadm %>% left_join(df_ntl_monthly, by = "ID")
 
 
 
-###### NAchtrag weil drei Monate nicht funktioniert haben
-#### 202203 und 202204 waren noch nicht vollständig entpackt
+###### NAchtrag weil ein Monat nicht funktioniert haben
 
 #### 202208 hat einen etwas anderen Dateinamen; Die Sensorkennung ist j01 statt npp 
 
-#### Deswegen neuer Code zum nachladend der fehlenden drei Monate
+#### Deswegen neuer Code zum nachladend des fehlenden Monats
 
 
 # Nur fehlende Monate: 202208 (bei dem sum verfahren waren es noch zwei weitere, aber hier wohl nur der eine)
