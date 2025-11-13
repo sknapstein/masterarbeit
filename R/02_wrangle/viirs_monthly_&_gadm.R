@@ -50,7 +50,9 @@ for (month in all_months) {
   cat(">> Monat:", month, "| Anzahl NA nach Maskierung:", n_na, "\n")
   
   # Extrahiere Summenwerte pro Distrikt
-  df_extracted <- extract(light_masked, gadm_vector, fun = sum, na.rm = TRUE) %>%
+  df_extracted <- extract(light_masked, gadm_vector, fun = sum,
+                          #### HIER IST DER FEHLER fun = sum ######
+                          na.rm = TRUE) %>%
     as.data.frame()
   
   # Spalte umbenennen
