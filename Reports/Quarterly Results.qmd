@@ -186,6 +186,18 @@ event_model_quarterFE <- feols(
 
 ::: panel-tabset
 
+### H2 Taliban controlled
+
+```{r, echo=FALSE}
+knitr::include_graphics(here("output","tali", "tali_ntl_quarterly_trend.png"))
+```
+To compare, here the yearly graph:
+```{r, echo=FALSE}
+knitr::include_graphics(here("output","tali", "tali_ntl_yearly_trend.png"))
+```
+
+
+
 ### H3 NATO installations
 
 ```{r, echo=FALSE}
@@ -202,12 +214,53 @@ knitr::include_graphics(
 )
 ```
 
+### General 
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","ntl_quarterly_trend_total.png")
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","ntl_yearly_trend_total.png")
+)
+```
+
+
+
 
 :::
 
 ## Histogram
 
 ::: panel-tabset
+
+### H2 Taliban control
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(here("output","tali", "tali_ntl_quarterly_histogram.png"))
+```
+
+```{r, echo=FALSE}
+
+ntl_quart_tali <- readRDS(here("output", "cache", "ntl_quart_tali.rds"))
+
+
+
+knitr::kable(
+  as.data.frame(table(ntl_quart_tali$tali_cont_bin_1, useNA = "ifany")),
+  col.names = c("Taliban Controlled", "Count"),
+  caption = "Distribution of Taliban-controlled vs. non-controlled districts"
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(here("output","tali", "tali_ntl_yearly_histogram.png"))
+```
 
 ### H3 NATO installations
 

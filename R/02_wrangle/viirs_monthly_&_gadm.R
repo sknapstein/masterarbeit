@@ -8,6 +8,7 @@ library(tidyr)
 
 
 # Pfad zur monatlichen Datenbasis
+# das hier drunter geht nur auf dem uni pc! 
 viirs_monthly_dir <- "Z:/VIIRS_monthly_nightlights/monthly/75N060E"
 
 

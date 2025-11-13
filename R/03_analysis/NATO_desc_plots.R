@@ -69,10 +69,9 @@ histogram_y <- ggplot(ntl_year_nato, aes(x = ln_ntl, fill = factor(any_military)
   geom_histogram(bins = 30, alpha = 0.8, position = "dodge") +
   labs(
     title = "Distribution of yearly log(NTL + 1)",
-    subtitle = "NATO vs. Non-NATO Districts",
     x = "log(NTL + 1)",
     y = "Number of Districts",
-    fill = "Any Military Presence"
+    fill = "NATO Presence"
   ) +
   theme_minimal(base_size = 13)
 
@@ -112,10 +111,10 @@ plot_nato_ntl_quarter <- ggplot(ntl_quart_summary, aes(x = time_index, y = mean_
   geom_point(size = 1.8) +
   geom_vline(xintercept = 2021.5, linetype = "dashed", color = "black") +
   labs(
-    title = "Average log(NTL + 1) by Military Presence (Quarterly)",
-    x = "Time (Year + Quarter)",
+    title = "Average quarterly log(NTL + 1) by NATO presence",
+    x = "Quarters",
     y = "Mean log(NTL + 1)",
-    color = "Any Military Presence"
+    color = "NATO presence"
   ) +
   theme_minimal(base_size = 13)
 
@@ -129,10 +128,9 @@ histogram_q <- ggplot(ntl_quart_nato_long, aes(x = ln_ntl, fill = factor(any_mil
   geom_histogram(bins = 40, alpha = 0.6, position = "dodge") +
   labs(
     title = "Distribution of quarterly log(NTL + 1)",
-    subtitle = "NATO vs. Non-NATO Districts (all quarters combined)",
     x = "log(NTL + 1)",
     y = "Number of Districts",
-    fill = "Any Military Presence"
+    fill = "NATO presence"
   ) +
   theme_minimal(base_size = 13)
 

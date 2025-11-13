@@ -9,7 +9,7 @@ ntl_tali <- readRDS(here("output", "cache", "ntl_tali.rds"))
 ntl_tali <- ntl_tali %>%
   mutate(
     tali_cont_bin = case_when(
-      tali_value <= 2 ~ 1,
+      tali_value = 1 ~ 1,
       TRUE ~ 0
     )
   )

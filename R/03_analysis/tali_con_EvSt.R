@@ -113,6 +113,9 @@ ntl_quart_tali <- sf_ntl_quarterly %>%
     by = "ID"
   )
 
+saveRDS(ntl_quart_tali, here("output", "cache", "ntl_quart_tali.rds"))
+
+
 #wegen fehlermeldung folgender behilfscode
 ntl_quart_tali <- left_join(
   as.data.frame(sf_ntl_quarterly)[, c("ID", "NAME_1","NAME_2", grep("^NTL_", names(sf_ntl_quarterly), value = TRUE))],
