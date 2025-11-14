@@ -91,7 +91,7 @@ plot_event
 
 # Plot speichern
 ggsave(
-  filename = "poppy_ban_ntl_quart_EvSt_2022Q2_co0.png",
+  filename = "poppy_ban_ntl_quart_avg_EvSt_2022Q2_co0.png",
   plot     = plot_event,
   path     = here("output", "poppy_ban"),
   width    = 8,
@@ -104,6 +104,8 @@ ggsave(
 
 # Cutoff festlegen
 rel_cutoff_val <- 0.16
+
+ntl_poppy_arable <- readRDS(here("output", "cache", "ntl_poppy_arable.rds"))
 
 ntl_quart_poppy <- ntl_quart_poppy %>%
   left_join(
@@ -195,7 +197,7 @@ plot_event
 
 # Plot speichern
 ggsave(
-  filename = "poppy_ban_ntl_quart_EvSt_2022Q2_rel_co16.png",
+  filename = "poppy_ban_ntl_quart_avg_EvSt_2022Q2_rel_co16.png",
   plot     = plot_event,
   path     = here("output", "poppy_ban"),
   width    = 8,
@@ -291,7 +293,7 @@ plot_event
 
 # Plot speichern
 ggsave(
-  filename = "poppy_ban_ntl_quart_EvSt_2023Q2_rel_co16.png",
+  filename = "poppy_ban_ntl_quart_avg_EvSt_2023Q2_rel_co16.png",
   plot     = plot_event,
   path     = here("output", "poppy_ban"),
   width    = 8,
@@ -381,7 +383,7 @@ plot_event_23
 
 # Plot speichern
 ggsave(
-  filename = "poppy_ban_ntl_quart_EvSt_2023Q2_co0.png",
+  filename = "poppy_ban_ntl_quart_avg_EvSt_2023Q2_co0.png",
   plot     = plot_event_23,
   path     = here("output", "poppy_ban"),
   width    = 8,

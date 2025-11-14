@@ -4,6 +4,7 @@ library(fixest)
 library(broom)
 library(here)
 library(readr)
+library(ggplot2)
 
 
 ntl_tali <- readRDS(here("output", "cache", "ntl_tali.rds"))
@@ -100,7 +101,7 @@ ggsave(
 
 
 
-sf_ntl_quarterly <- readRDS(here("output", "cache", "sf_ntl_quarterly.rds"))
+sf_ntl_quarterly <- readRDS(here("output", "cache", "sf_ntl_quarterly_avg.rds"))
 
 library(sf)
 
@@ -113,9 +114,6 @@ ntl_quart_tali <- sf_ntl_quarterly %>%
     by = "ID"
   )
 
-saveRDS(ntl_quart_tali, here("output", "cache", "ntl_quart_tali.rds"))
-
-
 #wegen fehlermeldung folgender behilfscode
 ntl_quart_tali <- left_join(
   as.data.frame(sf_ntl_quarterly)[, c("ID", "NAME_1","NAME_2", grep("^NTL_", names(sf_ntl_quarterly), value = TRUE))],
@@ -123,7 +121,7 @@ ntl_quart_tali <- left_join(
   by = "ID"
 )
 
-
+saveRDS(ntl_quart_tali, here("output", "cache", "ntl_quart_tali.rds"))
 
 # 1. Long Format mit relativen Quartalen
 ntl_quart_event_tali <- ntl_quart_tali %>%
@@ -194,7 +192,7 @@ plot_event_tali <- ggplot(
   theme_minimal(base_family = "sans")
 
 ggsave(
-  filename = "tali_ntl_quart_EvSt_2021Q3.png",
+  filename = "tali_ntl_quart_avg_EvSt_2021Q3.png",
   plot     = plot_event_tali,
   path     = here("output", "tali"),
   width    = 8,
@@ -254,7 +252,7 @@ plot_event_tali <- ggplot(
   theme_minimal(base_family = "sans")
 
 ggsave(
-  filename = "tali_ntl_quart_EvSt_2021Q3_FE_QuarterAndYear.png",
+  filename = "tali_ntl_quart_avg_EvSt_2021Q3_FE_QuarterAndYear.png",
   plot     = plot_event_tali,
   path     = here("output", "tali"),
   width    = 8,
@@ -315,7 +313,7 @@ plot_event_tali <- ggplot(
   theme_minimal(base_family = "sans")
 
 ggsave(
-  filename = "tali_ntl_quart_EvSt_2021Q3_FE_Quarter.png",
+  filename = "tali_ntl_quart_avg_EvSt_2021Q3_FE_Quarter.png",
   plot     = plot_event_tali,
   path     = here("output", "tali"),
   width    = 8,

@@ -85,7 +85,7 @@ ntl_quart_tali <- readRDS(here("output", "cache", "ntl_quart_tali.rds"))
 
 # ---- 1. Daten vorbereiten ----
 ntl_quart_tali_long <- ntl_quart_tali %>%
-  select(GID_2, tali_cont_bin_1, starts_with("NTL_")) %>%
+  select(NAME_2, tali_cont_bin_1, starts_with("NTL_")) %>%
   pivot_longer(
     cols = starts_with("NTL_"),
     names_to = c("year", "quarter"),
@@ -118,7 +118,7 @@ plot_tali_ntl_quarter <- ggplot(ntl_quart_tali_summary, aes(x = time_index, y = 
   theme_minimal(base_size = 13)
 
 plot_tali_ntl_quarter
-ggsave(here("output", "tali", "tali_ntl_quarterly_trend.png"), plot_tali_ntl_quarter, width = 8, height = 5)
+ggsave(here("output", "tali", "tali_ntl_quart_avg_trend.png"), plot_tali_ntl_quarter, width = 8, height = 5)
 
 # ---- 4. Histogramm ----
 histogram_tali_q <- ggplot(ntl_quart_tali_long, aes(x = ln_ntl, fill = factor(tali_cont_bin_1))) +
@@ -132,7 +132,7 @@ histogram_tali_q <- ggplot(ntl_quart_tali_long, aes(x = ln_ntl, fill = factor(ta
   theme_minimal(base_size = 13)
 
 histogram_tali_q
-ggsave(here("output", "tali", "tali_ntl_quarterly_histogram.png"), histogram_tali_q, width = 7, height = 5)
+ggsave(here("output", "tali", "tali_ntl_quart_avg_histogram.png"), histogram_tali_q, width = 7, height = 5)
 
 
 

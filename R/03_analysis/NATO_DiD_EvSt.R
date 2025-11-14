@@ -10,7 +10,7 @@ library(modelsummary)
 
 
 sf_ntl_annu_final <- readRDS(here("output", "cache", "sf_ntl_annu_final.rds"))
-sf_ntl_quarterly <- readRDS(here("output", "cache", "sf_ntl_quarterly.rds"))
+sf_ntl_quarterly <- readRDS(here("output", "cache", "sf_ntl_quarterly_avg.rds"))
 gadm_with_military <- readRDS(here::here("output","cache", "gadm_with_military.rds"))
 
 
@@ -229,7 +229,6 @@ event_model_quart_nato <- feols(
 
 summary(event_model_quart_nato)
 
-#Grafik speichern
 
 #Ergebniss in Tabelle
 
@@ -280,7 +279,7 @@ plot_event_nato <- ggplot(
 plot_event_nato
 
 ggsave(
-  filename = "nato_ntl_quart_EvSt_2021Q3.png",
+  filename = "nato_ntl_quart_avg_EvSt_2021Q3.png",
   plot     = plot_event_nato,
   path     = here("output", "nato"),
   width    = 8,
@@ -293,7 +292,8 @@ ggsave(
 
 
 event_model_quarterFE <- feols(
-  ln_ntl ~ i(event_time, any_military, ref = -1) | GID_2 + factor(quarter),
+  ln_ntl ~ i(event_time, any_military, ref = -1) | 
+    GID_2 + factor(quarter),
   data    = did_data_quart_nato,
   cluster = ~ GID_1
 )
@@ -344,7 +344,7 @@ plot_event_nato <- ggplot(
 plot_event_nato
 
 ggsave(
-  filename = "nato_ntl_quart_EvSt_2021Q3_quarterFE.png",
+  filename = "nato_ntl_quart_avg_EvSt_2021Q3_quarterFE.png",
   plot     = plot_event_nato,
   path     = here("output", "nato"),
   width    = 8,
@@ -406,7 +406,102 @@ plot_event_nato <- ggplot(
 plot_event_nato
 
 ggsave(
-  filename = "nato_ntl_quart_EvSt_2021Q3_quarterANDyearFE.png",
+  filename = "nato_ntl_quart_avg_EvSt_2021Q3_quarterANDyearFE.png",
+  plot     = plot_event_nato,
+  path     = here("output", "nato"),
+  width    = 8,
+  height   = 5,
+  dpi      = 300
+)
+
+
+
+
+
+#####
+# Mit Urbanität als FE
+#####
+
+urban_index <- readRDS(here("output", "cache", "urban_index.rds"))
+
+did_data_quart_nato <- ntl_quart_NATO %>%
+  pivot_longer(
+    cols = starts_with("NTL_20"),
+    names_to = c("year", "quarter"),
+    names_pattern = "^NTL_(\\d{4})Q(\\d)$",
+    values_to = "ntl"
+  ) %>%
+  mutate(
+    year        = as.integer(year),
+    quarter     = as.integer(quarter),
+    time_id     = paste0(year, "Q", quarter),
+    ln_ntl      = log(ntl + 1),
+    event_time  = (year - 2021) * 4 + (quarter - 3)
+  ) %>%
+  filter(event_time >= -8, event_time <= 8) %>%
+  left_join(
+    urban_index %>% 
+      st_drop_geometry() %>% 
+      select(GID_2, urban_category),
+    by = "GID_2"
+  )
+
+event_model_quart_nato_urbanFE <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) |
+    GID_2 + time_id + urban_category,
+  data    = did_data_quart_nato,
+  cluster = ~GID_1
+)
+
+summary(event_model_quart_nato_urbanFE)
+
+
+
+ct <- coeftable(event_model_quart_nato_urbanFE)
+
+event_data <- as.data.frame(ct) %>%
+  tibble::rownames_to_column("term") %>%
+  filter(grepl("^event_time::", term)) %>%
+  mutate(
+    event_time = as.integer(sub("event_time::(-?\\d+):any_military", "\\1", term)),
+    quarter = factor((event_time + 2) %% 4 + 1, levels = 1:4, labels = c("Q1", "Q2", "Q3", "Q4")),
+    conf.low   = Estimate - 1.96 * `Std. Error`,
+    conf.high  = Estimate + 1.96 * `Std. Error`,
+    signif = case_when(
+      `Pr(>|t|)` < 0.001 ~ "***",
+      `Pr(>|t|)` < 0.01  ~ "**",
+      `Pr(>|t|)` < 0.05  ~ "*",
+      `Pr(>|t|)` < 0.1   ~ ".",
+      TRUE ~ ""
+    )
+  )
+
+
+plot_event_nato_uFE <- ggplot(
+  event_data, aes(x = event_time, y = Estimate, color = quarter)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dashed")+
+  geom_point(size = 2) +
+  geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
+  scale_color_brewer(palette = "Set1", name = "Quarter") +
+  geom_text(
+    aes(label = signif),
+    vjust = -2,          # Sternchen oberhalb der Punkte
+    size = 4,
+    show.legend = FALSE
+  ) +
+  labs(
+    title = "Effect of NATO installations",
+    subtitle = "FE: District, Time unit (Quarter), Urban category; Clustered SE at Province level",
+    x = "Quarters relative to Q3 2021",
+    y = "Estimated effect on log(NTL + 1)"
+  ) +
+  theme_minimal(base_family = "sans")
+
+plot_event_nato
+
+ggsave(
+  filename = "nato_ntl_quart_avg_EvSt_2021Q3_uFE.png",
   plot     = plot_event_nato,
   path     = here("output", "nato"),
   width    = 8,

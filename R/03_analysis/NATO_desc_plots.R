@@ -12,7 +12,7 @@ library(tidyr)
 gadm_with_military <- readRDS(here::here("output","cache", "gadm_with_military.rds"))
 
 sf_ntl_annu_final <- readRDS(here("output", "cache", "sf_ntl_annu_final.rds"))
-sf_ntl_quarterly <- readRDS(here("output", "cache", "sf_ntl_quarterly.rds"))
+sf_ntl_quarterly <- readRDS(here("output", "cache", "sf_ntl_quarterly_avg.rds"))
 
 ####
 # Erstmal YEARLY
@@ -118,7 +118,7 @@ plot_nato_ntl_quarter <- ggplot(ntl_quart_summary, aes(x = time_index, y = mean_
   ) +
   theme_minimal(base_size = 13)
 
-ggsave(here("output", "nato", "nato_ntl_quarterly_trend.png"), plot_nato_ntl_quarter, width = 8, height = 5)
+ggsave(here("output", "nato", "nato_ntl_quart_avg_trend.png"), plot_nato_ntl_quarter, width = 8, height = 5)
 
 
 
@@ -134,7 +134,74 @@ histogram_q <- ggplot(ntl_quart_nato_long, aes(x = ln_ntl, fill = factor(any_mil
   ) +
   theme_minimal(base_size = 13)
 
-ggsave(here("output", "nato", "nato_ntl_quarterly_histogram.png"), histogram_q, width = 7, height = 5)
+ggsave(here("output", "nato", "nato_ntl_quart_avg_histogram.png"), histogram_q, width = 7, height = 5)
 
 
 
+#####
+# WEITERE ANALYSEN
+####
+
+#Outlier Provincen finden
+
+outliers <- ntl_quart_nato_long %>%
+  group_by(GID_2) %>%
+  summarise(max_ntl = base::max(ntl, na.rm = TRUE)) %>%
+  arrange(desc(max_ntl)) %>%
+  slice(1:40)
+
+tbl_outliers <- outliers %>%
+  left_join(
+    ntl_quart_NATO %>% 
+      st_drop_geometry() %>% 
+      select(GID_2, NAME_1, NAME_2, any_military),
+    by = "GID_2"
+  ) %>%
+  select(NAME_1, NAME_2, max_ntl, any_military)
+
+
+urban_index <- ntl_quart_nato_long %>%
+  group_by(GID_2) %>%
+  summarise(max_ntl = base::max(ntl, na.rm = TRUE)) %>%
+  mutate(
+    percentile = ntile(max_ntl, 100),  # in Prozent aufteilen
+    urban_category = case_when(
+      percentile >= 95 ~ "major_urban",   # Top 5%
+      percentile >= 85 ~ "mid_urban",     # 5–15%
+      TRUE ~ "rural"
+    )
+  )
+
+saveRDS(urban_index, here("output", "cache", "urban_index.rds"))
+
+
+ntl_quart_nato_long_urban <- ntl_quart_nato_long %>%
+  left_join(
+    urban_index %>% 
+      st_drop_geometry() %>% 
+      select(GID_2, urban_category),
+    by = "GID_2"
+  )
+
+ntl_quart_nato_long_urban %>%
+  st_drop_geometry() %>%                     # falls noch sf
+  filter(urban_category %in% c("major_urban", "mid_urban")) %>%
+  group_by(urban_category) %>%
+  summarise(
+    n_total = n(),
+    n_military = sum(any_military == 1, na.rm = TRUE),
+    share_military = n_military / n_total
+  )
+
+
+# tabelle mit den distrikten
+
+district_names <- ntl_quart_NATO %>%
+  st_drop_geometry() %>%
+  select(GID_2, NAME_1, NAME_2) %>%
+  distinct()
+
+urban_index_with_names <- urban_index %>%
+  left_join(district_names, by = "GID_2")
+
+saveRDS(urban_index_with_names, here("output", "cache", "urban_index_wNames.rds"))

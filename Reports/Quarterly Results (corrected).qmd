@@ -1,0 +1,382 @@
+---
+project:
+  output-dir: docs
+title: "Corrected Quarterly Results of my Master's Thesis"
+author:
+  - Simon Knapstein
+format: 
+  html:
+    toc: true
+    self-contained: true
+editor:
+  markdown: 
+    wrap: sentence
+---
+
+```{r, setup, include=FALSE}
+# Pakete laden
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(purrr)
+  library(ggplot2)
+  library(fixest)
+  library(broom)
+  library(here)
+  library(knitr)
+  library(ggplot2)
+  library(htmltools)
+})
+
+# Globale Chunk-Optionen
+knitr::opts_chunk$set(
+  echo    = FALSE,   # Code nicht anzeigen
+  message = FALSE,   # keine Startup-Messages
+  warning = TRUE    # Warnungen AN
+)
+```
+
+This document presents the results of the **quarterly event studies** conducted for my Master’s Thesis using different specifications of fixed effects (FE).
+
+During my final presentation, we discussed whether I had employed *yearly* instead of *quarterly fixed effects* in order to better isolate the effects of my hypotheses from potential seasonal variations.
+
+Upon reviewing my code, I found that I had used *time-unit fixed effects*, meaning that each quarter was treated as a separate time period rather than as the same quarter across years. 
+Therefore, I additionally experimented with specifications including (i) *quarter fixed effects* independent of the year and (ii) both *quarter* and *year fixed effects* simultaneously.
+
+**I now also added [plots of averages over time and histograms](#descriptive-plots)** 
+
+::: {.callout-note title="Correction"}
+
+While inspecting the descriptive data I  discovered an error in the computation of district-level radiance. I summed all pixel-level radiance values using
+```
+extract(light_masked, gadm_vector, 
+fun = sum,        
+na.rm = TRUE)
+```
+
+This led to biased data toward districts with a larger area because they contain more pixels. As a result, for example, Taliban-controlled districts appeared brighter simply because they were larger and histograms were rather normally distributed.
+
+**I now changed the aggregation** to
+```
+fun = mean       
+```
+to obtain average radiance per pixel and re-estimated the results.
+:::
+
+
+
+# Event Studies
+
+::: panel-tabset
+
+### H1 Poppy cultiavtion
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","poppy","quarterly","event_study_quart_avg_colored_th0.png")
+)
+```
+
+### H1a Poppy Ban
+
+For 2022 ban:
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "poppy_ban", "poppy_ban_ntl_quart_avg_EvSt_2022Q2_co0.png"))
+```
+
+For 2023 "effective" ban
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::include_graphics(here::here("output", "poppy_ban", "poppy_ban_ntl_quart_avg_EvSt_2023Q2_co0.png"))
+```
+
+Quarters 1 and 2 after the Taliban takeover show a positive effect, weakly significant (10%) effect.
+
+
+### H2 Taliban Control
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","Tali","tali_ntl_quart_avg_EvSt_2021Q3.png")
+)
+```
+```r
+model_event_tali <- feols(
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | 
+    district_fe + 
+    time_id,
+  data    = ntl_quart_event_tali,
+  cluster = ~NAME_1
+  
+# NAME_1 is province.
+```
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","Tali","tali_ntl_quart_avg_EvSt_2021Q3_FE_QuarterAndYear.png")
+)
+```
+```r
+model_event_tali <- feols(
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | 
+    factor(quarter) + 
+    year + 
+    district_fe,
+  data    = ntl_quart_event_tali,
+  cluster = ~NAME_1
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","Tali","tali_ntl_quart_avg_EvSt_2021Q3_FE_Quarter.png")
+)
+```
+```r
+model_event_tali <- feols(
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | 
+    factor(quarter) + 
+    district_fe,
+  data    = ntl_quart_event_tali,
+  cluster = ~NAME_1
+)
+```
+
+
+
+### H3 NATO installations
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_avg_EvSt_2021Q3.png")
+)
+```
+```r
+event_model_quart_nato <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) | 
+    GID_2 + 
+    time_id,
+  data    = did_data_quart_nato,
+  cluster = ~GID_1
+)
+# GID_2 is District code and GID_1 is province code
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_avg_EvSt_2021Q3_quarterANDyearFE.png")
+)
+```
+```r
+event_model_year_and_quarter <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) | 
+    GID_2 + 
+    year + 
+    factor(quarter),
+  data    = did_data_quart_nato,
+  cluster = ~ GID_1
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_avg_EvSt_2021Q3_quarterFE.png")
+)
+```
+
+```r
+event_model_quarterFE <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) | 
+    GID_2 + 
+    factor(quarter),
+  data    = did_data_quart_nato,
+  cluster = ~ GID_1
+)
+```
+
+
+:::
+
+
+# Descriptive Plots
+
+## Average Plots over Time
+
+::: panel-tabset
+
+### H2 Taliban controlled
+
+```{r, echo=FALSE}
+knitr::include_graphics(here("output","tali", "tali_ntl_quart_avg_trend.png"))
+```
+To compare, here the yearly graph:
+```{r, echo=FALSE}
+knitr::include_graphics(here("output","tali", "tali_ntl_yearly_trend.png"))
+```
+
+
+
+### H3 NATO installations
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_avg_trend.png")
+)
+```
+
+To compare, here the yearly graph:
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_yearly_trend.png")
+)
+```
+
+### General 
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","ntl_quart_avg_trend_total.png")
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","ntl_yearly_trend_total.png")
+)
+```
+
+
+
+
+:::
+
+## Histograms
+
+::: panel-tabset
+
+### H2 Taliban control
+
+
+```{r, echo=FALSE}
+knitr::include_graphics(here("output","tali", "tali_ntl_quart_avg_histogram.png"))
+```
+
+```{r, echo=FALSE}
+
+ntl_quart_tali <- readRDS(here("output", "cache", "ntl_quart_tali.rds"))
+
+
+
+knitr::kable(
+  as.data.frame(table(ntl_quart_tali$tali_cont_bin_1, useNA = "ifany")),
+  col.names = c("Taliban Controlled", "Count"),
+  caption = "Distribution of Taliban-controlled vs. non-controlled districts"
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics(here("output","tali", "tali_ntl_yearly_histogram.png"))
+```
+
+### H3 NATO installations
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_avg_histogram.png")
+)
+```
+To compare, here the yearly graph:
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_yearly_histogram.png")
+)
+```
+
+
+:::
+
+## Urbanity
+
+To understand whether the (NATO) effects are partly driven by urban–rural differences, I create a measure of “urbanity” using VIIRS Nighttime Lights.
+
+For each district, I take the maximum quarterly radiance value (`max_ntl`) and place it in the percentile distribution of all districts. 
+<!--Since NTL is widely used as a proxy for urbanization (and is highly skewed), a percentile-based approach is much more informative than using absolute cutoffs.-->
+
+```{r, echo=FALSE, warning = FALSE }
+urban_index_with_names <- readRDS(here("output", "cache", "urban_index_wNames.rds"))
+
+library(DT)
+
+urban_index_with_names %>%
+  select(max_ntl, percentile, NAME_1, NAME_2) %>%
+  arrange(desc(max_ntl)) %>%
+  slice(1:50) %>%
+  datatable(
+    options = list(
+      pageLength = 10,     # 10 Zeilen pro Seite
+      lengthChange = FALSE
+    )
+  )
+
+```
+
+I then define three categories:
+
+- **major_urban**: top 5% brightest districts
+- **mid_urban**: 5% - 15% brightest districts 
+- **rural**: all remaining districts
+
+
+### Descriptive pattern: Urbanity and NATO presence
+
+The table below shows how many observations in each group are NATO-treated.  
+This is useful to see whether the treatment is spatially concentrated.
+
+| Urbanity category | n_total | n_NATO | share NATO |
+|-------------------|---------|------------|----------------|
+| major_urban       | 504     | 336        | 66.7%          |
+| mid_urban         | 840     | 364        | 43.3%          |
+
+
+# Alternative Event studies 
+::: panel-tabset
+
+### H3 NATO
+
+
+## Urbanity as fixed effect
+
+I created an urbanity category as explained [before](#urbanity). 
+
+```{r, echo=FALSE}
+knitr::include_graphics(
+  here::here("output","NATO","nato_ntl_quart_avg_EvSt_2021Q3_uFE.png")
+)
+```
+
+
+
+```r
+event_model_quart_nato_urbanFE <- feols(
+  ln_ntl ~ i(event_time, any_military, ref = -1) |
+    GID_2 + time_id + urban_category,
+  data    = did_data_quart_nato,
+  cluster = ~GID_1
+)
+```
+
+
+
+:::
+
+## Further possible models
+
+- Exclude Province of Kabul
+- Province x Quarter FE (regional temporal shocks)
+- District-specific linear trends

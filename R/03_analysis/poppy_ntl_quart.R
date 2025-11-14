@@ -10,7 +10,9 @@ library(stringr)
 
 ### ERSTMAL MIT POPPY DATEN JOINEN ###
 
-sf_ntl_quarterly <- readRDS(here("output", "cache", "sf_ntl_quarterly.rds"))
+sf_ntl_quarterly <- readRDS(here("output", "cache", "sf_ntl_quarterly_avg.rds"))
+
+# oben habe ich die korrigierte version eingefügt
 
 d_gadm_joined_final <- readRDS(here("output", "cache", "d_gadm_joined_final.rds"))
 
@@ -72,7 +74,7 @@ summary(es_quart_poppy)
 summ_text <- capture.output(summary(es_quart_poppy))
 
 # Als .txt sichern
-writeLines(summ_text, here::here("output", "poppy", "poppy_ntl_quart_2021_EvSt_summary.txt"))
+writeLines(summ_text, here::here("output", "poppy", "poppy_ntl_quart_avg_2021_EvSt_summary.txt"))
 
 
 etable(
@@ -82,7 +84,7 @@ etable(
   fitstat = ~ r2 + n,
   se      = "cluster",
   cluster = ~ NAME_1,
-  file    = here("output", "poppy", "poppy_ntl_quart_2021_EvSt_etable.html"),
+  file    = here("output", "poppy", "poppy_ntl_quart_avg_2021_EvSt_etable.html"),
   replace = TRUE
 )
 
@@ -129,7 +131,7 @@ ggplot(event_df, aes(x = event_time, y = estimate, color = quarter)) +
   theme_minimal()
 
 ggsave(
-  filename = here::here("output", "poppy", "quarterly", "event_study_quarters_colored_th0.png"),
+  filename = here::here("output", "poppy", "quarterly", "event_study_quart_avg_colored_th0.png"),
   width = 8, height = 6
 )
 

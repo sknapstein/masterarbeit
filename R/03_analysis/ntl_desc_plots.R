@@ -59,6 +59,23 @@ ggsave(here("output", "ntl_yearly_trend_total.png"),
 ntl_quart_NATO <- readRDS(here("output", "cache", "ntl_quart_NATO.rds"))
 
 
+# ---- Quarterly Descriptive Plot ----
+ntl_quart_nato_long <- ntl_quart_NATO %>%
+  select(GID_2, any_military, starts_with("NTL_")) %>%
+  pivot_longer(
+    cols = starts_with("NTL_"),
+    names_to = c("year", "quarter"),
+    names_pattern = "NTL_(\\d{4})Q(\\d)",
+    values_to = "ntl"
+  ) %>%
+  mutate(
+    year = as.integer(year),
+    quarter = as.integer(quarter),
+    ln_ntl = log(ntl + 1),
+    time_index = year + (quarter - 1) / 4
+  )
+
+
 # --- Durchschnittswerte über alle Distrikte ---
 ntl_quart_summary_total <- ntl_quart_nato_long %>%
   group_by(time_index, year, quarter) %>%
@@ -79,5 +96,5 @@ plot_ntl_quarter_total <- ggplot(ntl_quart_summary_total, aes(x = time_index, y 
 plot_ntl_quarter_total
 
 # --- Speichern ---
-ggsave(here("output", "ntl_quarterly_trend_total.png"),
+ggsave(here("output", "ntl_quart_avg_trend_total.png"),
        plot_ntl_quarter_total, width = 8, height = 5)

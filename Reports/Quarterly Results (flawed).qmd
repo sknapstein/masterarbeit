@@ -4,7 +4,6 @@ project:
 title: "Quarterly Results of my Master's Thesis"
 author:
   - Simon Knapstein
-date: 10/29/2025
 format: 
   html:
     toc: true
@@ -43,6 +42,18 @@ During my final presentation, we discussed whether I had employed yearly instead
 
 Upon reviewing my code, I found that I had used time-unit fixed effects, meaning that each quarter was treated as a separate time period rather than as the same quarter across years. 
 Therefore, I additionally experimented with specifications including (i) quarter fixed effects independent of the year and (ii) both quarter and year fixed effects simultaneously.
+
+::: {.callout-warning title="Aggregation error"}
+All district-level radiance values used in this document were computed using
+```
+extract(light_masked, gadm_vector,
+       fun = sum,
+       na.rm = TRUE)
+```
+
+This sums all pixel-level radiance values within a district and therefore biases the measure toward districts with a larger area, as they contain more pixels. Apparent differences in brightness—such as higher radiance in Taliban-controlled districts—and the near-normal shape of the histograms show this aggregation method.
+:::
+
 
 # Event Studies
 
