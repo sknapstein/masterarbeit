@@ -1,0 +1,79 @@
+[
+  {
+    "objectID": "Online Appendix.html",
+    "href": "Online Appendix.html",
+    "title": "Index",
+    "section": "",
+    "text": "Average Quartalswerte des Event Studies"
+  },
+  {
+    "objectID": "Zwischenergebnisse.html",
+    "href": "Zwischenergebnisse.html",
+    "title": "Results of my Master’s Thesis",
+    "section": "",
+    "text": "Opium Cultivation\nI expected a positive difference-in-difference effect for districts with pre-takeover opium poppy cultivation.\nIn general, I defined a district as poppy-cultivating if UNODC estimates indicated a cultivation area greater than 0 hectares in 2020.\n\nYearly DiDYearly EvStQuarterly EvSt\n\n\n\n\n                           did_poppy_21\nDependent Var.:                  ln_ntl\n                                       \ndummy_poppy_20 x post = 1 0.007 (0.007)\nFixed-Effects:            -------------\nGID_2                               Yes\nyear                                Yes\n_________________________ _____________\nS.E.: Clustered               by: GID_1\nObservations                        656\nR2                              0.97041\nWithin R2                       0.00096\n---\nSignif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\\begingroup\n\\centering\n\\begin{tabular}{lc}\n   \\tabularnewline \\midrule \\midrule\n   Dependent Variable:                     & ln\\_ntl\\\\   \n   Model:                                  & (1)\\\\  \n   \\midrule\n   \\emph{Variables}\\\\\n   dummy\\_poppy\\_20 $\\times$ post $=$ 1    & 0.007\\\\   \n                                           & (0.007)\\\\   \n   \\midrule\n   \\emph{Fixed-effects}\\\\\n   GID\\_2                                  & Yes\\\\  \n   year                                    & Yes\\\\  \n   \\midrule\n   \\emph{Fit statistics}\\\\\n   Observations                            & 656\\\\  \n   R$^2$                                   & 0.97041\\\\  \n   Within R$^2$                            & 0.00096\\\\  \n   \\midrule \\midrule\n   \\multicolumn{2}{l}{\\emph{Clustered (GID\\_1) standard-errors in parentheses}}\\\\\n   \\multicolumn{2}{l}{\\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\\\\n\\end{tabular}\n\\par\\endgroup\n\n                           did_poppy_21\nDependent Var.:                  ln_ntl\n                                       \ndummy_poppy_20 x post = 1 0.007 (0.007)\nFixed-Effects:            -------------\nGID_2                               Yes\nyear                                Yes\n_________________________ _____________\nS.E.: Clustered               by: GID_1\nObservations                        656\nR2                              0.97041\nWithin R2                       0.00096\n---\nSignif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nThe variables ‘treated’ and ‘post’ have been removed because of collinearity. \n\n\nPoppy districts are defined as every district &gt; 0 ha poppy cultivation.\n\n\nWarning: Removed 6 rows containing missing values or values outside the scale range\n(`geom_text()`).\n\n\n\n\n\n\n\n\n\nTo test wether wether the intensity of poppy cultivation per district played a role I tested different definitions of poppy cultivation by varying the cutoff for when the binary treatment variable equals one. For the relative cutoffs, I divided the absolute poppy cultivation area of each district by its area of irrigated land.\n\n\n\n\n\n\n\n\n\nAcross all relative cutoffs there is no significant effect after Taliban takeover. For some cutoffs, significant coefficients appear in 2018 and 2019. This could point to different pre trends for districts with higher share of poppy cultivation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPoppy Ban\nOn April 3 2022 the de-facto government announced a ban on Opium poppy cultivation with a two-month grace period covering the ongoing harvest.  Because of the grace period, it can be argued that the 2022 harvest was largely unaffected even though the ban was already announced. Farmers shifted towards wheat cultivation from the beginning of the sowing season around October and November 2022 . Because 80% of the opium harvest is sold by farmers within the same year it is likely that economic effects are seen in the next harvest season of 2023 .\nHence, I test two alternative event times of the ban: 2022 and in 2023.\nI expect a negative difference-in-diffrence effect on districts which cultivated opium poppy before the ban (became effective).\n\nYearly DiDYearly EvStQuarterly EvSt\n\n\n\n\n                        did_ban_22\nDependent Var.:             ln_ntl\n                                  \ntreated x post = 1 0.0016 (0.0084)\nFixed-Effects:     ---------------\ndistrict_fe                    Yes\ntime_fe                        Yes\n__________________ _______________\nS.E.: Clustered          by: GID_1\nR2                         0.97884\nObservations                   656\n---\nSignif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFor 2022 ban:\n\n\n\n\n\n\n\n\n\nFor 2023 “effective” ban\n\n\n\n\n\n\n\n\n\nQuarters 1 and 2 after the Taliban takeover show a positive effect, weakly significant (10%) effect.\n\n\n\n\n\nTaliban Control\nDuring the NATO mission, Afghanistan was never fully under the control of the Afghan government and its allies. I expect a positive difference-in-differences effect for districts that were already under Taliban control as of April 8, 2021 as I assumed these districts would experience less (economic) disruption.\n\n\nYearly DiDYearly EvStQuarterly EvSt\n\n\n                          did_tali\nDependent Var.: ln_ntl\ntali_cont_bin x post = 1 0.005 (0.004) Fixed-Effects: ————- GID_2 Yes year Yes ________________________ _____________ S.E.: Clustered by: GID_1 Observations 984 R2 0.97957 Within R2 0.00030 — Signif. codes: 0 ‘’ 0.001 ’’ 0.01 ’’ 0.05 ‘.’ 0.1 ’ ’ 1 did_tali\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNATO Installations\nThe NATO mission had installations in various districts across Afghanistan. I expect a negative difference-in-differences effect for districts with prior NATO installations, as these areas are likely to experience a greater change in the local economy due to the withdrawal of foreign forces and aid.\n\n\nYearly DiDYearly EvStQuarterly EvSt\n\n\n                  did_nato\nDependent Var.: ln_ntl\ntreat_post -0.014 (0.009) Fixed-Effects: ————– GID_2 Yes time_id Yes _______________ ______________ S.E.: Clustered by: GID_2 Observations 2,296 R2 0.96651 Within R2 0.00535 — Signif. codes: 0 ‘’ 0.001 ’’ 0.01 ’’ 0.05 ‘.’ 0.1 ’ ’ 1 treat_post -0.014 (0.010) S.E.: Clustered by: GID_1 did_nato Dependent Var.: ln_ntl\nany_military x post_2021 = 1 -0.020. (0.012) Fixed-Effects: ————— GID_2 Yes year Yes ____________________________ _______________ S.E.: Clustered by: GID_1 Observations 656 R2 0.97079 Within R2 0.01380\n\n\n\n\n\n\n\n\n\n\n\nThe negative effects in 2021 and 2022 are significant at the 10% level."
+  },
+  {
+    "objectID": "Quarterly Results (flawed).html",
+    "href": "Quarterly Results (flawed).html",
+    "title": "Quarterly Results of my Master’s Thesis",
+    "section": "",
+    "text": "This document presents the results of the quarterly event studies conducted for my Master’s Thesis using different specifications of fixed effects (FE).\nDuring my final presentation, we discussed whether I had employed yearly instead of quarterly fixed effects in order to better isolate the effects of my hypotheses from potential seasonal variations.\nUpon reviewing my code, I found that I had used time-unit fixed effects, meaning that each quarter was treated as a separate time period rather than as the same quarter across years. Therefore, I additionally experimented with specifications including (i) quarter fixed effects independent of the year and (ii) both quarter and year fixed effects simultaneously."
+  },
+  {
+    "objectID": "Quarterly Results (flawed).html#average-plots-over-time",
+    "href": "Quarterly Results (flawed).html#average-plots-over-time",
+    "title": "Quarterly Results of my Master’s Thesis",
+    "section": "Average Plots over Time",
+    "text": "Average Plots over Time\n\nH2 Taliban controlledH3 NATO installationsGeneral\n\n\n\n\n\n\n\n\n\n\n\nTo compare, here the yearly graph:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTo compare, here the yearly graph:"
+  },
+  {
+    "objectID": "Quarterly Results (flawed).html#histogram",
+    "href": "Quarterly Results (flawed).html#histogram",
+    "title": "Quarterly Results of my Master’s Thesis",
+    "section": "Histogram",
+    "text": "Histogram\n\nH2 Taliban controlH3 NATO installations\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribution of Taliban-controlled vs. non-controlled districts\n\n\nTaliban Controlled\nCount\n\n\n\n\n0\n302\n\n\n1\n26\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTo compare, here the yearly graph:"
+  },
+  {
+    "objectID": "Quarterly Results (corrected).html",
+    "href": "Quarterly Results (corrected).html",
+    "title": "Corrected Quarterly Results of my Master’s Thesis",
+    "section": "",
+    "text": "This document presents the results of the quarterly event studies conducted for my Master’s Thesis using different specifications of fixed effects (FE).\nDuring my final presentation, we discussed whether I had employed yearly instead of quarterly fixed effects in order to better isolate the effects of my hypotheses from potential seasonal variations.\nUpon reviewing my code, I found that I had used time-unit fixed effects, meaning that each quarter was treated as a separate time period rather than as the same quarter across years. Therefore, I additionally experimented with specifications including (i) quarter fixed effects independent of the year and (ii) both quarter and year fixed effects simultaneously.\nI now also added plots of averages over time and histograms"
+  },
+  {
+    "objectID": "Quarterly Results (corrected).html#average-plots-over-time",
+    "href": "Quarterly Results (corrected).html#average-plots-over-time",
+    "title": "Corrected Quarterly Results of my Master’s Thesis",
+    "section": "Average Plots over Time",
+    "text": "Average Plots over Time\n\nH2 Taliban controlledH3 NATO installationsGeneral\n\n\n\n\n\n\n\n\n\n\n\nTo compare, here the yearly graph:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTo compare, here the yearly graph:"
+  },
+  {
+    "objectID": "Quarterly Results (corrected).html#histograms",
+    "href": "Quarterly Results (corrected).html#histograms",
+    "title": "Corrected Quarterly Results of my Master’s Thesis",
+    "section": "Histograms",
+    "text": "Histograms\n\nH2 Taliban controlH3 NATO installations\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribution of Taliban-controlled vs. non-controlled districts\n\n\nTaliban Controlled\nCount\n\n\n\n\n0\n302\n\n\n1\n26\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTo compare, here the yearly graph:"
+  },
+  {
+    "objectID": "Quarterly Results (corrected).html#urbanity",
+    "href": "Quarterly Results (corrected).html#urbanity",
+    "title": "Corrected Quarterly Results of my Master’s Thesis",
+    "section": "Urbanity",
+    "text": "Urbanity\nTo understand whether the (NATO) effects are partly driven by urban–rural differences, I create a measure of “urbanity” using VIIRS Nighttime Lights.\nFor each district, I take the maximum quarterly radiance value (max_ntl) and place it in the percentile distribution of all districts. \n\n\n\n\n\n\nI then define three categories:\n\nmajor_urban: top 5% brightest districts\nmid_urban: 5% - 15% brightest districts\nrural: all remaining districts\n\n\nDescriptive pattern: Urbanity and NATO presence\nThe table below shows how many observations in each group are NATO-treated.\nThis is useful to see whether the treatment is spatially concentrated.\n\n\n\nUrbanity category\nn_total\nn_NATO\nshare NATO\n\n\n\n\nmajor_urban\n504\n336\n66.7%\n\n\nmid_urban\n840\n364\n43.3%"
+  },
+  {
+    "objectID": "Quarterly Results (corrected).html#urbanity-as-fixed-effect",
+    "href": "Quarterly Results (corrected).html#urbanity-as-fixed-effect",
+    "title": "Corrected Quarterly Results of my Master’s Thesis",
+    "section": "Urbanity as fixed effect",
+    "text": "Urbanity as fixed effect\nI created an urbanity category as explained before.\n\n\n\n\n\n\n\n\n\nevent_model_quart_nato_urbanFE &lt;- feols(\n  ln_ntl ~ i(event_time, any_military, ref = -1) |\n    GID_2 + time_id + urban_category,\n  data    = did_data_quart_nato,\n  cluster = ~GID_1\n)"
+  },
+  {
+    "objectID": "Quarterly Results (corrected).html#further-possible-models",
+    "href": "Quarterly Results (corrected).html#further-possible-models",
+    "title": "Corrected Quarterly Results of my Master’s Thesis",
+    "section": "Further possible models",
+    "text": "Further possible models\n\nExclude Province of Kabul\nProvince x Quarter FE (regional temporal shocks)\nDistrict-specific linear trends"
+  }
+]
