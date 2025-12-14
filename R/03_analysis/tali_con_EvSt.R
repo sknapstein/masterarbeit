@@ -44,35 +44,37 @@ eventstudy_tali <- feols(
   cluster = ~GID_1
 )
 
-ev_st_tali_y <- tidy(model) %>%
-  filter(grepl("event_time::", term)) %>%
+
+ev_st_tali_y <- tidy(eventstudy_tali) %>%
+  filter(grepl("^year::", term)) %>%   # <-- KORREKT
   mutate(
-    event_time = as.integer(gsub("event_time::(\\-?\\d+):dummy_poppy", "\\1", term)),
+    event_time = as.integer(gsub("year::(\\d+):tali_cont_bin_1", "\\1", term)) - 2021,
     signif = case_when(
       p.value < 0.001 ~ "***",
       p.value < 0.01  ~ "**",
       p.value < 0.05  ~ "*",
       p.value < 0.1   ~ ".",
-      TRUE            ~ ""
+      TRUE ~ ""
     )
   ) %>%
   select(event_time, estimate, std.error, p.value, signif)
 
-
-# Plot: eine Grafik für den gewählten Cutoff
 plot_tali_evst <- ggplot(ev_st_tali_y, aes(x = event_time, y = estimate)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_vline(xintercept = 0, linetype = "dotted") +
   geom_point(size = 2.5) +
-  geom_errorbar(aes(ymin = estimate - 1.96 * std.error,
-                    ymax = estimate + 1.96 * std.error),
-                width = 0.1) +
-  geom_text(aes(label = signif), vjust = -0.8, size = 4) +
-  scale_x_continuous(breaks = sort(unique(ev_st_one$event_time))) +
+  geom_errorbar(
+    aes(ymin = estimate - 1.96 * std.error,
+        ymax = estimate + 1.96 * std.error),
+    width = 0.1
+  ) +
+  geom_text(aes(label = signif), vjust = -1.6, size = 4) +
+  scale_x_continuous(
+    breaks = sort(unique(ev_st_tali_y$event_time))
+  ) +
   labs(
-    title = "Effect of prior Taliban control (April 2021)",
     x = "t-2021",
-    y = "Estimated Effect on log(NTL + 1)"
+    y = "Estimated Effect on ln(NTL + 1)"
   ) +
   theme_minimal(base_family = "sans") +
   theme(
@@ -81,6 +83,7 @@ plot_tali_evst <- ggplot(ev_st_tali_y, aes(x = event_time, y = estimate)) +
     legend.position = "none"
   )
 
+plot_tali_evst
 
 # Plot speichern
 ggsave(
@@ -184,10 +187,9 @@ plot_event_tali <- ggplot(
     show.legend = FALSE
   ) +
   labs(
-    title = "Effect of prior Taliban control (April 2021)",
-    subtitle = "FE: District, Quarter (time unit); Clustered SE at Province level",
     x = "Quarters relative to Q3 2021",
-    y = "Estimated effect on log(NTL + 1)"
+    y = "Estimated effect on log(NTL + 1)",
+    caption = "*** p < 0.01, ** p < 0.05, * p < 0.1\nError bars show 95% confidence intervals."
   ) +
   theme_minimal(base_family = "sans")
 
@@ -204,7 +206,8 @@ ggsave(
 
 
 model_event_tali <- feols(
-  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | factor(quarter) + year + district_fe,
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | 
+    factor(quarter) + year + district_fe,
   data    = ntl_quart_event_tali,
   cluster = ~NAME_1
 )
@@ -244,10 +247,12 @@ plot_event_tali <- ggplot(
     show.legend = FALSE
   ) +
   labs(
-    title = "Effect of prior Taliban control (April 2021)",
-    subtitle = "FE: District, Quarter, Year; Clustered SE at Province level",
     x = "Quarters relative to Q3 2021",
-    y = "Estimated effect on log(NTL + 1)"
+    y = "Estimated effect on log(NTL + 1)",
+    caption = "Notes: *** p < 0.001, ** p < 0.01, * p < 0.05, . p < 0.1.
+Error bars show 95% confidence intervals.
+Model includes district fixed effects, quarter fixed effects pooled across years, and year fixed effects.
+Standard errors are clustered at the province level."
   ) +
   theme_minimal(base_family = "sans")
 
@@ -265,7 +270,8 @@ ggsave(
 
 
 model_event_tali <- feols(
-  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1) | factor(quarter) + district_fe,
+  ln_ntl ~ i(event_time, tali_cont_bin_1, ref = -1)|
+    factor(quarter) + district_fe,
   data    = ntl_quart_event_tali,
   cluster = ~NAME_1
 )
@@ -305,10 +311,12 @@ plot_event_tali <- ggplot(
     show.legend = FALSE
   ) +
   labs(
-    title = "Effect of prior Taliban control (April 2021)",
-    subtitle = "FE: District, Quarter; Clustered SE at Province level",
     x = "Quarters relative to Q3 2021",
-    y = "Estimated effect on log(NTL + 1)"
+    y = "Estimated effect on log(NTL + 1)",
+    caption = "Notes: *** p < 0.001, ** p < 0.01, * p < 0.05, . p < 0.1.
+Error bars show 95% confidence intervals.
+Model includes district fixed effects and quarter fixed effects pooled across all years.
+Standard errors are clustered at the province level."
   ) +
   theme_minimal(base_family = "sans")
 

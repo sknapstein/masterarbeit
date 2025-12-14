@@ -104,24 +104,25 @@ ggsave(
 # Karte 2: Veränderung ln(NTL) 2020–2022
 sf_ntl_annu_analy <- sf_ntl_annu_final %>%
   mutate(
-    ln_NTL_2020 = log(NTL_2020_avg_masked_mean + 1e-6),
-    ln_NTL_2022 = log(NTL_2022_avg_masked_mean + 1e-6),
+    ln_NTL_2020 = log(NTL_2020_avg_masked_mean + 1),
+    ln_NTL_2022 = log(NTL_2022_avg_masked_mean + 1),
     ln_diff = ln_NTL_2022 - ln_NTL_2020
   )
+
+
 
 plot_ntl_diff <- sf_ntl_annu_analy %>%
   ggplot() +
   geom_sf(aes(fill = ln_diff), color = "white", size = 0.1) +
   scale_fill_gradient2(
     low = "red", mid = "grey", high = "blue", midpoint = 0,
-    name = "Change in ln(NTL)"
+    name = "Change in ln(NTL+1)"
   ) +
-  labs(
-    title = "Change in Log Nighttime Lights (2020–2022)",
-    subtitle = "Blue = increase, Red = decline",
-    caption = "Source: VIIRS V2.1/V2.2"
-  ) +
+  ggspatial::annotation_scale( pad_x = unit(9, "cm"),
+                               pad_y = unit(0, "cm")) +
   theme_minimal()
+
+plot_ntl_diff
 
 # Speichern
 ggsave(
@@ -129,6 +130,153 @@ ggsave(
   plot = plot_ntl_diff,
   width = 8, height = 6, dpi = 300
 )
+
+
+
+#########
+# Deskriptive analys
+### JETZT
+
+summary(sf_ntl_annu_analy$ln_diff)
+quantile(sf_ntl_annu_analy$ln_diff, probs = c(0.05, 0.25, 0.5, 0.75, 0.95))
+
+sf_ntl_annu_analy %>%
+  arrange(ln_diff) %>%
+  mutate(cum_share = cumsum(abs(ln_diff)) / sum(abs(ln_diff))) %>%
+  slice_head(n = 10)
+
+
+library(ggplot2)
+
+hist_ln_diff <- ggplot(sf_ntl_annu_analy, aes(x = ln_diff)) +
+  geom_histogram(
+    bins = 50,
+    fill = "grey70",
+    color = "white"
+  ) +
+  labs(
+    x = "Change in log Nighttime Lights (2020–2022)",
+    y = "Number of districts",
+  ) +
+  theme_minimal()
+
+hist_ln_diff
+
+ggsave(
+  filename = here(
+    "output",
+    "Desc_maps",
+    "ntl_ntl_2020_2022_hist_ln_diff.png"
+  ),
+  plot = hist_ln_diff,
+  width = 7,
+  height = 5,
+  dpi = 300
+)
+
+#top 30 für appendix tabelle
+
+library(dplyr)
+library(sf)
+library(gt)
+
+top30_tbl <- sf_ntl_annu_analy %>%
+  st_drop_geometry() %>%                 # <<< WICHTIG
+  filter(!is.na(ln_diff)) %>%
+  arrange(ln_diff) %>%
+  slice(1:30) %>%
+  mutate(
+    pct_change = (exp(ln_diff) - 1) * 100
+  ) %>%
+  select(
+    Province = NAME_1,
+    District = NAME_2,
+    ln_diff,
+    pct_change
+  )
+
+
+library(gt)
+
+top30_tbl %>%
+  gt() %>%
+  fmt_number(
+    columns = ln_diff,
+    decimals = 3
+  ) %>%
+  fmt_number(
+    columns = pct_change,
+    decimals = 1
+  ) %>%
+  cols_label(
+    Province   = "Province",
+    District   = "District",
+    ln_diff    = "Log change NTL",
+    pct_change = "Change (%)"
+  ) %>%
+  tab_header(
+    title = "Top 30 districts with the largest decline in nighttime lights (2020–2022)"
+  )
+
+library(gt)
+
+gt_top30 <- top30_tbl %>%
+  gt() %>%
+  fmt_number(
+    columns = ln_diff,
+    decimals = 3
+  ) %>%
+  fmt_number(
+    columns = pct_change,
+    decimals = 1
+  ) %>%
+  cols_label(
+    Province   = "Province",
+    District   = "District",
+    ln_diff    = "Log change NTL",
+    pct_change = "Change (%)"
+  ) %>%
+  tab_header(
+    title = "Top 30 districts with the largest decline in nighttime lights (2020–2022)"
+  )
+
+gtsave(
+  gt_top30,
+  here(
+    "output",
+    "Desc_maps",
+    "ntl_ntl_2020_2022_top30_ln_diff.html"
+  )
+)
+
+
+### cummulative dings
+
+library(dplyr)
+library(ggplot2)
+
+cum_df <- sf_ntl_annu_analy %>%
+  filter(!is.na(ln_diff)) %>%
+  arrange(ln_diff) %>%                    # stärkster Rückgang zuerst
+  mutate(
+    district_rank = row_number(),
+    share_districts = district_rank / n(),
+    cum_effect = cumsum(ln_diff),
+    share_effect = cum_effect / sum(ln_diff)
+  )
+
+cum_plot <- ggplot(cum_df, aes(x = share_districts, y = share_effect)) +
+  geom_line(linewidth = 1) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  labs(
+    x = "Share of districts",
+    y = "Share of total change in log NTL",
+    title = "Cumulative contribution of districts to total NTL change"
+  ) +
+  theme_minimal()
+
+cum_plot
+
 
 
 ####
@@ -315,3 +463,34 @@ ggsave(
   width = 8, height = 5, dpi = 300
 )
 
+# Histogrammmmm über NTL 2020
+
+
+ntl_poppy <- readRDS(here("output", "cache","ntl_poppy.rds"))
+
+sum(ntl_poppy$`NTL_2020_avg_masked_mean` == 0, na.rm = TRUE)
+
+sum(ntl_poppy$`NTL_2020_avg_masked_mean` < 0.01, na.rm = TRUE)
+
+
+# Histogramm der 2020-POPPY-Spalte
+histogram_2020 <- ntl_poppy %>%
+  st_drop_geometry() %>%
+  ggplot(aes(x = `NTL_2020_avg_masked_mean`)) +
+  geom_histogram(bins = 30, color = "white") +
+  labs(
+    x = "NTL values in 2020",
+    y = "Count"
+  ) +
+  theme_minimal()
+
+histogram_2020
+
+ggsave(
+  filename = "histogram_NTL_2020.png",
+  plot = histogram_2020,
+  path = here("output", "desc_maps"),
+  width = 7,
+  height = 6,
+  dpi = 300
+)

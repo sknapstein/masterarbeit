@@ -9,10 +9,14 @@ ntl_tali <- readRDS(here("output", "cache", "ntl_tali.rds"))
 ntl_tali <- ntl_tali %>%
   mutate(
     tali_cont_bin = case_when(
-      tali_value = 1 ~ 1,
+      tali_value == 1 ~ 1,
       TRUE ~ 0
     )
   )
+
+
+ntl_tali %>% 
+  count(tali_cont_bin)
 
 
 # Daten laden (ersetze ntl_tali ggf. durch deinen Objektnamen)
@@ -31,9 +35,11 @@ map_tali_cont <- ggplot(ntl_tali) +
     ),
     na.value = "grey80"
   ) +
-  theme_minimal() +
+  ggspatial::annotation_scale( pad_x = unit(9, "cm"),
+                               pad_y = unit(0, "cm")) +
+    theme_minimal() +
   theme(legend.position = "bottom", legend.key.width = unit(2.7, "cm")) +
-  labs(title = "District Status", fill = "Status")
+  labs(fill = "Status")
 
 ggsave(
   filename = here("output", "desc_maps", "district_status_continuous.png"),

@@ -223,3 +223,96 @@ ggsave(
   dpi = 300
 )
 
+
+
+########
+# NUR FÜR CUTOFF 0
+########
+
+# Schwellenwerte für das Dummy-Kriterium
+cutoffs <- c(0)
+
+run_event_model <- function(cutoff) {
+  ntl_poppy_ban_data <- ntl_poppy %>%
+    mutate(dummy_poppy = ifelse(`2021` > cutoff, 1, 0)) %>%
+    select(GID_1, GID_2, dummy_poppy, starts_with("NTL_")) %>%
+    pivot_longer(
+      cols = starts_with("NTL_"),
+      names_to = "year",
+      names_pattern = "NTL_(\\d{4})_avg_masked_mean",
+      values_to = "ntl"
+    ) %>%
+    mutate(
+      year = as.integer(year),
+      event_time = year - 2022,     # Treatment Jahr = 2022
+      ln_ntl = log(ntl + 1)
+    ) %>%
+    filter(year %in% 2019:2024)
+  
+  model <- feols(
+    ln_ntl ~ i(event_time, dummy_poppy, ref = -1) | GID_2 + year,
+    data = ntl_poppy_ban_data,
+    cluster = ~GID_1
+  )
+  
+  tidy(model) %>%
+    filter(grepl("^event_time::", term)) %>%
+    mutate(
+      cutoff     = cutoff,
+      event_time = as.integer(sub("event_time::(-?\\d+):dummy_poppy", "\\1", term))
+    ) %>%
+    select(cutoff, event_time, estimate, std.error, p.value)
+}
+
+# ---------- Tabelle erstellen ----------
+table_cutoff <- map_df(cutoffs, run_event_model) %>%
+  mutate(
+    signif = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      p.value < 0.1   ~ ".",
+      TRUE            ~ ""
+    ),
+    # WICHTIG: event_time bleibt NUMERISCH!
+    estimate  = ifelse(event_time == -1, NA, estimate),
+    std.error = ifelse(event_time == -1, NA, std.error),
+    signif    = ifelse(event_time == -1, "", signif)
+  )
+
+print(table_cutoff)
+
+# ---------- Plot ----------
+plot_cutoff_single <- ggplot(
+  table_cutoff,
+  aes(x = event_time, y = estimate)
+) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  geom_point(size = 3, na.rm = TRUE) +
+  geom_errorbar(
+    aes(ymin = estimate - 1.96 * std.error,
+        ymax = estimate + 1.96 * std.error),
+    width = 0.2,
+    na.rm = TRUE
+  ) +
+  geom_text(aes(label = signif), vjust = -2, size = 4, na.rm = TRUE) +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  scale_x_continuous(breaks = sort(unique(table_cutoff$event_time))) +
+  labs(
+    x = "t − 2022",
+    y = "Estimated Effect on ln(NTL + 1)"
+  ) +
+  theme_minimal()
+
+plot_cutoff_single
+
+# ---------- Speichern ----------
+ggsave(
+  filename = "poppy_ban_2022_co0.png",
+  plot = plot_cutoff_single,
+  path = here("output", "poppy_ban"),
+  width = 8,
+  height = 5,
+  dpi = 300
+)

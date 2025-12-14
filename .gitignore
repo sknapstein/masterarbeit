@@ -3,3 +3,22 @@ input/VNL monthly/
 input/VNL annual/
 
 .Rproj.user
+
+
+################################
+# Cache / temporär
+################################
+Cache/
+cache/
+*_cache/
+*_cached/
+tmp/
+_temp/
+.quarto/
+.quarto_cache/
+
+################################
+# Geodaten / Raster (Hauptverursacher)
+################################
+*.tif
+*.tiff

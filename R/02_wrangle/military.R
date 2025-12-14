@@ -281,6 +281,24 @@ ntl_military <- left_join(
   by = "join_key"
 )
 
+
+##
+
+gadm_with_military <- readRDS(here("output", "cache", "gadm_with_military.rds"))
+
+# ein paar deskriptive statistiken
+
+unique(gadm_with_military$types)
+
+unique(gadm_with_military$forces)
+
+unique(gadm_with_military$n_installations)
+
+table(gadm_with_military$n_installations)
+
+
+
+
 ## TODO ein matching_doc zur matching nachvollziehung erstellen
 
 # MATCHING DOC

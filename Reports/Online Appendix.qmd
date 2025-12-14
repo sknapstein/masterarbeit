@@ -1,0 +1,37 @@
+---
+title: "Index"
+format: html
+---
+
+
+```{r, setup, include=FALSE}
+# Pakete laden
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(purrr)
+  library(ggplot2)
+  library(fixest)
+  library(broom)
+  library(here)
+  library(knitr)
+  library(ggplot2)
+  library(htmltools)
+})
+
+# Globale Chunk-Optionen
+knitr::opts_chunk$set(
+  echo    = FALSE,   # Code nicht anzeigen
+  message = FALSE,   # keine Startup-Messages
+  warning = TRUE    # Warnungen AN
+)
+```
+
+
+
+```{r, echo=FALSE, fig.cap="Average Quartalswerte des Event Studies", fig.alt="Event Study Grafik", out.width="100%", fig.align="center"}
+knitr::include_graphics("images/event_study_quart_avg_colored_th0.png")
+
+```
+
+

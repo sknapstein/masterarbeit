@@ -335,3 +335,111 @@ ggsave(
   dpi = 300
 )
 
+
+
+########
+# ICH BRAUCH DAS FÜR EINEN CUTOFF VON = 0
+########
+cutoffs <- c(0)
+run_event_model <- function(cutoff) {
+  ntl_poppy_ban_data <- ntl_poppy %>%
+    mutate(dummy_poppy = ifelse(`2022` > cutoff, 1, 0)) %>%
+    select(GID_1, GID_2, dummy_poppy, starts_with("NTL_")) %>%
+    pivot_longer(
+      cols = starts_with("NTL_"),
+      names_to = "year",
+      names_pattern = "NTL_(\\d{4})_avg_masked_mean",
+      values_to = "ntl"
+    ) %>%
+    mutate(
+      year = as.integer(year),
+      event_time = year - 2023,
+      ln_ntl = log(ntl + 1)
+    ) %>%
+    filter(year %in% 2020:2024)
+  
+  model <- feols(
+    ln_ntl ~ i(event_time, dummy_poppy, ref = -1) | GID_2 + year,
+    data = ntl_poppy_ban_data,
+    cluster = ~GID_1
+  )
+  
+  return(model)
+}
+
+event_model_poppy <- run_event_model(cutoff)
+
+etable(
+  event_model_poppy,
+  tex = TRUE,
+  digits = 3,
+  file = here("output", "poppy_ban", "poppy_ntl_year_2023_EvSt.tex")
+)
+
+
+# --- Tabelle erstellen ---
+table_cutoff <- map_df(cutoffs, run_event_model) %>%
+  mutate(
+    signif = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      p.value < 0.1   ~ ".",
+      TRUE            ~ ""
+    ),
+    
+    # WICHTIG: KEIN as.factor(event_time) !!!
+    estimate  = ifelse(event_time == -1, NA, estimate),
+    std.error = ifelse(event_time == -1, NA, std.error),
+    signif    = ifelse(event_time == -1, "", signif)
+  )
+
+print(table_cutoff)
+
+
+#TEX
+etable(
+  event_model_nato,
+  tex = TRUE,               
+  digits = 3,
+  file = here::here("output", "NATO", "nato_ntl_year_2021_EvSt.tex")
+)
+
+# --- Plot ---
+plot_cutoff_single <- ggplot(
+  table_cutoff,
+  aes(x = event_time, y = estimate)
+) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  
+  geom_point(size = 3, na.rm = TRUE) +
+  geom_errorbar(
+    aes(ymin = estimate - 1.96 * std.error,
+        ymax = estimate + 1.96 * std.error),
+    width = 0.2,
+    na.rm = TRUE
+  ) +
+  geom_text(aes(label = signif), vjust = -2, size = 4, na.rm = TRUE) +
+  
+  scale_x_continuous(
+    breaks = sort(unique(table_cutoff$event_time)),
+    labels = sort(unique(table_cutoff$event_time))
+  ) +
+  labs(
+    x = "t − 2023",
+    y = "Estimated Effect on ln(NTL + 1)"
+  ) +
+  theme_minimal()
+
+plot_cutoff_single
+
+# --- Speichern ---
+ggsave(
+  filename = "poppy_ban_2023_co0.png",
+  plot = plot_cutoff_single,
+  path = here("output", "poppy_ban"),
+  width = 8,
+  height = 5,
+  dpi = 300
+)

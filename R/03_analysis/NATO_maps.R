@@ -3,6 +3,8 @@ library(here)
 library(dplyr)
 library(ggpattern)
 library(sf)
+library(ggspatial)
+
 
 
 
@@ -13,6 +15,8 @@ gadm_with_military <- readRDS(here::here("output","cache", "gadm_with_military.r
 
 mil_districts <- gadm_with_military %>%
   filter(military_present == 1)
+
+
 
 
 # Index der Distrikte im Gesamtdatensatz, die von Militär-Distrikten berührt werden
@@ -52,6 +56,7 @@ gadm_with_military <- gadm_with_military %>%
     )
   )
 
+
 military_map <- ggplot(gadm_with_military) +
   geom_sf(aes(fill = presence_type), color = "white", size = 0.1) +
   scale_fill_manual(
@@ -64,13 +69,13 @@ military_map <- ggplot(gadm_with_military) +
     labels = c(
       "none" = "No installation",
       "bordering" = "Adjacent to installation",
-      "military" = "At least one installation"
+      "military" = "Hosting at least one installation"
     )
   ) +
+  ggspatial::annotation_scale( pad_x = unit(9, "cm"),
+                               pad_y = unit(0, "cm")) +
   theme_minimal() +
   labs(
-    title = "Presence of Military Installations by District",
-    subtitle = "Based on NATO-related facilities in Afghanistan",
     fill = "Presence"
   )
 
@@ -80,6 +85,12 @@ ggsave(
   width = 10,
   height = 8
 )
+
+
+# n zählen
+
+gadm_with_military %>% 
+  count(any_military)
 
 
 # ========================================
@@ -334,9 +345,10 @@ tali_mili_bin_map <- ggplot() +
       "NATO installation (or bordering)" = "blue"
     )
   ) +
-  
-  # Formatierung
-  theme_minimal() +
+    # Formatierung
+  ggspatial::annotation_scale( pad_x = unit(9, "cm"),
+                               pad_y = unit(0, "cm")) +
+    theme_minimal() +
   theme(
     legend.position = "bottom",
     panel.background = element_blank(),
@@ -344,8 +356,6 @@ tali_mili_bin_map <- ggplot() +
     legend.background = element_blank(),
     legend.text = element_text(color = "black")) +
   labs(
-    title = "Taliban Control (April 2021) and NATO Military Presence (incl. bordering districts)",
-    subtitle = "Combined district-level depiction with overlap patterns"
   )
 
 tali_mili_bin_map

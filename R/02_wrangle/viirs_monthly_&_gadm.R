@@ -177,6 +177,23 @@ NA_summary_monthly <- NA_summary %>%
   ) %>%
   arrange(Monat)
 
+# als latex tabelle speichern
+
+library(knitr)
+library(kableExtra)
+
+# Als LaTeX speichern
+kable(
+  NA_summary_monthly,
+  format = "latex",
+  booktabs = TRUE,
+  caption = "Monthly NA and NaN Counts"
+) %>%
+  kable_styling(latex_options = c("hold_position")) %>%
+  save_kable(
+    here("output", "plots", "NA_summary_monthly.tex")
+  )
+
 
 # Liste problematischer Spalten
 problem_months <- NA_summary$Variable
@@ -199,12 +216,15 @@ sf_district_missing <- sf_ntl_monthly_updated %>%
   select(ID, geometry) %>%
   left_join(ntl_problem_subset, by = "ID")
 
+
 library(ggplot2)
 
 ggplot(sf_district_missing) +
   geom_sf(aes(fill = NA_count)) +
   scale_fill_viridis_c(option = "inferno", na.value = "lightgrey") +
-  labs(title = "Number NAs per district", fill = "NA count") +
+  labs(fill = "Number of \nmissing months") +
+  ggspatial::annotation_scale( pad_x = unit(9, "cm"),
+                               pad_y = unit(0, "cm")) +
   theme_minimal()
 
 ggsave(

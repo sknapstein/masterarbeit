@@ -206,6 +206,9 @@ saveRDS(ntl_poppy_arable, here("output", "cache", "ntl_poppy_arable.rds"))
 
 saveRDS(ntl_poppy, file = here::here("output", "cache", "ntl_poppy.rds"))
 
+ntl_poppy <- readRDS(here("output", "cache", "ntl_poppy.rds"))
+
+ntl_poppy_arable <- readRDS(here("output", "cache", "ntl_poppy_arable.rds"))
 
 
 # Optional: Geometry-Spalte wieder anhängen (aus dem ursprünglichen d_gadm_joined_final)
@@ -220,6 +223,13 @@ library(ggplot2)
 
 # 1️⃣ Überblick über die Verteilung von 2020_per_arable_ha
 summary(ntl_poppy_arable$`2020_per_arable_ha`)
+
+# threshold
+
+sum(ntl_poppy_arable$`2022_per_arable_ha` < 0.16, na.rm = TRUE)
+
+
+
 
 # Histogramm zur Orientierung
 ggplot(ntl_poppy_arable, aes(x = `2020_per_arable_ha`)) +

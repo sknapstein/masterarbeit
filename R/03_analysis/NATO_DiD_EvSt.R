@@ -97,13 +97,12 @@ event_model_nato <- feols(
 summary(event_model_nato)
 
 
-modelsummary(
+#TEX
+etable(
   event_model_nato,
-  stars = TRUE,
-  gof_omit = "Adj|Pseudo|Log|F|Within",
-  fmt = 3,
-  table_format = "latex_tabular",
-  output = here("output", "nato", "nato_ntl_year_EventStudy.tex")
+  tex = TRUE,               
+  digits = 3,
+  file = here::here("output", "NATO", "nato_ntl_year_2021_EvSt.tex")
 )
 
 
@@ -122,6 +121,8 @@ ev_st_nato_y <- tidy(event_model_nato) %>%
     )
   ) %>%
   select(event_time, estimate, std.error, p.value, signif)
+
+
 
 # Tabelle für Quarto
 
@@ -163,9 +164,8 @@ plot_tali_evst <- ggplot(ev_st_nato_y, aes(x = event_time, y = estimate)) +
   geom_text(aes(label = signif), vjust = -0.8, size = 4) +
   scale_x_continuous(breaks = sort(unique(ev_st_one$event_time))) +
   labs(
-    title = "Effect of NATO installtions",
     x = "t-2021",
-    y = "Estimated Effect on log(NTL + 1)"
+    y = "Estimated Effect on ln(NTL + 1)"
   ) +
   theme_minimal(base_family = "sans") +
   theme(

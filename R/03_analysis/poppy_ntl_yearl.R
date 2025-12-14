@@ -222,7 +222,7 @@ ntl_poppy_data <- ntl_poppy %>%
     event_time = year - 2021,
     ln_ntl = log(ntl + 1)
   ) %>%
-  filter(year %in% 2018:2023)
+  filter(year %in% 2018:2024)
 
 # Event-Study (Referenz: 2020 -> event_time = -1)
 model <- feols(
@@ -262,7 +262,6 @@ plot_one <- ggplot(ev_st_one, aes(x = event_time, y = estimate)) +
   geom_text(aes(label = signif), vjust = -0.8, size = 4) +
   scale_x_continuous(breaks = sort(unique(ev_st_one$event_time))) +
   labs(
-    title = paste0("Effect of Poppy Cultivation (>0 ha)", cutoff, " ha)"),
     x = "t-2021",
     y = "Estimated Effect on log(NTL + 1)"
   ) +

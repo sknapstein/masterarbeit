@@ -6,7 +6,7 @@ library(here)
 #daten bestimmen
 
 dates.tb <-
-  data.frame(what = c("Taliban come to power", "Poppy Ban declared", "End of grace period", "Start of new \n Sowing Season"),
+  data.frame(what = c("Taliban Takeover", "Poppy Ban declared", "End of grace period", "Start of new \n Sowing Season"),
              when = ymd(c("2021-08-15", "2022-04-03", "2022-06-03", "2022-10-15")),
              series = "Events")
 
@@ -20,6 +20,9 @@ periods.tb <-
              series = "Events")
 
 #schöner plot
+
+Sys.setlocale("LC_TIME", "en_US.UTF-8")
+
 
 timeline <- ggplot(dates.tb, aes(x = when, y = series)) +
   geom_line() +
